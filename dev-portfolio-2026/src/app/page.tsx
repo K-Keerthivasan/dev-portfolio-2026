@@ -1,0 +1,188 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import TopNav from "@/components/TopNav";
+import SectionHeader from "@/components/SectionHeader";
+import StatChips from "@/components/StatChips";
+import Footer from "@/components/Footer";
+import ContactModal from "@/components/ContactModal";
+import ScrollReveal from "@/components/ScrollReveal";
+import { profile } from "@/data/profile";
+
+const services = [
+  {
+    title: "API + Integration",
+    description:
+      "Designing and shipping reliable REST APIs with clean contracts and secure data flows.",
+  },
+  {
+    title: "Automation Pipelines",
+    description:
+      "LLM-assisted workflows, tool-calling, and orchestration for faster ops and content delivery.",
+  },
+  {
+    title: "Full-Stack Delivery",
+    description:
+      "Next.js frontends backed by Node.js, Firebase, or Supabase for production-ready apps.",
+  },
+];
+
+export default function Home() {
+  const [roleIndex, setRoleIndex] = useState(0);
+  const [isContactOpen, setIsContactOpen] = useState(false);
+  const homeSections = [
+    { id: "home", label: "Home" },
+    { id: "about", label: "About", href: "/about", track: false },
+    { id: "projects", label: "Projects", href: "/projects", track: false },
+    {
+      id: "contact",
+      label: "Contact",
+      onClick: () => setIsContactOpen(true),
+      track: false,
+    },
+  ];
+
+  useEffect(() => {
+    if (profile.roles.length < 2) return;
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (prefersReducedMotion) return;
+
+    const interval = window.setInterval(() => {
+      setRoleIndex((prev) => (prev + 1) % profile.roles.length);
+    }, 2400);
+
+    return () => window.clearInterval(interval);
+  }, []);
+
+  return (
+    <div className="min-h-screen bg-[var(--bg)] text-[var(--text)]">
+      <TopNav brand={profile.name} sections={homeSections} socials={profile.socials} />
+      <main className="mx-auto w-full max-w-6xl px-6 pb-24 pt-12 md:px-10">
+        <section id="home" className="grid gap-12 lg:grid-cols-[1.05fr_0.95fr]">
+          <ScrollReveal type="section" className="flex flex-col gap-8">
+            <div className="flex flex-col gap-6">
+              <ScrollReveal type="text">
+                <p className="text-xs font-semibold uppercase tracking-[0.4em] text-[var(--muted)]">
+                  Digital Product Studio
+                </p>
+              </ScrollReveal>
+              <ScrollReveal type="header">
+                <h1 className="glow-text text-4xl font-semibold tracking-tight text-[var(--text)] sm:text-5xl lg:text-6xl">
+                  Building premium web experiences with focus, clarity, and flow.
+                </h1>
+              </ScrollReveal>
+              <ScrollReveal type="text">
+                <div className="flex flex-wrap items-center gap-3 text-sm uppercase tracking-[0.3em] text-[var(--muted)]">
+                  <span className="rounded-full border border-[var(--border)] px-4 py-2 text-[var(--accent)]">
+                    {profile.roles[roleIndex]}
+                  </span>
+                  <span className="text-[var(--muted)]">Based in {profile.location}</span>
+                </div>
+              </ScrollReveal>
+              <ScrollReveal type="text">
+                <p className="max-w-xl text-base text-[var(--muted)]">
+                  I build crisp, high-performing web experiences for startups and teams who care
+                  about craft, clarity, and speed.
+                </p>
+              </ScrollReveal>
+              <ScrollReveal type="text">
+                <div className="flex flex-wrap items-center gap-4">
+                  <a
+                    href="/projects"
+                    className="inline-flex items-center gap-2 rounded-full border border-transparent bg-[var(--accent)] px-6 py-3 text-sm font-semibold text-[var(--bg)] transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+                  >
+                    View projects
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => setIsContactOpen(true)}
+                    className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] px-6 py-3 text-sm font-semibold text-[var(--text)] transition hover:border-[var(--accent)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+                  >
+                    Let&apos;s talk
+                  </button>
+                </div>
+              </ScrollReveal>
+            </div>
+            <ScrollReveal type="text">
+              <div className="scroll-indicator">
+                <span>Scroll</span>
+                <div className="scroll-line" aria-hidden="true" />
+              </div>
+            </ScrollReveal>
+          </ScrollReveal>
+
+          <div className="flex flex-col gap-6">
+            <ScrollReveal type="card">
+              <div className="glow-card rounded-2xl border border-[var(--border)] bg-[var(--card)] p-6">
+              <p className="text-xs uppercase tracking-[0.3em] text-[var(--accent)]">
+                Currently
+              </p>
+              <h2 className="mt-3 text-2xl font-semibold text-[var(--text)]">
+                Building bold, blue-focused interfaces for ambitious teams.
+              </h2>
+              <p className="mt-3 text-sm text-[var(--muted)]">
+                Strategy, UI, and engineering delivered in tight weekly sprints.
+              </p>
+              </div>
+            </ScrollReveal>
+            <ScrollReveal type="card">
+              <div className="glow-card rounded-2xl border border-[var(--border)] bg-[var(--card)] p-6">
+              <p className="text-xs uppercase tracking-[0.3em] text-[var(--accent)]">
+                Focus
+              </p>
+              <ul className="mt-4 grid gap-3 text-sm text-[var(--muted)]">
+                <li>Design systems + UI kits</li>
+                <li>Marketing and product sites</li>
+                <li>Performance and accessibility</li>
+              </ul>
+              </div>
+            </ScrollReveal>
+          </div>
+        </section>
+
+        <div className="mt-12">
+          <StatChips stats={profile.stats} />
+        </div>
+
+        <section id="services" data-section className="mt-20 scroll-mt-24">
+          <SectionHeader
+            number="01"
+            title="Services"
+            subtitle="Design and build support for every stage of the product lifecycle."
+          />
+          <div className="mt-10 grid gap-6 md:grid-cols-3">
+            {services.map((service) => (
+              <ScrollReveal key={service.title} type="card">
+                <div className="glow-card rounded-2xl border border-[var(--border)] bg-[var(--card)] p-6 transition hover:-translate-y-1 hover:border-[var(--accent)]">
+                  <h3 className="text-lg font-semibold text-[var(--text)]">
+                    {service.title}
+                  </h3>
+                  <p className="mt-3 text-sm text-[var(--muted)]">
+                    {service.description}
+                  </p>
+                </div>
+              </ScrollReveal>
+            ))}
+          </div>
+        </section>
+
+      </main>
+      <Footer
+        name={profile.name}
+        location={profile.location}
+        email={profile.email}
+        phone={profile.phone}
+        socials={profile.socials}
+      />
+      <ContactModal
+        isOpen={isContactOpen}
+        onClose={() => setIsContactOpen(false)}
+        email={profile.email}
+        phone={profile.phone}
+        socials={profile.socials}
+      />
+    </div>
+  );
+}
