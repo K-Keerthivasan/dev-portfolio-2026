@@ -120,7 +120,7 @@ export default function Home() {
                 Currently
               </p>
               <h2 className="mt-3 text-2xl font-semibold text-[var(--text)]">
-                Building bold, blue-focused interfaces for ambitious teams.
+                Building bold, focused interfaces for ambitious teams.
               </h2>
               <p className="mt-3 text-sm text-[var(--muted)]">
                 Strategy, UI, and engineering delivered in tight weekly sprints.
@@ -165,6 +165,35 @@ export default function Home() {
                 </div>
               </ScrollReveal>
             ))}
+          </div>
+        </section>
+
+        <section id="cta" data-section className="mt-20 scroll-mt-24">
+          <div className="glow-card rounded-3xl border border-[var(--border)] bg-[var(--card)] p-8 text-center shadow-[0_20px_45px_rgba(2,8,20,0.35)]">
+            <p className="text-xs uppercase tracking-[0.3em] text-[var(--accent)]">
+              Tech Stack Ready
+            </p>
+            <h2 className="mt-3 text-3xl font-semibold text-[var(--text)]">
+              Spin up a build in days, not months.
+            </h2>
+            <p className="mx-auto mt-3 max-w-2xl text-sm text-[var(--muted)]">
+              Modular architecture, clean APIs, and performance-first UI with launch support.
+            </p>
+            <div className="mt-6 flex flex-wrap justify-center gap-4">
+              <a
+                href="https://www.k2digitalmedia.ca/"
+                className="inline-flex items-center gap-2 rounded-full border border-transparent bg-[var(--accent)] px-6 py-3 text-sm font-semibold text-[var(--bg)] transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+              >
+                K2 Digital Media - main collab hub
+              </a>
+              <button
+                type="button"
+                onClick={() => setIsContactOpen(true)}
+                className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] px-6 py-3 text-sm font-semibold text-[var(--text)] transition hover:border-[var(--accent)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+              >
+                Book a discovery call
+              </button>
+            </div>
           </div>
         </section>
 

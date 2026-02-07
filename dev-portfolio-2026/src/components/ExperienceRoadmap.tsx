@@ -82,7 +82,7 @@ export default function ExperienceRoadmap({ nodes }: ExperienceRoadmapProps) {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.3 }}
                 transition={{ duration: 0.5, ease: "easeOut" }}
-                className={`w-full max-w-md rounded-2xl border border-[var(--border)] bg-[var(--card)] p-6 transition ${
+                className={`group w-full max-w-md rounded-2xl border border-[var(--border)] bg-[var(--card)] p-6 transition ${
                   isActive ? "shadow-[0_20px_45px_rgba(2,8,20,0.55)]" : "opacity-80"
                 }`}
                 onMouseEnter={() => setActiveIndex(index)}
@@ -92,16 +92,18 @@ export default function ExperienceRoadmap({ nodes }: ExperienceRoadmapProps) {
                     <h3 className="text-lg font-semibold text-[var(--text)]">{node.title}</h3>
                     <span className="text-xs uppercase tracking-[0.3em] text-[var(--muted)]">{node.date}</span>
                   </div>
-                  <p className="text-sm text-[var(--accent)]">{node.subtitle}</p>
                 </div>
-                <ul className="mt-4 grid gap-2 text-sm text-[var(--muted)]">
-                  {node.points.map((point) => (
-                    <li key={point} className="flex items-start gap-2">
-                      <span className="mt-1 h-2 w-2 flex-shrink-0 rounded-full bg-[var(--accent)]" />
-                      <span>{point}</span>
-                    </li>
-                  ))}
-                </ul>
+                <div className="mt-0 grid max-h-0 gap-3 overflow-hidden text-sm text-[var(--muted)] opacity-0 transition-all duration-200 group-hover:mt-4 group-hover:max-h-96 group-hover:opacity-100 group-focus-within:mt-4 group-focus-within:max-h-96 group-focus-within:opacity-100">
+                  <p className="text-sm text-[var(--accent)]">{node.subtitle}</p>
+                  <ul className="grid gap-2">
+                    {node.points.map((point) => (
+                      <li key={point} className="flex items-start gap-2">
+                        <span className="mt-1 h-2 w-2 flex-shrink-0 rounded-full bg-[var(--accent)]" />
+                        <span>{point}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </motion.div>
             </div>
           );

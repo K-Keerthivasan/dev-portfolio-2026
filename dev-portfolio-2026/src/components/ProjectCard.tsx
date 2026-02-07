@@ -10,6 +10,7 @@ type ProjectCardProps = {
 
 export default function ProjectCard({ project, ctaLabel }: ProjectCardProps) {
   const primaryLabel = ctaLabel ?? "View project";
+  const thumbnailSrc = project.thumbnail ?? "https://i.imgur.com/placeholder.png";
   return (
     <motion.article
       initial={{ opacity: 0, y: 20, scale: 0.98 }}
@@ -21,9 +22,24 @@ export default function ProjectCard({ project, ctaLabel }: ProjectCardProps) {
       <div className="pointer-events-none absolute inset-0 opacity-0 transition duration-300 group-hover:opacity-100">
         <div className="absolute -top-24 right-0 h-56 w-56 rounded-full bg-[radial-gradient(circle,_rgba(79,140,255,0.35),_transparent_70%)] blur-2xl" />
       </div>
+      <div className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--bg)]">
+        <img
+          src={thumbnailSrc}
+          alt={`${project.title} thumbnail`}
+          className="h-40 w-full object-cover"
+          loading="lazy"
+        />
+      </div>
       <div className="flex items-center justify-between text-xs uppercase tracking-[0.2em] text-[var(--muted)]">
         <span>{project.subtitle}</span>
-        <span className="text-[var(--accent)]">Case Study</span>
+        {project.links.live ? (
+          <a
+            href={project.links.live}
+            className="text-[var(--accent)] transition hover:text-[var(--text)]"
+          >
+            Demo
+          </a>
+        ) : null}
       </div>
       <h3 className="text-xl font-semibold text-[var(--text)]">{project.title}</h3>
       <p className="text-sm text-[var(--muted)]">{project.description}</p>

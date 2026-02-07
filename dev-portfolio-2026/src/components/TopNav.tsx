@@ -179,18 +179,7 @@ export default function TopNav({
           >
             {brand}
           </a>
-          <div className="flex items-center gap-2 text-[var(--muted)]">
-            {socials.slice(0, 2).map((social) => (
-              <a
-                key={social.label}
-                href={social.href}
-                aria-label={social.label}
-                className="flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border)] bg-[rgba(10,16,26,0.6)] text-xs transition hover:border-[var(--accent)] hover:text-[var(--text)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
-              >
-                <SocialIcon label={social.label} />
-              </a>
-            ))}
-          </div>
+          <div className="w-9" aria-hidden="true" />
         </div>
       </div>
       {mobileOpen ? (

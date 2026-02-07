@@ -1,5 +1,6 @@
 "use client";
 
+import type { CSSProperties } from "react";
 import { useMemo, useState } from "react";
 import TopNav from "@/components/TopNav";
 import SectionHeader from "@/components/SectionHeader";
@@ -8,137 +9,282 @@ import Footer from "@/components/Footer";
 import ContactModal from "@/components/ContactModal";
 import ScrollReveal from "@/components/ScrollReveal";
 import { profile, resume } from "@/data/profile";
+import { Code2, Link as LinkIcon, Database, Boxes, Download, ArrowUpRight } from "lucide-react";
+
+import {
+  SiPython,
+  SiJavascript,
+  SiTypescript,
+  SiCplusplus,
+  SiNodedotjs,
+  SiFirebase,
+  SiSupabase,
+  SiReact,
+  SiNextdotjs,
+  SiTailwindcss,
+  SiUnity,
+  SiUnrealengine,
+  SiGit,
+  SiDocker,
+  SiPostman,
+  SiFigma,
+  SiWordpress,
+  SiJira,
+  SiAsana,
+  SiSlack,
+  SiN8N,
+  SiClaude,
+} from "react-icons/si";
+
+type IconType = React.ComponentType<{ className?: string; style?: CSSProperties }>;
+type ToolIconMeta = { Icon: IconType; color?: string };
+
+const iconMap: Record<string, ToolIconMeta> = {
+  Python: { Icon: SiPython, color: "#3776AB" },
+  JavaScript: { Icon: SiJavascript, color: "#F7DF1E" },
+  TypeScript: { Icon: SiTypescript, color: "#3178C6" },
+  "C++": { Icon: SiCplusplus, color: "#00599C" },
+  "C#": { Icon: Code2, color: "#512BD4" },
+  "Node.js": { Icon: SiNodedotjs, color: "#339933" },
+  "REST APIs": { Icon: LinkIcon, color: "#A1A1AA" },
+  Firebase: { Icon: SiFirebase, color: "#FFCA28" },
+  Supabase: { Icon: SiSupabase, color: "#3FCF8E" },
+  SQL: { Icon: Database, color: "#8B5CF6" },
+  React: { Icon: SiReact, color: "#61DAFB" },
+  "Next.js": { Icon: SiNextdotjs, color: "#FFFFFF" },
+  "Tailwind CSS": { Icon: SiTailwindcss, color: "#06B6D4" },
+  Unity: { Icon: SiUnity, color: "#FFFFFF" },
+  "Unreal Engine": { Icon: SiUnrealengine, color: "#FFFFFF" },
+  Git: { Icon: SiGit, color: "#F05032" },
+  Docker: { Icon: SiDocker, color: "#2496ED" },
+  Postman: { Icon: SiPostman, color: "#FF6C37" },
+  Figma: { Icon: SiFigma, color: "#F24E1E" },
+  WordPress: { Icon: SiWordpress, color: "#21759B" },
+  Jira: { Icon: SiJira, color: "#0052CC" },
+  Asana: { Icon: SiAsana, color: "#F06A6A" },
+  Slack: { Icon: SiSlack, color: "#4A154B" },
+  n8n: { Icon: SiN8N, color: "#FF6584" },
+  Claude: { Icon: SiClaude, color: "#8B5CF6" },
+};
+
+const TechGrid = ({ items }: { items: string[] }) => (
+  <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+    {items.map((item) => {
+      const meta = iconMap[item];
+      const Icon = meta?.Icon ?? Code2;
+      return (
+        <ScrollReveal key={item} type="chip">
+          <div className="group flex items-center gap-3 rounded-xl border border-[var(--border)] bg-[var(--card)] px-4 py-3 text-sm transition-all duration-300 hover:-translate-y-1 hover:border-[var(--accent)]/50 hover:bg-[var(--card-hover)] hover:shadow-lg">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--bg)] transition group-hover:border-[var(--accent)]/30 group-hover:scale-110">
+              <Icon
+                className="h-5 w-5 transition-colors"
+                aria-hidden
+                style={meta?.color ? { color: meta.color } : undefined}
+              />
+            </span>
+            <span className="font-medium text-[var(--muted)] transition-colors group-hover:text-[var(--text)]">
+              {item}
+            </span>
+          </div>
+        </ScrollReveal>
+      );
+    })}
+  </div>
+);
 
 export default function AboutPage() {
   const [isContactOpen, setIsContactOpen] = useState(false);
+
   const roadmapNodes = useMemo(() => {
-    const experienceNodes = resume.experience.map((item) => ({
-      title: item.role,
-      subtitle: item.company,
-      date: item.time,
-      points: [item.summary],
-    }));
-    const educationNodes = resume.education.map((item) => ({
-      title: item.program,
-      subtitle: item.school,
-      date: item.time,
-      points: [item.detail],
-    }));
-    return [...experienceNodes, ...educationNodes];
+    return [
+      ...resume.experience.map((item) => ({
+        title: item.role,
+        subtitle: item.company,
+        date: item.time,
+        points: [item.summary],
+      })),
+      ...resume.education.map((item) => ({
+        title: item.program,
+        subtitle: item.school,
+        date: item.time,
+        points: [item.detail],
+      })),
+    ];
   }, []);
-  const aboutSections = [
+
+  const navSections = [
     { id: "home", label: "Home", href: "/", track: false },
     { id: "about", label: "About" },
-    { id: "projects", label: "Projects", href: "/projects", track: false },
-    {
-      id: "contact",
-      label: "Contact",
-      onClick: () => setIsContactOpen(true),
-      track: false,
-    },
+    { id: "experience", label: "Timeline" },
+    { id: "skills", label: "Tech" },
+    { id: "contact", label: "Contact", onClick: () => setIsContactOpen(true), track: false },
   ];
 
   return (
-    <div className="min-h-screen bg-[var(--bg)] text-[var(--text)]">
-      <TopNav
-        brand={profile.name}
-        sections={aboutSections}
-        socials={profile.socials}
-        baseHref="/about"
-      />
-      <main className="mx-auto w-full max-w-6xl px-6 pb-24 pt-12 md:px-10">
-        <section id="about" data-section className="scroll-mt-24">
+    <div className="min-h-screen bg-[var(--bg)] text-[var(--text)] selection:bg-[var(--accent)]/30">
+      <TopNav brand={profile.name} sections={navSections} socials={profile.socials} baseHref="/about" />
+
+      <main className="mx-auto w-full max-w-6xl px-6 pb-32 pt-16 md:px-10">
+        <section id="about" data-section className="scroll-mt-32">
           <SectionHeader
             number="01"
             title="About Me"
-            subtitle="Backend and integration-focused developer with full-stack experience."
+            subtitle="Bridging the gap between cinematic storytelling and technical engineering."
           />
-          <div className="mt-10 grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
-            <ScrollReveal type="card">
-              <div className="glow-card rounded-2xl border border-[var(--border)] bg-[var(--card)] p-6">
-              <h1 className="text-3xl font-semibold text-[var(--text)]">
-                {profile.name}
-              </h1>
-              <p className="mt-4 text-sm text-[var(--muted)]">
-                {profile.shortBio}
-              </p>
-              <div className="mt-6 flex flex-wrap gap-3">
-                {profile.roles.map((role) => (
-                  <span
-                    key={role}
-                    className="rounded-full border border-[var(--border)] px-4 py-2 text-xs uppercase tracking-[0.2em] text-[var(--muted)]"
-                  >
-                    {role}
-                  </span>
-                ))}
+
+          <div className="mt-12 grid gap-6 md:grid-cols-12">
+            <div className="flex flex-col justify-between rounded-3xl border border-[var(--border)] bg-[var(--card)] p-8 shadow-sm transition hover:border-[var(--accent)]/30 md:col-span-8">
+              <div>
+                <div className="flex items-start justify-between">
+                  <div className="flex gap-2">
+                    {profile.roles.slice(0, 2).map((role) => (
+                      <span
+                        key={role}
+                        className="hidden rounded-full border border-[var(--border)] bg-[var(--bg)] px-3 py-1 text-xs font-medium uppercase tracking-wider text-[var(--muted)] sm:inline-block"
+                      >
+                        {role}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <h1 className="mt-6 text-3xl font-bold text-[var(--text)] md:text-4xl">
+                  {profile.name}
+                </h1>
+                <p className="mt-4 text-lg leading-relaxed text-[var(--muted)]">
+                  {profile.shortBio} I specialize in building scalable backend systems while
+                  keeping a creative eye on the frontend experience.
+                </p>
               </div>
+
+              <div className="mt-8 flex gap-4">
+                <button
+                  onClick={() => setIsContactOpen(true)}
+                  className="group inline-flex items-center gap-2 rounded-full bg-[var(--text)] px-6 py-3 text-sm font-semibold text-[var(--bg)] transition hover:opacity-90"
+                >
+                  Let&apos;s Talk
+                  <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                </button>
+                <a
+                  href="/resume.pdf"
+                  className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] px-6 py-3 text-sm font-semibold text-[var(--text)] transition hover:bg-[var(--card-hover)]"
+                >
+                  Resume <Download className="h-4 w-4" />
+                </a>
               </div>
-            </ScrollReveal>
-            <ScrollReveal type="card">
-              <div className="glow-card rounded-2xl border border-[var(--border)] bg-[var(--card)] p-6">
-              <p className="text-xs uppercase tracking-[0.3em] text-[var(--accent)]">
-                Quick Facts
-              </p>
-              <ul className="mt-4 grid gap-3 text-sm text-[var(--muted)]">
-                <li>Location: {profile.location}</li>
-                <li>Availability: Open to backend + integration roles</li>
-                <li>Focus: APIs, automation, and cloud services</li>
-                <li>Contact: {profile.email}</li>
-              </ul>
+            </div>
+
+            <div className="flex flex-col gap-6 md:col-span-4">
+              <div className="flex-1 rounded-3xl border border-[var(--border)] bg-[var(--card)] p-6">
+                <h3 className="text-sm font-semibold uppercase tracking-wider text-[var(--accent)]">
+                  Status
+                </h3>
+                <div className="mt-4 space-y-4">
+                  <div className="flex items-center gap-3">
+                    <span className="relative flex h-2.5 w-2.5">
+                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-75" />
+                      <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-green-500" />
+                    </span>
+                    <span className="text-sm font-medium">Open for Work</span>
+                  </div>
+                  <hr className="border-[var(--border)]" />
+                  <div className="text-sm text-[var(--muted)]">
+                    <p className="mb-1 font-medium text-[var(--text)]">Location</p>
+                    {profile.location}
+                  </div>
+                  <div className="text-sm text-[var(--muted)]">
+                    <p className="mb-1 font-medium text-[var(--text)]">Focus</p>
+                    Backend &amp; Integration
+                  </div>
+                </div>
+              </div>
+
               <a
-                href="/cv.pdf"
-                className="mt-6 inline-flex items-center justify-center rounded-full bg-[var(--accent)] px-6 py-3 text-sm font-semibold text-[var(--bg)] transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+                href="https://www.k2digitalmedia.ca/"
+                target="_blank"
+                rel="noreferrer"
+                className="group relative overflow-hidden rounded-3xl border border-[var(--border)] bg-gradient-to-br from-[var(--card)] to-[var(--bg)] p-6 transition hover:border-[var(--accent)]"
               >
-                Download CV
+                <div className="absolute top-0 right-0 p-4 opacity-10 transition group-hover:opacity-20">
+                  <Boxes className="h-24 w-24" />
+                </div>
+                <h3 className="text-sm font-semibold uppercase tracking-wider text-[var(--accent)]">
+                  Agency
+                </h3>
+                <p className="mt-2 text-lg font-bold text-[var(--text)]">K2 Digital Media</p>
+                <p className="text-sm text-[var(--muted)]">View my full-service studio work.</p>
               </a>
-              </div>
-            </ScrollReveal>
+            </div>
           </div>
         </section>
-        <section id="experience" data-section className="mt-20 scroll-mt-24">
+
+        <section id="experience" data-section className="mt-24 scroll-mt-24">
           <SectionHeader
             number="02"
-            title="Experience & Education"
-            subtitle="A continuous timeline of roles and education."
+            title="Experience"
+            subtitle="My professional journey through tech and production."
           />
-          <ExperienceRoadmap nodes={roadmapNodes} />
+          <div className="mt-12">
+            <ExperienceRoadmap nodes={roadmapNodes} />
+          </div>
         </section>
 
-        <section id="skills" data-section className="mt-20 scroll-mt-24">
+        <section id="skills" data-section className="mt-24 scroll-mt-24">
           <SectionHeader
             number="03"
-            title="Skills"
-            subtitle="Core front-end and product strengths."
+            title="Technical Arsenal"
+            subtitle="The languages and frameworks I use to build products."
           />
-          <div className="mt-10 flex flex-wrap gap-3">
-            {resume.skills.map((skill) => (
-              <ScrollReveal key={skill} type="chip">
-                <span className="rounded-full border border-[var(--border)] bg-[var(--card)] px-4 py-2 text-xs uppercase tracking-[0.2em] text-[var(--muted)]">
-                  {skill}
-                </span>
-              </ScrollReveal>
-            ))}
-          </div>
+          <TechGrid items={resume.skills} />
         </section>
 
-        <section id="tools" data-section className="mt-20 scroll-mt-24">
+        <section id="tools" data-section className="mt-24 scroll-mt-24">
           <SectionHeader
             number="04"
-            title="Tools"
-            subtitle="The software stack used for collaboration and delivery."
+            title="Workflow"
+            subtitle="The essential software for collaboration and delivery."
           />
-          <div className="mt-10 flex flex-wrap gap-3">
-            {resume.tools.map((tool) => (
-              <ScrollReveal key={tool} type="chip">
-                <span className="rounded-full border border-[var(--border)] bg-[var(--card)] px-4 py-2 text-xs uppercase tracking-[0.2em] text-[var(--muted)]">
-                  {tool}
-                </span>
-              </ScrollReveal>
-            ))}
-          </div>
+          <TechGrid items={resume.tools} />
         </section>
 
+        <section id="agency" data-section className="mt-32">
+          <div className="relative overflow-hidden rounded-[2rem] border border-[var(--border)] bg-[var(--card)] px-6 py-16 text-center md:px-16">
+            <div className="absolute -left-20 -top-20 h-64 w-64 rounded-full bg-[var(--accent)]/10 blur-3xl" />
+            <div className="absolute -bottom-20 -right-20 h-64 w-64 rounded-full bg-blue-500/10 blur-3xl" />
+
+            <div className="relative z-10 mx-auto max-w-2xl">
+              <span className="inline-block rounded-full border border-[var(--border)] bg-[var(--bg)] px-4 py-1.5 text-xs font-medium uppercase tracking-widest text-[var(--muted)]">
+                My Studio
+              </span>
+              <h2 className="mt-6 text-4xl font-bold tracking-tight text-[var(--text)] md:text-5xl">
+                K2 Digital Media
+              </h2>
+              <p className="mt-6 text-lg text-[var(--muted)]">
+                Looking for a full-scale production? I run a digital studio offering cinematic
+                editing, VFX polish, and custom web development.
+              </p>
+
+              <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+                <a
+                  href="https://www.k2digitalmedia.ca/"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[var(--accent)] px-8 text-sm font-semibold text-[var(--bg)] transition hover:brightness-110"
+                >
+                  Visit Studio Website <ArrowUpRight className="h-4 w-4" />
+                </a>
+                <button
+                  onClick={() => setIsContactOpen(true)}
+                  className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-[var(--border)] bg-transparent px-8 text-sm font-semibold text-[var(--text)] transition hover:bg-[var(--card-hover)]"
+                >
+                  Work with Me
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
       </main>
+
       <Footer
         name={profile.name}
         location={profile.location}
@@ -146,6 +292,7 @@ export default function AboutPage() {
         phone={profile.phone}
         socials={profile.socials}
       />
+
       <ContactModal
         isOpen={isContactOpen}
         onClose={() => setIsContactOpen(false)}
@@ -156,4 +303,3 @@ export default function AboutPage() {
     </div>
   );
 }
-
