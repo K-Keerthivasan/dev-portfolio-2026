@@ -17,6 +17,9 @@ export const metadata: Metadata = {
   title: "Dev Portfolio — 2026",
   description:
     "Backend and integration-focused developer portfolio featuring API work, automation, and real-world projects.",
+  icons: {
+    icon: "/Logo.svg",
+  },
   keywords: [
     "Backend developer",
     "API integration",
