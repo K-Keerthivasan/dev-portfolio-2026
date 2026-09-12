@@ -4,6 +4,7 @@ import type { CSSProperties } from "react";
 import { useMemo, useState } from "react";
 import TopNav from "@/components/TopNav";
 import SectionHeader from "@/components/SectionHeader";
+import ProfilePhoto from "@/components/ProfilePhoto";
 import ExperienceRoadmap from "@/components/ExperienceRoadmap";
 import Footer from "@/components/Footer";
 import ContactModal from "@/components/ContactModal";
@@ -134,27 +135,32 @@ export default function AboutPage() {
 
           <div className="mt-12 grid gap-6 md:grid-cols-12">
             <div className="flex flex-col justify-between rounded-3xl border border-[var(--border)] bg-[var(--card)] p-8 shadow-sm transition hover:border-[var(--accent)]/30 md:col-span-8">
-              <div>
-                <div className="flex items-start justify-between">
-                  <div className="flex gap-2">
-                    {profile.roles.slice(0, 2).map((role) => (
+              <div className="flex flex-col gap-6 sm:flex-row sm:items-start">
+                <ProfilePhoto
+                  className="h-36 w-36 shrink-0 sm:h-44 sm:w-44"
+                  rounded="rounded-2xl"
+                />
+                <div className="flex-1">
+                  <div className="flex flex-wrap gap-2">
+                    {profile.roles.map((role) => (
                       <span
                         key={role}
-                        className="hidden rounded-full border border-[var(--border)] bg-[var(--bg)] px-3 py-1 text-xs font-medium uppercase tracking-wider text-[var(--muted)] sm:inline-block"
+                        className="rounded-full border border-[var(--border)] bg-[var(--bg)] px-3 py-1 text-xs font-medium uppercase tracking-wider text-[var(--muted)]"
                       >
                         {role}
                       </span>
                     ))}
                   </div>
-                </div>
 
-                <h1 className="mt-6 text-3xl font-bold text-[var(--text)] md:text-4xl">
-                  {profile.name}
-                </h1>
-                <p className="mt-4 text-lg leading-relaxed text-[var(--muted)]">
-                  {profile.shortBio} I specialize in building scalable backend systems while
-                  keeping a creative eye on the frontend experience.
-                </p>
+                  <h1 className="mt-6 text-3xl font-bold text-[var(--text)] md:text-4xl">
+                    {profile.name}
+                  </h1>
+                  <p className="mt-4 text-lg leading-relaxed text-[var(--muted)]">
+                    {profile.shortBio} I build local-first AI tooling and the
+                    backend systems around it, while keeping a creative eye on
+                    the frontend experience.
+                  </p>
+                </div>
               </div>
 
               <div className="mt-8 flex gap-4">
@@ -238,9 +244,18 @@ export default function AboutPage() {
           <TechGrid items={resume.skills} />
         </section>
 
-        <section id="tools" data-section className="mt-24 scroll-mt-24">
+        <section id="ai" data-section className="mt-24 scroll-mt-24">
           <SectionHeader
             number="04"
+            title="AI & LLM Stack"
+            subtitle="Local-first AI tooling — the models, guards, and pipelines I build with."
+          />
+          <TechGrid items={resume.aiStack} />
+        </section>
+
+        <section id="tools" data-section className="mt-24 scroll-mt-24">
+          <SectionHeader
+            number="05"
             title="Workflow"
             subtitle="The essential software for collaboration and delivery."
           />

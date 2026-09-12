@@ -1,0 +1,148 @@
+import {
+  createPublicClient,
+  isSupabaseConfigured,
+} from "@/lib/supabase/public";
+import { projectsSeed, type SeedProject } from "@/data/projectsSeed";
+import {
+  CATEGORY_LABELS,
+  CATEGORY_ORDER,
+  FEATURED_ROUTE,
+  PROJECTS_TABLE,
+  type OurWorksRow,
+  type ProjectRow,
+} from "@/lib/supabase/types";
+
+/**
+ * Categories whose entries only exist locally, because the shared CMS table does
+ * not carry them yet. These are merged in alongside the CMS rows so the listing
+ * stays complete; everything else comes from Supabase.
+ */
+const SUPPLEMENT_CATEGORIES = new Set(["game-dev", "legacy"]);
+
+/** Maps a raw `our-works` row onto the shape the components expect. */
+function fromOurWorks(row: OurWorksRow): ProjectRow {
+  const category = row.category?.trim() || "web-design";
+  return {
+    id: String(row.id),
+    slug: row.route ?? String(row.id),
+    title: row.title?.trim() ?? "Untitled",
+    subtitle: CATEGORY_LABELS[category] ?? category,
+    category,
+    short_description: row.description?.trim() ?? "",
+    content: row.content ?? "",
+    contentFormat: "html",
+    tags: [],
+    thumbnail: row.thumbnailURL?.trim() || null,
+    live_url: row.demo_link?.trim() || null,
+    repo_url: null,
+    videoUrl: row.videoURL?.trim() || null,
+    featured: row.route === FEATURED_ROUTE,
+    published: true,
+    sort_order: row.id,
+  };
+}
+
+function fromSeed(project: SeedProject, index: number): ProjectRow {
+  return {
+    id: `seed-${project.slug}`,
+    slug: project.slug,
+    title: project.title,
+    subtitle: project.subtitle,
+    category: project.category,
+    short_description: project.short_description,
+    content: project.content,
+    contentFormat: "markdown",
+    tags: project.tags,
+    thumbnail: project.thumbnail,
+    live_url: project.live_url,
+    repo_url: project.repo_url,
+    videoUrl: null,
+    featured: project.featured,
+    published: project.published,
+    sort_order: 1000 + index,
+  };
+}
+
+/** Complete local fallback, used when Supabase is unreachable. */
+function fallbackRows(): ProjectRow[] {
+  return projectsSeed.map(fromSeed);
+}
+
+/** Local-only entries that the CMS does not hold, merged into the CMS listing. */
+function supplementRows(cmsSlugs: Set<string>): ProjectRow[] {
+  return projectsSeed
+    .map(fromSeed)
+    .filter(
+      (project) =>
+        SUPPLEMENT_CATEGORIES.has(project.category) &&
+        !cmsSlugs.has(project.slug)
+    );
+}
+
+export type ProjectGroup = {
+  category: string;
+  label: string;
+  items: ProjectRow[];
+};
+
+/**
+ * Projects for the public site: CMS rows filtered to the categories this
+ * portfolio shows, plus the local game-dev and legacy supplement.
+ *
+ * Falls back to the local seed entirely when Supabase is not configured or
+ * unreachable, so the site never renders an empty projects page.
+ */
+export async function getPublishedProjects(): Promise<ProjectRow[]> {
+  if (!isSupabaseConfigured()) return fallbackRows();
+
+  const supabase = createPublicClient();
+  if (!supabase) return fallbackRows();
+
+  const { data, error } = await supabase
+    .from(PROJECTS_TABLE)
+    .select("*")
+    .order("id", { ascending: true });
+
+  if (error || !data || data.length === 0) {
+    if (error) {
+      console.error("[projects] Supabase read failed:", error.message);
+    }
+    return fallbackRows();
+  }
+
+  const shown = new Set(CATEGORY_ORDER);
+  const cmsRows = (data as OurWorksRow[])
+    .map(fromOurWorks)
+    .filter((project) => shown.has(project.category));
+
+  const cmsSlugs = new Set(cmsRows.map((project) => project.slug));
+
+  return [...cmsRows, ...supplementRows(cmsSlugs)];
+}
+
+export async function getProjectBySlug(
+  slug: string
+): Promise<ProjectRow | null> {
+  const projects = await getPublishedProjects();
+  return projects.find((project) => project.slug === slug) ?? null;
+}
+
+/** Groups projects into the site's display categories, dropping empty groups. */
+export function groupProjects(projects: ProjectRow[]): ProjectGroup[] {
+  const known = new Set(CATEGORY_ORDER);
+  const extras = Array.from(
+    new Set(projects.map((p) => p.category).filter((c) => !known.has(c)))
+  ).sort();
+
+  return [...CATEGORY_ORDER, ...extras]
+    .map((category) => ({
+      category,
+      label: CATEGORY_LABELS[category] ?? category,
+      items: projects.filter((project) => project.category === category),
+    }))
+    .filter((group) => group.items.length > 0);
+}
+
+export function getFeaturedProject(projects: ProjectRow[]): ProjectRow | null {
+  return projects.find((project) => project.featured) ?? null;
+}

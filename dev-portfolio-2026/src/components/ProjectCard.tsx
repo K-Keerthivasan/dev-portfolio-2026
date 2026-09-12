@@ -1,16 +1,24 @@
 "use client";
 
+import Link from "next/link";
 import { motion } from "framer-motion";
-import type { Project } from "@/data/profile";
+import type { ProjectRow } from "@/lib/supabase/types";
 
 type ProjectCardProps = {
-  project: Project;
+  project: ProjectRow;
   ctaLabel?: string;
 };
 
+function initials(title: string) {
+  return title
+    .split(" ")
+    .slice(0, 2)
+    .map((word) => word[0])
+    .join("");
+}
+
 export default function ProjectCard({ project, ctaLabel }: ProjectCardProps) {
   const primaryLabel = ctaLabel ?? "View project";
-  const thumbnailSrc = project.thumbnail ?? "https://i.imgur.com/placeholder.png";
   return (
     <motion.article
       initial={{ opacity: 0, y: 20, scale: 0.98 }}
@@ -22,27 +30,45 @@ export default function ProjectCard({ project, ctaLabel }: ProjectCardProps) {
       <div className="pointer-events-none absolute inset-0 opacity-0 transition duration-300 group-hover:opacity-100">
         <div className="absolute -top-24 right-0 h-56 w-56 rounded-full bg-[radial-gradient(circle,_rgba(79,140,255,0.35),_transparent_70%)] blur-2xl" />
       </div>
-      <div className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--bg)]">
-        <img
-          src={thumbnailSrc}
-          alt={`${project.title} thumbnail`}
-          className="h-40 w-full object-cover"
-          loading="lazy"
-        />
-      </div>
+      <Link
+        href={`/projects/${project.slug}`}
+        className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--bg)]"
+      >
+        {project.thumbnail ? (
+          <img
+            src={project.thumbnail}
+            alt={`${project.title} thumbnail`}
+            className="h-40 w-full object-cover transition duration-500 group-hover:scale-105"
+            loading="lazy"
+          />
+        ) : (
+          <div className="flex h-40 w-full items-center justify-center bg-[linear-gradient(135deg,_rgba(79,140,255,0.18),_transparent_70%)] text-3xl font-semibold tracking-tight text-[var(--muted)]">
+            {initials(project.title)}
+          </div>
+        )}
+      </Link>
       <div className="flex items-center justify-between text-xs uppercase tracking-[0.2em] text-[var(--muted)]">
         <span>{project.subtitle}</span>
-        {project.links.live ? (
+        {project.live_url ? (
           <a
-            href={project.links.live}
+            href={project.live_url}
+            target="_blank"
+            rel="noreferrer"
             className="text-[var(--accent)] transition hover:text-[var(--text)]"
           >
             Demo
           </a>
         ) : null}
       </div>
-      <h3 className="text-xl font-semibold text-[var(--text)]">{project.title}</h3>
-      <p className="text-sm text-[var(--muted)]">{project.description}</p>
+      <h3 className="text-xl font-semibold text-[var(--text)]">
+        <Link
+          href={`/projects/${project.slug}`}
+          className="transition hover:text-[var(--accent)]"
+        >
+          {project.title}
+        </Link>
+      </h3>
+      <p className="text-sm text-[var(--muted)]">{project.short_description}</p>
       <div className="mt-auto flex flex-wrap gap-2">
         {project.tags.map((tag) => (
           <span
@@ -54,17 +80,17 @@ export default function ProjectCard({ project, ctaLabel }: ProjectCardProps) {
         ))}
       </div>
       <div className="mt-4 flex flex-wrap gap-3 text-sm">
-        {project.links.live ? (
+        <Link
+          href={`/projects/${project.slug}`}
+          className="inline-flex items-center gap-2 rounded-full border border-transparent bg-[var(--accent)] px-4 py-2 font-semibold text-[var(--bg)] transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+        >
+          {primaryLabel}
+        </Link>
+        {project.repo_url ? (
           <a
-            href={project.links.live}
-            className="inline-flex items-center gap-2 rounded-full border border-transparent bg-[var(--accent)] px-4 py-2 font-semibold text-[var(--bg)] transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
-          >
-            {primaryLabel}
-          </a>
-        ) : null}
-        {project.links.github ? (
-          <a
-            href={project.links.github}
+            href={project.repo_url}
+            target="_blank"
+            rel="noreferrer"
             className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] px-4 py-2 font-semibold text-[var(--text)] transition hover:border-[var(--accent)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
           >
             View repo

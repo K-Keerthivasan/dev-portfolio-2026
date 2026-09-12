@@ -1,29 +1,31 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import TopNav from "@/components/TopNav";
 import SectionHeader from "@/components/SectionHeader";
 import StatChips from "@/components/StatChips";
 import Footer from "@/components/Footer";
 import ContactModal from "@/components/ContactModal";
 import ScrollReveal from "@/components/ScrollReveal";
+import ProfilePhoto from "@/components/ProfilePhoto";
 import { profile } from "@/data/profile";
 
 const services = [
   {
-    title: "API + Integration",
+    title: "AI & LLM Engineering",
     description:
-      "Designing and shipping reliable REST APIs with clean contracts and secure data flows.",
+      "Local-first AI tools with deterministic guards — truth-checked generation, tool calling, and agent workflows that run on your own hardware.",
   },
   {
     title: "Automation Pipelines",
     description:
-      "LLM-assisted workflows, tool-calling, and orchestration for faster ops and content delivery.",
+      "n8n and Python orchestration, self-hosted stacks, and scraper-to-output pipelines that remove the manual steps.",
   },
   {
     title: "Full-Stack Delivery",
     description:
-      "Next.js frontends backed by Node.js, Firebase, or Supabase for production-ready apps.",
+      "Next.js frontends backed by Supabase, Node.js, or Firebase, shipped as production-ready products with their own CMS.",
   },
 ];
 
@@ -65,12 +67,12 @@ export default function Home() {
             <div className="flex flex-col gap-6">
               <ScrollReveal type="text">
                 <p className="text-xs font-semibold uppercase tracking-[0.4em] text-[var(--muted)]">
-                  Digital Product Studio
+                  AI Developer · Automation Builder
                 </p>
               </ScrollReveal>
               <ScrollReveal type="header">
                 <h1 className="glow-text text-4xl font-semibold tracking-tight text-[var(--text)] sm:text-5xl lg:text-6xl">
-                  Building premium web experiences with focus, clarity, and flow.
+                  Building local-first AI tools, automation, and premium web products.
                 </h1>
               </ScrollReveal>
               <ScrollReveal type="text">
@@ -83,18 +85,18 @@ export default function Home() {
               </ScrollReveal>
               <ScrollReveal type="text">
                 <p className="max-w-xl text-base text-[var(--muted)]">
-                  I build crisp, high-performing web experiences for startups and teams who care
-                  about craft, clarity, and speed.
+                  I build AI systems that run on your own hardware, automation that removes the
+                  manual steps, and web products that ship with the backend already in place.
                 </p>
               </ScrollReveal>
               <ScrollReveal type="text">
                 <div className="flex flex-wrap items-center gap-4">
-                  <a
+                  <Link
                     href="/projects"
                     className="inline-flex items-center gap-2 rounded-full border border-transparent bg-[var(--accent)] px-6 py-3 text-sm font-semibold text-[var(--bg)] transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
                   >
                     View projects
-                  </a>
+                  </Link>
                   <button
                     type="button"
                     onClick={() => setIsContactOpen(true)}
@@ -115,15 +117,18 @@ export default function Home() {
 
           <div className="flex flex-col gap-6">
             <ScrollReveal type="card">
+              <ProfilePhoto className="aspect-[4/3] w-full" />
+            </ScrollReveal>
+            <ScrollReveal type="card">
               <div className="glow-card rounded-2xl border border-[var(--border)] bg-[var(--card)] p-6">
               <p className="text-xs uppercase tracking-[0.3em] text-[var(--accent)]">
                 Currently
               </p>
               <h2 className="mt-3 text-2xl font-semibold text-[var(--text)]">
-                Building bold, focused interfaces for ambitious teams.
+                Building local AI tooling and the systems around it.
               </h2>
               <p className="mt-3 text-sm text-[var(--muted)]">
-                Strategy, UI, and engineering delivered in tight weekly sprints.
+                Truth-guarded LLM pipelines, self-hosted automation, and full-stack delivery.
               </p>
               </div>
             </ScrollReveal>
@@ -133,9 +138,9 @@ export default function Home() {
                 Focus
               </p>
               <ul className="mt-4 grid gap-3 text-sm text-[var(--muted)]">
-                <li>Design systems + UI kits</li>
-                <li>Marketing and product sites</li>
-                <li>Performance and accessibility</li>
+                <li>Local LLM tooling + AI agents</li>
+                <li>Automation and integration pipelines</li>
+                <li>Full-stack product delivery</li>
               </ul>
               </div>
             </ScrollReveal>
