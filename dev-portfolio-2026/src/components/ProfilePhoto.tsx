@@ -6,9 +6,8 @@ import { profile } from "@/data/profile";
 /**
  * Profile photo with a built-in placeholder.
  *
- * Drop an image at the path in `profile.photo.src` (default /public/profile-photo.jpg)
- * and it appears automatically. Until then — or if the file 404s — this renders
- * a labelled placeholder rather than a broken image.
+ * Reads the file at `profile.photo.src`. If that 404s, this renders a labelled
+ * placeholder rather than a broken image.
  */
 export default function ProfilePhoto({
   className = "",
@@ -44,6 +43,7 @@ export default function ProfilePhoto({
           alt={profile.photo.alt}
           onError={() => setFailed(true)}
           className="h-full w-full object-cover"
+          style={{ objectPosition: profile.photo.objectPosition }}
         />
       )}
       <div className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-white/5" />

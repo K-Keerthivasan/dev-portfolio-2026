@@ -14,10 +14,12 @@ export const profile = {
   ],
   shortBio:
     "AI and backend developer building local-first AI tools, automation pipelines, and full-stack web products — from truth-guarded LLM generators and self-hosted content studios to Next.js applications on Supabase.",
-  /** Photo shown on Home and About. Drop a file in /public and point here. */
+  /** Photo shown on About. Swap the file in /public and update this path. */
   photo: {
-    src: "/profile-photo.jpg",
+    src: "/about-portrait.jpg",
     alt: "Keerthivasan",
+    /** Crop focus, so a square frame keeps the face centred rather than the torso. */
+    objectPosition: "center 22%",
   },
   location: "Canada",
   email: "kkvasan99@gmail.com",

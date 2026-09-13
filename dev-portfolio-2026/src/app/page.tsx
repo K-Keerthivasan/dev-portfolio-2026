@@ -8,7 +8,6 @@ import StatChips from "@/components/StatChips";
 import Footer from "@/components/Footer";
 import ContactModal from "@/components/ContactModal";
 import ScrollReveal from "@/components/ScrollReveal";
-import ProfilePhoto from "@/components/ProfilePhoto";
 import { profile } from "@/data/profile";
 
 const services = [
@@ -116,9 +115,6 @@ export default function Home() {
           </ScrollReveal>
 
           <div className="flex flex-col gap-6">
-            <ScrollReveal type="card">
-              <ProfilePhoto className="aspect-[4/3] w-full" />
-            </ScrollReveal>
             <ScrollReveal type="card">
               <div className="glow-card rounded-2xl border border-[var(--border)] bg-[var(--card)] p-6">
               <p className="text-xs uppercase tracking-[0.3em] text-[var(--accent)]">
