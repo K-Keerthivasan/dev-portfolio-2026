@@ -17,7 +17,12 @@ import {
  * not carry them yet. These are merged in alongside the CMS rows so the listing
  * stays complete; everything else comes from Supabase.
  */
-const SUPPLEMENT_CATEGORIES = new Set(["game-dev", "legacy"]);
+const SUPPLEMENT_CATEGORIES = new Set([
+  "ui-ux",
+  "brand-design",
+  "game-dev",
+  "legacy",
+]);
 
 /** Maps a raw `our-works` row onto the shape the components expect. */
 function fromOurWorks(row: OurWorksRow): ProjectRow {
@@ -36,6 +41,7 @@ function fromOurWorks(row: OurWorksRow): ProjectRow {
     live_url: row.demo_link?.trim() || null,
     repo_url: null,
     videoUrl: row.videoURL?.trim() || null,
+    gallery: [],
     featured: row.route === FEATURED_ROUTE,
     published: true,
     sort_order: row.id,
@@ -57,6 +63,7 @@ function fromSeed(project: SeedProject, index: number): ProjectRow {
     live_url: project.live_url,
     repo_url: project.repo_url,
     videoUrl: null,
+    gallery: project.gallery ?? [],
     featured: project.featured,
     published: project.published,
     sort_order: 1000 + index,
@@ -87,7 +94,8 @@ export type ProjectGroup = {
 
 /**
  * Projects for the public site: CMS rows filtered to the categories this
- * portfolio shows, plus the local game-dev and legacy supplement.
+ * portfolio shows, plus the local UI/UX, brand design, game-dev and legacy
+ * supplement.
  *
  * Falls back to the local seed entirely when Supabase is not configured or
  * unreachable, so the site never renders an empty projects page.

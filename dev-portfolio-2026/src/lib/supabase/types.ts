@@ -20,6 +20,13 @@ export type OurWorksRow = {
   demo_link: string | null;
 };
 
+/** One captioned image in a project's gallery (local supplement entries only). */
+export type GalleryImage = {
+  src: string;
+  /** Doubles as the alt text, so describe what the image shows. */
+  caption: string;
+};
+
 /** The normalised shape the site's components consume. */
 export type ProjectRow = {
   id: string;
@@ -36,6 +43,8 @@ export type ProjectRow = {
   live_url: string | null;
   repo_url: string | null;
   videoUrl: string | null;
+  /** Extra screenshots/artwork shown under the hero image. Empty for CMS rows. */
+  gallery: GalleryImage[];
   featured: boolean;
   published: boolean;
   sort_order: number;
@@ -43,6 +52,8 @@ export type ProjectRow = {
 
 export const CATEGORY_LABELS: Record<string, string> = {
   "web-design": "Web Design",
+  "ui-ux": "UI/UX Design",
+  "brand-design": "Brand Design",
   automation: "Automation",
   devops: "DevOps",
   "web-design-template": "Website Templates",
@@ -62,6 +73,8 @@ export const CATEGORY_LABELS: Record<string, string> = {
  */
 export const CATEGORY_ORDER: string[] = [
   "web-design",
+  "ui-ux",
+  "brand-design",
   "automation",
   "devops",
   "web-design-template",

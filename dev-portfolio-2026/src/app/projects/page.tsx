@@ -3,7 +3,15 @@ import {
   getPublishedProjects,
   groupProjects,
 } from "@/lib/projects";
+import type { Metadata } from "next";
 import ProjectsView from "./ProjectsView";
+
+export const metadata: Metadata = {
+  title: "Projects",
+  description:
+    "Websites, UI/UX and brand design, automation, DevOps and game development projects by Keerthivasan.",
+  alternates: { canonical: "/projects" },
+};
 
 export const revalidate = 60;
 

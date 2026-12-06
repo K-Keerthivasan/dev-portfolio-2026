@@ -2,6 +2,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import ProjectBody from "@/components/ProjectBody";
+import ProjectGallery from "@/components/ProjectGallery";
+import { SITE_URL } from "@/lib/site";
 import { getProjectBySlug, getPublishedProjects } from "@/lib/projects";
 import { CATEGORY_LABELS } from "@/lib/supabase/types";
 import ProjectDetailShell from "./ProjectDetailShell";
@@ -22,14 +24,24 @@ export async function generateMetadata({
   const project = await getProjectBySlug(slug);
   if (!project) return { title: "Project not found" };
 
+  const images = project.thumbnail ? [project.thumbnail] : undefined;
   return {
-    title: `${project.title} — Dev Portfolio`,
+    // The root layout's title template appends the site name.
+    title: project.title,
     description: project.short_description,
+    alternates: { canonical: `/projects/${project.slug}` },
     openGraph: {
       title: project.title,
       description: project.short_description,
       type: "article",
-      images: project.thumbnail ? [project.thumbnail] : undefined,
+      url: `/projects/${project.slug}`,
+      images,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: project.title,
+      description: project.short_description,
+      images,
     },
   };
 }
@@ -47,8 +59,30 @@ export default async function ProjectDetailPage({ params }: PageProps) {
     )
     .slice(0, 3);
 
+  // LEARNING NOTE: JSON-LD describes the page to search engines in a fixed
+  // vocabulary (schema.org), independent of how the HTML happens to look.
+  const absolute = (src: string) => (src.startsWith("http") ? src : `${SITE_URL}${src}`);
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    name: project.title,
+    headline: project.subtitle,
+    description: project.short_description,
+    url: `${SITE_URL}/projects/${project.slug}`,
+    genre: CATEGORY_LABELS[project.category] ?? project.category,
+    keywords: project.tags.join(", "),
+    image: [project.thumbnail, ...project.gallery.map((image) => image.src)]
+      .filter((src): src is string => Boolean(src))
+      .map(absolute),
+    creator: { "@type": "Person", name: "Keerthivasan", url: SITE_URL },
+  };
+
   return (
     <ProjectDetailShell>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      />
       <main className="mx-auto w-full max-w-4xl px-6 pb-24 pt-12 md:px-10">
         <Link
           href="/projects"
@@ -117,6 +151,12 @@ export default async function ProjectDetailPage({ params }: PageProps) {
             />
           </div>
         ) : null}
+
+        <ProjectGallery
+          title={project.title}
+          // The hero image above already shows the thumbnail; don't repeat it.
+          images={project.gallery.filter((image) => image.src !== project.thumbnail)}
+        />
 
         <article className="mt-12 rounded-3xl border border-[var(--border)] bg-[var(--card)] p-6 md:p-10">
           <ProjectBody project={project} />

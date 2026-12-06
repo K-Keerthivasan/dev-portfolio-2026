@@ -16,6 +16,8 @@ export type SeedProject = {
   category:
     | "featured"
     | "web-design"
+    | "ui-ux"
+    | "brand-design"
     | "automation"
     | "devops"
     | "game-dev"
@@ -24,6 +26,8 @@ export type SeedProject = {
   content: string;
   tags: string[];
   thumbnail: string | null;
+  /** Optional captioned images rendered on the project page. */
+  gallery?: { src: string; caption: string }[];
   live_url: string | null;
   repo_url: string | null;
   featured: boolean;
@@ -32,6 +36,171 @@ export type SeedProject = {
 };
 
 export const projectsSeed: SeedProject[] = [
+  // --- UI/UX and brand design (local only: the shared CMS table is K2's) ---
+  {
+    slug: "website-ui-ux",
+    title: "Website UI/UX: K2, Dev & Film",
+    subtitle: "Three live sites, three visual languages",
+    category: "ui-ux",
+    short_description:
+      "UI/UX design for k2digitalmedia.ca, this developer portfolio and my film portfolio: information architecture, responsive layouts and the component system they share.",
+    content: `## The brief
+
+Three audiences, three sites: K2 Digital Media sells studio services to businesses, this site shows engineering work to hiring teams, and the film portfolio shows creative work to studios and brands. Each needed its own personality without three separate codebases' worth of decisions.
+
+## What I designed
+
+- **k2digitalmedia.ca**: service-led home page, a works library that also feeds this portfolio, and a contact flow that asks only what a quote needs.
+- **dev.kkvasan.ca**: content-first project index grouped by discipline, with a WebGL water background that stays behind the content instead of competing with it.
+- **film.kkvasan.ca**: motion-first: a projector hero, a filterable gallery and lightbox carousels for reels and stills.
+
+## Process
+
+- Mapped each audience's top three questions and made the first screen answer them.
+- Designed mobile-first, then checked every layout at phone, tablet and desktop widths.
+- Kept one spacing scale, type ramp and card pattern across all three, swapping only colour, type and motion.
+
+## Outcome
+
+All three are live on Next.js and Supabase, and content updates go through the CMS instead of code changes.`,
+    tags: ["UI Design", "UX", "Responsive", "Next.js", "Design Systems"],
+    thumbnail: "/work/ui-k2-home-desktop.webp",
+    gallery: [
+      { src: "/work/ui-k2-home-desktop.webp", caption: "k2digitalmedia.ca home page on desktop" },
+      { src: "/work/ui-k2-home-mobile.webp", caption: "k2digitalmedia.ca on a phone" },
+      { src: "/work/ui-dev-home-desktop.webp", caption: "dev.kkvasan.ca home page on desktop" },
+      { src: "/work/ui-dev-projects-desktop.webp", caption: "dev.kkvasan.ca project index grouped by discipline" },
+      { src: "/work/ui-dev-home-mobile.webp", caption: "dev.kkvasan.ca on a phone" },
+      { src: "/work/ui-film-gallery-desktop.webp", caption: "film.kkvasan.ca gallery with category filters" },
+      { src: "/work/ui-film-home-mobile.webp", caption: "film.kkvasan.ca on a phone" },
+    ],
+    live_url: "https://k2digitalmedia.ca/",
+    repo_url: null,
+    featured: false,
+    published: true,
+    sort_order: 5,
+  },
+  {
+    slug: "shorts-factory-ui",
+    title: "Shorts Factory: Editor UI",
+    subtitle: "Desktop video editor for Reels and Shorts",
+    category: "ui-ux",
+    short_description:
+      "Interface design for my native short-form video editor: a pro timeline, colour and export tools, plus a template library that turns long footage into finished Reels.",
+    content: `## The problem
+
+Cutting one long video into a week of Reels meant bouncing between an NLE, a design tool and a scheduler. I wanted one app where the edit, the branded template and the publish step live together.
+
+## Interface decisions
+
+- **Familiar layout first**: effect controls, program monitor, colour panel and a multi-track timeline sit where editors expect them, so there is nothing to relearn.
+- **Templates as a panel, not a mode**: 21 reel layouts (hooks, captions, tips, quotes, splits, end cards) apply in place on the timeline.
+- **Safe zones always visible**: the 9:16 frame shows the platform UI overlap, so captions never land under the like button.
+- **Publish where you export**: Instagram Reels and YouTube Shorts are export targets with scheduling, not a separate tool.
+
+## Build
+
+Native desktop app on a Rust NLE core (it started as an Electron tool with seven layouts), with local AI drafting the caption cards.`,
+    tags: ["Product UI", "Desktop App", "Rust", "Video", "Templates"],
+    thumbnail: "/work/filmcraft-hero.webp",
+    gallery: [
+      { src: "/work/filmcraft-hero.webp", caption: "Editor workspace: effect controls, program monitor, colour panel and timeline" },
+      { src: "/work/filmcraft-timeline.webp", caption: "Multi-track timeline with titles, B-roll and audio" },
+      { src: "/work/filmcraft-color.webp", caption: "Colour page" },
+      { src: "/work/filmcraft-scopes.webp", caption: "Scopes for exposure and colour checks" },
+      { src: "/work/filmcraft-export.webp", caption: "Export presets for Reels, Shorts and long-form" },
+      { src: "/work/k2-reels.webp", caption: "The reel template set the editor applies, in the K2 brand" },
+    ],
+    live_url: null,
+    repo_url: null,
+    featured: false,
+    published: true,
+    sort_order: 6,
+  },
+  {
+    slug: "k2-jkr-brand-system",
+    title: "K2 x JKR Brand System",
+    subtitle: "Design tokens and social templates for two brands",
+    category: "brand-design",
+    short_description:
+      "I fixed the colour and font drift across both brands' social templates, rebuilt them as one token system, and designed post, Reels and platform kits in three colourways each.",
+    content: `## The problem
+
+Two brands, years of templates and no single source of truth: the K2 templates used four different blues, JKR three reds, and the fonts changed from post to post.
+
+## The system
+
+- **Tokens**: one palette per brand (K2 navy #0A0F1E with teal #00B4C8 and green #00C896; JKR black #0B0B0F with red #ED1C24) plus accessible text tints.
+- **Type**: Roboto for headlines and body (K2 bold sentence case, JKR black uppercase) and Roboto Mono for labels.
+- **Colourways**: three per brand (K2 Navy, Teal and Light; JKR Black, Red and White), so a feed stays varied but on-brand.
+- **Safe zones**: 9:16 keeps 250 px top and 300 px bottom clear; banners keep the left 22% clear for avatars.
+
+## Deliverables
+
+| Kit | Contents |
+| --- | --- |
+| Posts | Title, content, quote, offer, breaking, outro, each in 3 colourways |
+| Reels | Hook, caption, tips, quote, split, brief and end cards |
+| Platforms | YouTube thumbnails, LinkedIn banners, Pinterest pins, avatars, highlight covers |
+
+The templates are HTML/CSS, so my automation tools (K2 Press and Shorts Factory) render them directly.`,
+    tags: ["Brand Identity", "Design Tokens", "Social Templates", "Graphic Design"],
+    thumbnail: "/work/brand-system.webp",
+    gallery: [
+      { src: "/work/brand-system.webp", caption: "Brand system v2: tokens, type, colourways and safe zones" },
+      { src: "/work/k2-variations.webp", caption: "K2 post layouts in the Navy, Teal and Light colourways" },
+      { src: "/work/jkr-variations.webp", caption: "JKR post layouts in the Black, Red and White colourways" },
+      { src: "/work/k2-reels.webp", caption: "K2 Reels kit" },
+      { src: "/work/jkr-reels.webp", caption: "JKR Reels kit" },
+      { src: "/work/k2-platforms.webp", caption: "K2 thumbnails, banners, pins and highlight covers" },
+    ],
+    live_url: null,
+    repo_url: null,
+    featured: false,
+    published: true,
+    sort_order: 7,
+  },
+  {
+    slug: "brand-concept-series",
+    title: "Brand Concept Series",
+    subtitle: "Unofficial spec work for well-known brands",
+    category: "brand-design",
+    short_description:
+      "Self-initiated concepts across packaging, out-of-home, social ads, editorial and stationery. Not affiliated with or endorsed by the brands shown.",
+    content: `## Why
+
+Spec briefs keep my range honest: each piece picks one brand, one format and one line of strategy, then designs to it.
+
+## The set
+
+- **Nike**: "Run the city" billboard for a 5 AM running club.
+- **Spotify**: Wrapped Instagram story ads.
+- **Penguin Classics**: a Frankenstein cover built on a stitched, lightning-split title.
+- **WIRED**: "The machines are dreaming" cover.
+- **LaCroix**: a summer can range.
+- **Starbucks**: holiday cups.
+- **Duolingo**: "Your streak misses you" bus-shelter poster.
+- **Patagonia**: stationery and identity set.
+
+All brand names and marks belong to their owners. These are portfolio concepts only.`,
+    tags: ["Packaging", "Advertising", "Editorial", "Concept Work"],
+    thumbnail: "/work/spotify-wrapped-ads.webp",
+    gallery: [
+      { src: "/work/nike-billboard.webp", caption: "Nike concept: Run the city billboard" },
+      { src: "/work/spotify-wrapped-ads.webp", caption: "Spotify concept: Wrapped story ads" },
+      { src: "/work/penguin-frankenstein.webp", caption: "Penguin Classics concept: Frankenstein cover" },
+      { src: "/work/wired-cover.webp", caption: "WIRED concept: magazine cover" },
+      { src: "/work/lacroix-cans.webp", caption: "LaCroix concept: summer cans" },
+      { src: "/work/starbucks-holiday-cups.webp", caption: "Starbucks concept: holiday cups" },
+      { src: "/work/duolingo-bus-shelter.webp", caption: "Duolingo concept: bus-shelter poster" },
+      { src: "/work/patagonia-stationery.webp", caption: "Patagonia concept: stationery set" },
+    ],
+    live_url: null,
+    repo_url: null,
+    featured: false,
+    published: true,
+    sort_order: 8,
+  },
   {
     slug: "k2-digital-media",
     title: "K2 Digital Media",
