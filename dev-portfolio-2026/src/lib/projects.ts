@@ -21,6 +21,8 @@ const SUPPLEMENT_CATEGORIES = new Set([
   "ui-ux",
   "game-dev",
   "legacy",
+  // My own brand work sits in "Others" next to K2's graphic design rows.
+  "graphic-design",
 ]);
 
 /** Maps a raw `our-works` row onto the shape the components expect. */

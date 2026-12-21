@@ -20,7 +20,8 @@ export type SeedProject = {
     | "automation"
     | "devops"
     | "game-dev"
-    | "legacy";
+    | "legacy"
+    | "graphic-design";
   short_description: string;
   content: string;
   tags: string[];
@@ -712,5 +713,88 @@ A full-stack blogging platform with authoring, publishing, and content upload ha
     published: true,
     sort_order: 240,
   },
-];
+  {
+    slug: "k2-jkr-brand-system",
+    title: "K2 x JKR Brand System",
+    subtitle: "Design tokens and social templates for two brands",
+    category: "graphic-design",
+    short_description:
+      "I fixed the colour and font drift across both brands' social templates, rebuilt them as one token system, and designed post, Reels and platform kits in three colourways each.",
+    content: `## The problem
 
+Two brands, years of templates and no single source of truth: the K2 templates used four different blues, JKR three reds, and the fonts changed from post to post.
+
+## The system
+
+- **Tokens**: one palette per brand (K2 navy #0A0F1E with teal #00B4C8 and green #00C896; JKR black #0B0B0F with red #ED1C24) plus accessible text tints.
+- **Type**: Roboto for headlines and body (K2 bold sentence case, JKR black uppercase) and Roboto Mono for labels.
+- **Colourways**: three per brand (K2 Navy, Teal and Light; JKR Black, Red and White), so a feed stays varied but on-brand.
+- **Safe zones**: 9:16 keeps 250 px top and 300 px bottom clear; banners keep the left 22% clear for avatars.
+
+## Deliverables
+
+| Kit | Contents |
+| --- | --- |
+| Posts | Title, content, quote, offer, breaking, outro, each in 3 colourways |
+| Reels | Hook, caption, tips, quote, split, brief and end cards |
+| Platforms | YouTube thumbnails, LinkedIn banners, Pinterest pins, avatars, highlight covers |
+
+The templates are HTML/CSS, so my automation tools (K2 Press and Reels Studio) render them directly.`,
+    tags: ["Brand Identity", "Design Tokens", "Social Templates", "Graphic Design"],
+    thumbnail: "/work/brand-system.webp",
+    gallery: [
+      { src: "/work/brand-system.webp", caption: "Brand system v2: tokens, type, colourways and safe zones" },
+      { src: "/work/k2-variations.webp", caption: "K2 post layouts in the Navy, Teal and Light colourways" },
+      { src: "/work/jkr-variations.webp", caption: "JKR post layouts in the Black, Red and White colourways" },
+      { src: "/work/k2-reels.webp", caption: "K2 Reels kit" },
+      { src: "/work/jkr-reels.webp", caption: "JKR Reels kit" },
+      { src: "/work/k2-platforms.webp", caption: "K2 thumbnails, banners, pins and highlight covers" },
+    ],
+    live_url: null,
+    repo_url: null,
+    featured: false,
+    published: true,
+    sort_order: 2000,
+  },
+  {
+    slug: "brand-concept-series",
+    title: "Brand Concept Series",
+    subtitle: "Unofficial spec work for well-known brands",
+    category: "graphic-design",
+    short_description:
+      "Self-initiated concepts across packaging, out-of-home, social ads, editorial and stationery. Not affiliated with or endorsed by the brands shown.",
+    content: `## Why
+
+Spec briefs keep my range honest: each piece picks one brand, one format and one line of strategy, then designs to it.
+
+## The set
+
+- **Nike**: "Run the city" billboard for a 5 AM running club.
+- **Spotify**: Wrapped Instagram story ads.
+- **Penguin Classics**: a Frankenstein cover built on a stitched, lightning-split title.
+- **WIRED**: "The machines are dreaming" cover.
+- **LaCroix**: a summer can range.
+- **Starbucks**: holiday cups.
+- **Duolingo**: "Your streak misses you" bus-shelter poster.
+- **Patagonia**: stationery and identity set.
+
+All brand names and marks belong to their owners. These are portfolio concepts only.`,
+    tags: ["Packaging", "Advertising", "Editorial", "Concept Work"],
+    thumbnail: "/work/spotify-wrapped-ads.webp",
+    gallery: [
+      { src: "/work/nike-billboard.webp", caption: "Nike concept: Run the city billboard" },
+      { src: "/work/spotify-wrapped-ads.webp", caption: "Spotify concept: Wrapped story ads" },
+      { src: "/work/penguin-frankenstein.webp", caption: "Penguin Classics concept: Frankenstein cover" },
+      { src: "/work/wired-cover.webp", caption: "WIRED concept: magazine cover" },
+      { src: "/work/lacroix-cans.webp", caption: "LaCroix concept: summer cans" },
+      { src: "/work/starbucks-holiday-cups.webp", caption: "Starbucks concept: holiday cups" },
+      { src: "/work/duolingo-bus-shelter.webp", caption: "Duolingo concept: bus-shelter poster" },
+      { src: "/work/patagonia-stationery.webp", caption: "Patagonia concept: stationery set" },
+    ],
+    live_url: null,
+    repo_url: null,
+    featured: false,
+    published: true,
+    sort_order: 2001,
+  },
+];
