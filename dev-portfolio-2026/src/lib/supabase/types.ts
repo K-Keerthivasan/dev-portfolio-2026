@@ -68,7 +68,7 @@ export const CATEGORY_LABELS: Record<string, string> = {
  * Categories this developer portfolio shows, in display order.
  *
  * The shared table also holds K2's video-production and graphic-design work.
- * That belongs on k2digitalmedia.ca and the film portfolio, not here — add the
+ * That belongs on k2digitalmedia.ca and the film portfolio, not here, add the
  * category slugs to this array to surface them.
  */
 export const CATEGORY_ORDER: string[] = [

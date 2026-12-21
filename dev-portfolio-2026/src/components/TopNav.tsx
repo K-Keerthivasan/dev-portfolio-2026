@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { usePathname } from "next/navigation";
+import { K2_CONTACT_URL } from "@/data/profile";
 
 type NavSection = {
   id: string;
@@ -29,6 +31,8 @@ const sectionIconPaths: Record<string, string> = {
   projects:
     "M4 6.5h6.5V4H4v2.5zm0 6h6.5V10H4v2.5zm0 6h6.5V16H4v2.5zm9.5-12H20V4h-6.5v2.5zm0 6H20V10h-6.5v2.5zm0 6H20V16h-6.5v2.5z",
   contact: "M4 5h16v10H4V5zm0 12h6l2 2h4l2-2h2v2H4v-2z",
+  "ui-ux":
+    "M3 4h18v13H3V4zm2 2v9h14V6H5zm3 13h8v2H8v-2zm-1-11h4v3H7V8zm6 0h4v1.5h-4V8zm0 2.5h4V12h-4v-1.5z",
 };
 
 function SectionIcon({ id, size }: { id: string; size: "sm" | "md" }) {
@@ -76,6 +80,12 @@ export default function TopNav({
   socials,
   baseHref = "",
 }: TopNavProps) {
+  const pathname = usePathname();
+  // Links to other pages are active when their path matches; on-page anchors
+  // are tracked by the IntersectionObserver below.
+  const routeActive = sections.find(
+    (section) => section.href && section.href !== "/" && pathname.startsWith(section.href)
+  )?.id;
   const [activeId, setActiveId] = useState(sections[0]?.id ?? "");
   const [mobileOpen, setMobileOpen] = useState(false);
   const trackableSections = useMemo(
@@ -111,11 +121,11 @@ export default function TopNav({
   return (
     <header className="sticky top-0 z-50 border-b border-[var(--border)] bg-[var(--nav-bg)] backdrop-blur">
       <div className="mx-auto grid w-full max-w-6xl items-center gap-4 px-6 py-4 md:grid-cols-[1fr_auto_1fr] md:px-10">
-        <nav className="hidden items-center gap-6 text-xs font-medium uppercase tracking-[0.22em] text-[var(--muted)] md:flex">
+        <nav className="hidden items-center gap-5 text-xs font-medium uppercase tracking-[0.22em] text-[var(--muted)] md:flex">
           {sections.map((section, index) => {
-            const isActive = activeId === section.id;
+            const isActive = routeActive ? routeActive === section.id : activeId === section.id;
             const href = section.href ?? `${baseHref}#${section.id}`;
-            const classes = `flex items-center gap-2 transition-colors hover:text-[var(--text)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
+            const classes = `bp-nav-link flex items-center gap-2 uppercase transition-colors hover:text-[var(--text)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
               isActive ? "text-[var(--text)]" : ""
             }`;
 
@@ -148,6 +158,14 @@ export default function TopNav({
           {brand}
         </a>
         <div className="hidden items-center justify-end gap-3 text-[var(--muted)] md:flex">
+          <a
+            href={K2_CONTACT_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="bp-btn bp-btn-primary order-last !min-h-[36px] !px-3.5 !text-[11px]"
+          >
+            Hire via K2
+          </a>
           {socials.map((social) => (
             <a
               key={social.label}
@@ -219,6 +237,14 @@ export default function TopNav({
                 </a>
               );
             })}
+            <a
+              href={K2_CONTACT_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="bp-btn bp-btn-primary mt-2"
+            >
+              Hire me via K2 Digital Media
+            </a>
             <div className="mt-4 flex flex-wrap gap-3">
               {socials.map((social) => (
                 <a

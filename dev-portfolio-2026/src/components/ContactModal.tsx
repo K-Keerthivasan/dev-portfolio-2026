@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { K2_CONTACT_URL, K2_LINKS_URL, K2_QUOTE_URL } from "@/data/profile";
 
 type SocialLink = {
   label: string;
@@ -10,18 +11,18 @@ type SocialLink = {
 type ContactModalProps = {
   isOpen: boolean;
   onClose: () => void;
-  email: string;
+  /** Kept for older call sites; enquiries now go through K2, so these are not shown. */
+  email?: string;
   phone?: string;
   socials: SocialLink[];
 };
 
-export default function ContactModal({
-  isOpen,
-  onClose,
-  email,
-  phone,
-  socials,
-}: ContactModalProps) {
+/**
+ * "Contact" hand-off. All new work is booked through K2 Digital Media, so this
+ * dialog explains that and sends people to the studio's contact or quote form
+ * instead of a form here that went nowhere.
+ */
+export default function ContactModal({ isOpen, onClose, socials }: ContactModalProps) {
   useEffect(() => {
     if (!isOpen) return;
     const handleKey = (event: KeyboardEvent) => {
@@ -38,97 +39,61 @@ export default function ContactModal({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-[60] flex items-center justify-center bg-[rgba(4,10,18,0.72)] px-6 py-12">
+    <div className="fixed inset-0 z-[60] flex items-center justify-center bg-[rgba(3,5,10,0.78)] px-6 py-12 backdrop-blur-sm">
       <button
         type="button"
-        aria-label="Close contact form"
+        aria-label="Close contact"
         onClick={onClose}
         className="absolute inset-0 cursor-default"
       />
       <div
         role="dialog"
         aria-modal="true"
-        className="relative w-full max-w-2xl rounded-3xl border border-[var(--border)] bg-[var(--card)] p-8 shadow-[0_24px_60px_rgba(2,8,20,0.6)]"
+        aria-labelledby="contact-title"
+        className="bp-card relative w-full max-w-xl border border-[var(--line-strong)] bg-[rgba(6,10,20,0.97)] p-8"
       >
         <div className="flex items-start justify-between gap-4">
-          <div>
-            <p className="text-xs uppercase tracking-[0.3em] text-[var(--accent)]">Contact</p>
-            <h2 className="mt-3 text-2xl font-semibold text-[var(--text)]">Start a project</h2>
-            <p className="mt-2 text-sm text-[var(--muted)]">
-              Share the scope, timeline, and goals. I will respond within 48 hours.
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={onClose}
-            className="rounded-full border border-[var(--border)] px-4 py-2 text-xs uppercase tracking-[0.2em] text-[var(--muted)] transition hover:border-[var(--accent)] hover:text-[var(--text)]"
-          >
+          <p className="bp-eyebrow">
+            <span className="bp-dot" aria-hidden="true" /> Available for work
+          </p>
+          <button type="button" onClick={onClose} className="bp-btn !min-h-[34px] !px-3">
             Close
           </button>
         </div>
 
-        <form className="mt-6 grid gap-4">
-          <label className="grid gap-2 text-xs uppercase tracking-[0.3em] text-[var(--muted)]">
-            Name
-            <input
-              type="text"
-              name="name"
-              placeholder="Your name"
-              className="rounded-xl border border-[var(--border)] bg-transparent px-4 py-3 text-sm text-[var(--text)] placeholder:text-[var(--muted)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
-            />
-          </label>
-          <label className="grid gap-2 text-xs uppercase tracking-[0.3em] text-[var(--muted)]">
-            Email
-            <input
-              type="email"
-              name="email"
-              placeholder="you@email.com"
-              className="rounded-xl border border-[var(--border)] bg-transparent px-4 py-3 text-sm text-[var(--text)] placeholder:text-[var(--muted)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
-            />
-          </label>
-          <label className="grid gap-2 text-xs uppercase tracking-[0.3em] text-[var(--muted)]">
-            Project details
-            <textarea
-              name="details"
-              rows={4}
-              placeholder="Tell me about your goals..."
-              className="rounded-xl border border-[var(--border)] bg-transparent px-4 py-3 text-sm text-[var(--text)] placeholder:text-[var(--muted)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
-            />
-          </label>
-          <button
-            type="submit"
-            className="inline-flex items-center justify-center rounded-full bg-[var(--accent)] px-6 py-3 text-sm font-semibold text-[var(--bg)] transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
-          >
-            Send message
-          </button>
-        </form>
+        <h2 id="contact-title" className="bp-title mt-6 text-[var(--text)]">
+          Book me through <span className="bp-hl">K2 Digital Media.</span>
+        </h2>
+        <p className="mt-4 text-sm text-[var(--muted)]">
+          K2 Digital Media is my studio. Websites, UI/UX, automation and AI
+          builds are all scoped, quoted and delivered through it, so that is
+          the fastest way to reach me.
+        </p>
 
-        <div className="mt-8 grid gap-4 border-t border-[var(--border)] pt-6 text-sm text-[var(--muted)] sm:grid-cols-[1.1fr_0.9fr]">
-          <div>
-            <p className="text-xs uppercase tracking-[0.3em] text-[var(--muted)]">Email</p>
-            <a href={`mailto:${email}`} className="mt-2 block text-base font-semibold text-[var(--text)]">
-              {email}
+        <div className="mt-8 grid gap-3 sm:grid-cols-2">
+          <a href={K2_CONTACT_URL} target="_blank" rel="noreferrer" className="bp-btn bp-btn-primary">
+            Contact K2 <span className="bp-arrow" aria-hidden="true">&#8599;</span>
+          </a>
+          <a href={K2_QUOTE_URL} target="_blank" rel="noreferrer" className="bp-btn">
+            Get a quote
+          </a>
+        </div>
+
+        <div className="mt-8 flex flex-wrap items-center gap-3 border-t border-[var(--border)] pt-6">
+          <a href={K2_LINKS_URL} target="_blank" rel="noreferrer" className="bp-tag hover:text-[var(--text)]">
+            All K2 links
+          </a>
+          {socials.map((social) => (
+            <a
+              key={social.label}
+              href={social.href}
+              target="_blank"
+              rel="noreferrer"
+              className="bp-tag hover:text-[var(--text)]"
+            >
+              {social.label}
             </a>
-            {phone ? (
-              <a href={`tel:${phone}`} className="mt-2 block text-sm text-[var(--muted)]">
-                {phone}
-              </a>
-            ) : null}
-          </div>
-          <div>
-            <p className="text-xs uppercase tracking-[0.3em] text-[var(--muted)]">Socials</p>
-            <div className="mt-3 flex flex-wrap gap-3 text-xs uppercase tracking-[0.2em]">
-              {socials.map((social) => (
-                <a
-                  key={social.label}
-                  href={social.href}
-                  className="rounded-full border border-[var(--border)] px-3 py-2 text-[11px] text-[var(--muted)] transition hover:border-[var(--accent)] hover:text-[var(--text)]"
-                >
-                  {social.label}
-                </a>
-              ))}
-            </div>
-          </div>
+          ))}
         </div>
       </div>
     </div>

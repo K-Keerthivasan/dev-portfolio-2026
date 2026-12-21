@@ -3,6 +3,14 @@ export type SocialLink = {
   href: string;
 };
 
+/**
+ * All new work is booked through K2 Digital Media, so every "hire me" and
+ * "contact" control on the site points here instead of a personal inbox.
+ */
+export const K2_CONTACT_URL = "https://www.k2digitalmedia.ca/contact";
+export const K2_QUOTE_URL = "https://www.k2digitalmedia.ca/quote";
+export const K2_LINKS_URL = "https://kkvasan.ca/k2";
+
 export const profile = {
   name: "Keerthivasan",
   roles: [
@@ -13,7 +21,7 @@ export const profile = {
     "Automation Builder",
   ],
   shortBio:
-    "AI and backend developer building local-first AI tools, automation pipelines, and full-stack web products — from truth-guarded LLM generators and self-hosted content studios to Next.js applications on Supabase.",
+    "AI and backend developer building local-first AI tools, automation pipelines, and full-stack web products, from truth-guarded LLM generators and self-hosted content studios to Next.js applications on Supabase.",
   /** Photo shown on About. Swap the file in /public and update this path. */
   photo: {
     src: "/about-portrait.jpg",
@@ -112,7 +120,7 @@ export const resume = {
     "Unity",
     "Unreal Engine",
   ],
-  /** AI / LLM work — the lane the portfolio leads with. */
+  /** AI / LLM work, the lane the portfolio leads with. */
   aiStack: [
     "Ollama",
     "Local LLMs",

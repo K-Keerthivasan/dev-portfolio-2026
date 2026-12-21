@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
  *
  * Supports the subset the editor actually writes: ##/### headings, unordered
  * lists, pipe tables, paragraphs, and inline bold / italic / code / links.
- * Deliberately dependency-free — no raw HTML is ever injected.
+ * Deliberately dependency-free, no raw HTML is ever injected.
  */
 
 const INLINE = /(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`|\[[^\]]+\]\([^)]+\))/g;

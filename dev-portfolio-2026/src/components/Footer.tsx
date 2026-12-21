@@ -1,12 +1,14 @@
 "use client";
 
+import Link from "next/link";
 import { motion } from "framer-motion";
-import type { SocialLink } from "@/data/profile";
+import { K2_CONTACT_URL, K2_LINKS_URL, type SocialLink } from "@/data/profile";
 
 type FooterProps = {
   name: string;
   location: string;
-  email: string;
+  /** Kept for older call sites; contact now goes through K2, so these are not shown. */
+  email?: string;
   phone?: string;
   socials: SocialLink[];
 };
@@ -37,66 +39,74 @@ function SocialIcon({ label }: { label: string }) {
   );
 }
 
-export default function Footer({ name, location, email, phone, socials }: FooterProps) {
+export default function Footer({ name, location, socials }: FooterProps) {
   return (
     <motion.footer
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.6, ease: "easeOut" }}
-      className="border-t border-[var(--border)] py-12 text-sm text-[var(--muted)]"
+      className="mt-10 border-t border-[var(--border)] pb-10 pt-16 text-sm text-[var(--muted)]"
     >
-      <div className="mx-auto grid w-full max-w-6xl gap-8 px-6 md:grid-cols-[1.2fr_0.8fr_1fr] md:px-10">
-        <div>
-          <p className="text-xs uppercase tracking-[0.35em] text-[var(--accent)]">Let&apos;s build</p>
-          <h3 className="mt-3 text-lg font-semibold text-[var(--text)]">{name}</h3>
-          <p className="mt-2 text-sm text-[var(--muted)]">
-            Digital product work with high-performance execution and clean, focused delivery.
-          </p>
-          <p className="mt-4 text-xs uppercase tracking-[0.3em] text-[var(--muted)]">
-            {location}
-          </p>
-        </div>
-        <div>
-          <p className="text-xs uppercase tracking-[0.3em] text-[var(--muted)]">Quick Links</p>
-          <div className="mt-4 grid gap-2 text-[11px] uppercase tracking-[0.25em]">
-            <a href="/" className="hover:text-[var(--text)]">Home</a>
-            <a href="/about" className="hover:text-[var(--text)]">About</a>
-            <a href="/projects" className="hover:text-[var(--text)]">Projects</a>
-            <a href="https://www.k2digitalmedia.ca/" className="hover:text-[var(--text)]">
-              K2 Digital Media
+      <div className="mx-auto w-full max-w-6xl px-6 md:px-10">
+        <div className="grid gap-8 md:grid-cols-[1.3fr_auto] md:items-end">
+          <div>
+            <p className="bp-eyebrow">
+              <span className="bp-dot" aria-hidden="true" /> Available for work through K2 Digital Media
+            </p>
+            <p className="bp-display mt-6 !text-[clamp(2.4rem,6vw,4.8rem)]">
+              Have a build in mind? <span className="bp-hl">Let&apos;s ship it.</span>
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <a href={K2_CONTACT_URL} target="_blank" rel="noreferrer" className="bp-btn bp-btn-primary">
+              Contact K2 Digital Media <span className="bp-arrow" aria-hidden="true">&#8599;</span>
             </a>
-            <a href={`mailto:${email}`} className="hover:text-[var(--text)]">Contact</a>
-          </div>
-        </div>
-        <div>
-          <p className="text-xs uppercase tracking-[0.3em] text-[var(--muted)]">Contact</p>
-          <div className="mt-4 flex flex-col gap-2">
-            <a
-              href={`mailto:${email}`}
-              className="text-sm font-semibold text-[var(--text)] hover:text-[var(--accent-2)]"
-            >
-              {email}
+            <a href={K2_LINKS_URL} target="_blank" rel="noreferrer" className="bp-btn">
+              All K2 links
             </a>
-            {phone ? (
-              <a href={`tel:${phone}`} className="text-sm text-[var(--muted)] hover:text-[var(--text)]">
-                {phone}
-              </a>
-            ) : null}
-          </div>
-          <div className="mt-5 flex flex-wrap gap-3">
-            {socials.map((social) => (
-              <a
-                key={social.label}
-                href={social.href}
-                aria-label={social.label}
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border)] bg-[rgba(10,16,26,0.6)] text-sm transition hover:-translate-y-0.5 hover:border-[var(--accent)] hover:text-[var(--text)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
-              >
-                <SocialIcon label={social.label} />
-              </a>
-            ))}
           </div>
         </div>
+
+        <div className="mt-14 grid gap-8 border-t border-[var(--border)] pt-10 sm:grid-cols-3">
+          <div>
+            <p className="text-xs uppercase text-[var(--accent-2)]">Studio</p>
+            <p className="mt-4 font-semibold text-[var(--text)]">{name}</p>
+            <p className="mt-1">{location}</p>
+            <a href="https://www.k2digitalmedia.ca/" target="_blank" rel="noreferrer" className="mt-1 block hover:text-[var(--text)]">
+              k2digitalmedia.ca
+            </a>
+          </div>
+          <div>
+            <p className="text-xs uppercase text-[var(--accent-2)]">Explore</p>
+            <div className="mt-4 grid gap-2">
+              <Link href="/" className="hover:text-[var(--text)]">Home</Link>
+              <Link href="/projects" className="hover:text-[var(--text)]">Projects</Link>
+              <Link href="/ui-ux" className="hover:text-[var(--text)]">UI/UX Design</Link>
+              <Link href="/about" className="hover:text-[var(--text)]">About</Link>
+              <a href="https://film.kkvasan.ca/" className="hover:text-[var(--text)]">Film &amp; design portfolio</a>
+            </div>
+          </div>
+          <div>
+            <p className="text-xs uppercase text-[var(--accent-2)]">Follow</p>
+            <div className="mt-4 flex flex-wrap gap-3">
+              {socials.map((social) => (
+                <a
+                  key={social.label}
+                  href={social.href}
+                  aria-label={social.label}
+                  className="flex h-10 w-10 items-center justify-center rounded-md border border-[var(--border)] transition hover:-translate-y-0.5 hover:border-[var(--accent-2)] hover:text-[var(--text)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+                >
+                  <SocialIcon label={social.label} />
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <p className="bp-mono mt-12 text-[11px] uppercase tracking-[0.18em]">
+          &copy; {new Date().getFullYear()} {name}. Built with Next.js and Supabase.
+        </p>
       </div>
     </motion.footer>
   );

@@ -8,7 +8,7 @@ import ProjectExplorer from "@/components/ProjectExplorer";
 import Footer from "@/components/Footer";
 import ContactModal from "@/components/ContactModal";
 import ScrollReveal from "@/components/ScrollReveal";
-import { profile } from "@/data/profile";
+import { K2_CONTACT_URL, profile } from "@/data/profile";
 import type { ProjectRow } from "@/lib/supabase/types";
 
 type ProjectsViewProps = {
@@ -30,6 +30,7 @@ export default function ProjectsView({
     { id: "home", label: "Home", href: "/", track: false },
     { id: "about", label: "About", href: "/about", track: false },
     { id: "projects", label: "Projects" },
+    { id: "ui-ux", label: "UI/UX", href: "/ui-ux", track: false },
     {
       id: "contact",
       label: "Contact",
@@ -61,7 +62,7 @@ export default function ProjectsView({
                 </h1>
                 <p className="mt-4 text-sm text-[var(--muted)]">
                   {projects.length} builds across {categoryCount} categories.
-                  Filter, search, or sort below — then open any card for the full
+                  Filter, search, or sort below, then open any card for the full
                   write-up.
                 </p>
               </div>
@@ -72,15 +73,16 @@ export default function ProjectsView({
                   Availability
                 </p>
                 <p className="mt-4 text-sm text-[var(--muted)]">
-                  Open to AI, backend, integration, and automation projects.
+                  Open to web, UI/UX, AI and automation projects. New work is booked through K2 Digital Media, my studio.
                 </p>
-                <button
-                  type="button"
-                  onClick={() => setIsContactOpen(true)}
-                  className="mt-6 inline-flex items-center justify-center rounded-full bg-[var(--accent)] px-6 py-3 text-sm font-semibold text-[var(--bg)] transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+                <a
+                  href={K2_CONTACT_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="bp-btn bp-btn-primary mt-6"
                 >
-                  Start a project
-                </button>
+                  Start a project with K2
+                </a>
               </div>
             </ScrollReveal>
           </div>
@@ -176,13 +178,14 @@ export default function ProjectsView({
               launch-ready polish.
             </p>
             <div className="mt-6 flex flex-wrap justify-center gap-4">
-              <button
-                type="button"
-                onClick={() => setIsContactOpen(true)}
-                className="inline-flex items-center gap-2 rounded-full border border-transparent bg-[var(--accent)] px-6 py-3 text-sm font-semibold text-[var(--bg)] transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+              <a
+                href={K2_CONTACT_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="bp-btn bp-btn-primary"
               >
-                Start a build
-              </button>
+                Start a build with K2
+              </a>
               <a
                 href="https://www.k2digitalmedia.ca/"
                 className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] px-6 py-3 text-sm font-semibold text-[var(--text)] transition hover:border-[var(--accent)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"

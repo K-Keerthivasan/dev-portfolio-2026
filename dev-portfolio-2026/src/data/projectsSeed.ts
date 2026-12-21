@@ -4,7 +4,7 @@
  * This module is the source that `scripts/seed-projects.ts` pushes into the
  * Supabase `projects` table, and the offline fallback the public pages render
  * from when Supabase env vars are not configured. After the first seed, the
- * admin editor at /backend is the place to edit content — not this file.
+ * admin editor at /backend is the place to edit content: not this file.
  *
  * Kept import-free on purpose so plain `node` can load it directly.
  */
@@ -43,7 +43,7 @@ export const projectsSeed: SeedProject[] = [
     subtitle: "Three live sites, three visual languages",
     category: "ui-ux",
     short_description:
-      "UI/UX design for k2digitalmedia.ca, this developer portfolio and my film portfolio: information architecture, responsive layouts and the component system they share.",
+      "UI/UX design for k2digitalmedia.ca, this developer portfolio and my film portfolio: information architecture, responsive layouts and a distinct visual system for each.",
     content: `## The brief
 
 Three audiences, three sites: K2 Digital Media sells studio services to businesses, this site shows engineering work to hiring teams, and the film portfolio shows creative work to studios and brands. Each needed its own personality without three separate codebases' worth of decisions.
@@ -51,8 +51,8 @@ Three audiences, three sites: K2 Digital Media sells studio services to business
 ## What I designed
 
 - **k2digitalmedia.ca**: service-led home page, a works library that also feeds this portfolio, and a contact flow that asks only what a quote needs.
-- **dev.kkvasan.ca**: content-first project index grouped by discipline, with a WebGL water background that stays behind the content instead of competing with it.
-- **film.kkvasan.ca**: motion-first: a projector hero, a filterable gallery and lightbox carousels for reels and stills.
+- **dev.kkvasan.ca**: a blueprint-style system (drafting grid, mono annotations, hairline frames with corner ticks) over a content-first project index and a separate UI/UX panel.
+- **film.kkvasan.ca**: a cinema-editorial system (film grain, serif italics, a Reels-style "coming soon" rail) with a separate graphic design panel.
 
 ## Process
 
@@ -81,9 +81,9 @@ All three are live on Next.js and Supabase, and content updates go through the C
     sort_order: 5,
   },
   {
-    slug: "shorts-factory-ui",
-    title: "Shorts Factory: Editor UI",
-    subtitle: "Desktop video editor for Reels and Shorts",
+    slug: "reels-studio-ui",
+    title: "Reels Studio: Editor UI",
+    subtitle: "My Reels and Shorts editor, already in daily use",
     category: "ui-ux",
     short_description:
       "Interface design for my native short-form video editor: a pro timeline, colour and export tools, plus a template library that turns long footage into finished Reels.",
@@ -100,7 +100,11 @@ Cutting one long video into a week of Reels meant bouncing between an NLE, a des
 
 ## Build
 
-Native desktop app on a Rust NLE core (it started as an Electron tool with seven layouts), with local AI drafting the caption cards.`,
+Native desktop app on a Rust NLE core (it started as an Electron tool called Shorts Factory, with seven layouts), with local AI drafting the caption cards.
+
+## Status
+
+Live and in daily use: it cuts and schedules the Reels for K2 Digital Media and JKR every week.`,
     tags: ["Product UI", "Desktop App", "Rust", "Video", "Templates"],
     thumbnail: "/work/filmcraft-hero.webp",
     gallery: [
@@ -116,6 +120,39 @@ Native desktop app on a Rust NLE core (it started as an Electron tool with seven
     featured: false,
     published: true,
     sort_order: 6,
+  },
+  {
+    slug: "k2-link-hub",
+    title: "K2 Link Hub",
+    subtitle: "A link-in-bio page for K2 Digital Media",
+    category: "ui-ux",
+    short_description:
+      "A K2-branded link hub at kkvasan.ca/k2: one page that routes people from Instagram and LinkedIn to the right K2 service, a quote or a conversation.",
+    content: `## The problem
+
+Social bios allow one link. K2 Digital Media needs that link to do four jobs: show what the studio does, start a conversation, get a quote request in, and point to the work.
+
+## Interface decisions
+
+- **Two actions first**: Contact us and Get a quote sit above everything else, because those are the conversions that matter.
+- **Services as a scan, not a menu**: six service areas in a compact grid answer "can K2 help with this?" before anyone taps.
+- **One row pattern for every link**: icon, label and a short note, so the page reads in seconds on a phone.
+- **K2 brand, not mine**: navy, teal and green with Roboto, matching k2digitalmedia.ca, even though it lives on my personal domain.
+
+## Build
+
+A route in my Next.js link hub app, with its own fonts, metadata, Open Graph tags and structured data for the business.`,
+    tags: ["UI Design", "Mobile First", "Branding", "Next.js", "Conversion"],
+    thumbnail: "/work/ui-k2-links-desktop.webp",
+    gallery: [
+      { src: "/work/ui-k2-links-desktop.webp", caption: "K2 link hub on desktop: contact and quote actions above the fold" },
+      { src: "/work/ui-k2-links-mobile.webp", caption: "K2 link hub on a phone, the way most visitors arrive from Instagram" },
+    ],
+    live_url: "https://kkvasan.ca/k2",
+    repo_url: null,
+    featured: false,
+    published: true,
+    sort_order: 7,
   },
   {
     slug: "k2-jkr-brand-system",
@@ -143,7 +180,7 @@ Two brands, years of templates and no single source of truth: the K2 templates u
 | Reels | Hook, caption, tips, quote, split, brief and end cards |
 | Platforms | YouTube thumbnails, LinkedIn banners, Pinterest pins, avatars, highlight covers |
 
-The templates are HTML/CSS, so my automation tools (K2 Press and Shorts Factory) render them directly.`,
+The templates are HTML/CSS, so my automation tools (K2 Press and Reels Studio) render them directly.`,
     tags: ["Brand Identity", "Design Tokens", "Social Templates", "Graphic Design"],
     thumbnail: "/work/brand-system.webp",
     gallery: [
@@ -207,31 +244,31 @@ All brand names and marks belong to their owners. These are portfolio concepts o
     subtitle: "Company site with built-in CMS",
     category: "web-design",
     short_description:
-      "The company website for K2 Digital Media — a services catalogue, project showcase, and a built-in admin content editor so the site is maintained from the browser rather than from code.",
+      "The company website for K2 Digital Media, a services catalogue, project showcase, and a built-in admin content editor so the site is maintained from the browser rather than from code.",
     content: `## Project Overview
 
 An agency site that practices what it sells. Rather than a static marketing page that needs a developer for every copy change, this build ships with its own lightweight CMS: an authenticated backend area where services, works, and contact content are edited live and stored in Supabase.
 
-The public side handles the marketing job — video hero, services with drill-down detail pages, a project showcase, and a substantial About section — while the backend handles the maintenance job.
+The public side handles the marketing job: video hero, services with drill-down detail pages, a project showcase, and a substantial About section, while the backend handles the maintenance job.
 
 ## Core Features
 
-- **Built-in admin CMS** — authenticated backend with a rich content editor for services, our-works entries, and contact content, persisted to Supabase.
-- **Dynamic service pages** — a services index plus per-service detail routes generated from CMS data.
-- **Our Works showcase** — project index with individual case-study pages per slug.
-- **Video hero banner** — motion-led homepage opener.
-- **Light/dark theming** — theme provider with a user-facing toggle, persisted across the site.
-- **Protected contact form** — server-side CAPTCHA verification via a dedicated API route.
-- **Deep About section** — intro, what-I-do, journey, toolkit, core values, how-I-work, hobbies, social links, resume download, and CTA, built as composable sections.
-- **SEO configured** — next-sitemap wired into the build.
+- **Built-in admin CMS**: authenticated backend with a rich content editor for services, our-works entries, and contact content, persisted to Supabase.
+- **Dynamic service pages**: a services index plus per-service detail routes generated from CMS data.
+- **Our Works showcase**: project index with individual case-study pages per slug.
+- **Video hero banner**: motion-led homepage opener.
+- **Light/dark theming**: theme provider with a user-facing toggle, persisted across the site.
+- **Protected contact form**: server-side CAPTCHA verification via a dedicated API route.
+- **Deep About section**: intro, what-I-do, journey, toolkit, core values, how-I-work, hobbies, social links, resume download, and CTA, built as composable sections.
+- **SEO configured**: next-sitemap wired into the build.
 
 ## Page Highlights
 
-- **Home** — video hero banner, services overview, our-work highlights.
-- **Services** — catalogue index with a drill-down detail page per service.
-- **Our Works** — project showcase with per-project case study pages.
-- **About** — multi-section narrative covering approach, values, toolkit, and journey.
-- **Admin** — authenticated editor for services, works, and contact content.
+- **Home**: video hero banner, services overview, our-work highlights.
+- **Services**: catalogue index with a drill-down detail page per service.
+- **Our Works**: project showcase with per-project case study pages.
+- **About**: multi-section narrative covering approach, values, toolkit, and journey.
+- **Admin**: authenticated editor for services, works, and contact content.
 
 ## Technical Notes
 
@@ -250,33 +287,33 @@ Next.js App Router, TypeScript, Tailwind, Supabase (auth + data). Backend compon
     subtitle: "Automatic resume generator",
     category: "automation",
     short_description:
-      "A self-hosted, truth-only job application engine. Feed it a job posting and it produces a tailored, ATS-friendly resume, cover letter, and application email — generated locally, rendered to DOCX/PDF, and incapable of inventing a single fact about you.",
+      "A self-hosted, truth-only job application engine. Feed it a job posting and it produces a tailored, ATS-friendly resume, cover letter, and application email, generated locally, rendered to DOCX/PDF, and incapable of inventing a single fact about you.",
     content: `## Project Overview
 
-Resume Studio solves the core problem with AI-written resumes: they lie. Most tools happily invent an employer, stretch a date, or manufacture a metric to fit the job description — which is exactly the kind of thing that ends an application when a recruiter checks.
+Resume Studio solves the core problem with AI-written resumes: they lie. Most tools happily invent an employer, stretch a date, or manufacture a metric to fit the job description, which is exactly the kind of thing that ends an application when a recruiter checks.
 
-This engine is built around a deterministic truth-guard. Every generated line is grounded in a single master profile, and the guard enforces it programmatically — it will never invent employers, dates, titles, degrees, certifications, metrics, or skills. The AI is allowed to reframe and prioritise what is true; it is not allowed to add.
+This engine is built around a deterministic truth-guard. Every generated line is grounded in a single master profile, and the guard enforces it programmatically: it will never invent employers, dates, titles, degrees, certifications, metrics, or skills. The AI is allowed to reframe and prioritise what is true; it is not allowed to add.
 
 Everything runs locally through Ollama. No job history, no salary details, and no personal data leaves the machine.
 
 ## Core Features
 
-- **Truth-guarded generation** — a deterministic validator sits between the model and the output, rejecting any claim not traceable to the master profile.
-- **Three artifacts per job** — tailored resume, cover letter, and application email, generated together from one posting.
-- **Role personas** — the same true work history, framed for different lanes (IT support, web dev, integration) without changing any underlying fact.
-- **DOCX and PDF rendering** — ATS-friendly output ready to submit, not markdown you have to reformat.
-- **Bulk CSV mode** — run a batch of postings through in one pass instead of one at a time.
-- **Browser job scraper** — a Tampermonkey userscript saves LinkedIn and Indeed postings straight into the local collector dashboard.
-- **Library view** — every generated application stored and searchable, so you can see what you sent where.
-- **n8n-ready HTTP APIs** — the whole engine is callable from automation workflows, not just the UI.
-- **Fully local and private** — generation via Ollama on your own hardware; nothing sent to a hosted model.
+- **Truth-guarded generation**: a deterministic validator sits between the model and the output, rejecting any claim not traceable to the master profile.
+- **Three artifacts per job**: tailored resume, cover letter, and application email, generated together from one posting.
+- **Role personas**: the same true work history, framed for different lanes (IT support, web dev, integration) without changing any underlying fact.
+- **DOCX and PDF rendering**: ATS-friendly output ready to submit, not markdown you have to reformat.
+- **Bulk CSV mode**: run a batch of postings through in one pass instead of one at a time.
+- **Browser job scraper**: a Tampermonkey userscript saves LinkedIn and Indeed postings straight into the local collector dashboard.
+- **Library view**: every generated application stored and searchable, so you can see what you sent where.
+- **n8n-ready HTTP APIs**: the whole engine is callable from automation workflows, not just the UI.
+- **Fully local and private**: generation via Ollama on your own hardware; nothing sent to a hosted model.
 
 ## Interface Highlights
 
-- **Generate** — paste or pull a job posting, pick a persona, get the three documents.
-- **Bulk** — CSV in, batch of tailored applications out.
-- **Scraper** — the collector dashboard showing jobs captured from the browser, ready to generate against.
-- **Library** — history of everything generated, by job and company.
+- **Generate**: paste or pull a job posting, pick a persona, get the three documents.
+- **Bulk**: CSV in, batch of tailored applications out.
+- **Scraper**: the collector dashboard showing jobs captured from the browser, ready to generate against.
+- **Library**: history of everything generated, by job and company.
 
 ## Technical Notes
 
@@ -295,34 +332,34 @@ Python 3.11+, packaged as \`automatic-resume-generator\`. The web app is served 
     subtitle: "Local-AI social content studio",
     category: "automation",
     short_description:
-      "A self-hosted, local-AI content studio for Instagram and social media. Build branded posts from your own idea or automatically from trending news, edit every pixel, and publish through Postiz — multi-brand, multi-channel, fully config-driven.",
+      "A self-hosted, local-AI content studio for Instagram and social media. Build branded posts from your own idea or automatically from trending news, edit every pixel, and publish through Postiz: multi-brand, multi-channel, fully config-driven.",
     content: `## Project Overview
 
-K2 Press is a content studio that runs on your own machine. It handles the full loop from "what should I post" to "it's scheduled" — sourcing ideas, writing copy, designing the slides, and pushing to the platform — without a subscription and without sending brand data to a third-party AI service.
+K2 Press is a content studio that runs on your own machine. It handles the full loop from "what should I post" to "it's scheduled": sourcing ideas, writing copy, designing the slides, and pushing to the platform, without a subscription and without sending brand data to a third-party AI service.
 
 It is built multi-brand from the ground up. Logos, colour palettes, RSS feeds, and connected channels all live in config, so one install runs several brands side by side. Only a generic template ships in the repo; real brand config and keys stay gitignored.
 
 ## Core Features
 
-- **Two creation modes** — *Manual*: your idea plus notes and images, and the AI builds the carousel and suggests angles. *Auto*: fetch and AI-score RSS and trending stories, then generate from the winners.
-- **Nine post formats** — carousel, square, story, X/Twitter, quote, comparison, breaking, listicle, and LinkedIn.
-- **Video output** — 9:16 Reels and video carousels generated from YouTube trailers.
-- **Full slide editor** — edit every line of copy, fetch/upload/paste/URL images per slide, live preview, a template editor, and a Fabric.js canvas for hand-laying-out a slide when the template is not right.
-- **Review-and-approve gate** — nothing auto-publishes. Posts go to Postiz as drafts by default and wait for sign-off.
-- **Publish anywhere Postiz supports** — Instagram Business/Creator, plus Facebook, LinkedIn, X, TikTok, YouTube, and Threads.
-- **Multi-brand, config-driven** — copy \`config.example.yaml\`, add brands, bring your own logo, colours, feeds, and channels.
-- **Local and private** — runs on a local LLM (Hermes or Ollama); brand data and API keys never leave the machine.
+- **Two creation modes**: *Manual*: your idea plus notes and images, and the AI builds the carousel and suggests angles. *Auto*: fetch and AI-score RSS and trending stories, then generate from the winners.
+- **Nine post formats**: carousel, square, story, X/Twitter, quote, comparison, breaking, listicle, and LinkedIn.
+- **Video output**: 9:16 Reels and video carousels generated from YouTube trailers.
+- **Full slide editor**: edit every line of copy, fetch/upload/paste/URL images per slide, live preview, a template editor, and a Fabric.js canvas for hand-laying-out a slide when the template is not right.
+- **Review-and-approve gate**: nothing auto-publishes. Posts go to Postiz as drafts by default and wait for sign-off.
+- **Publish anywhere Postiz supports**: Instagram Business/Creator, plus Facebook, LinkedIn, X, TikTok, YouTube, and Threads.
+- **Multi-brand, config-driven**: copy \`config.example.yaml\`, add brands, bring your own logo, colours, feeds, and channels.
+- **Local and private**: runs on a local LLM (Hermes or Ollama); brand data and API keys never leave the machine.
 
 ## Workflow Highlights
 
-- **Source** — auto-fetch from RSS and trending feeds, with AI scoring to rank what is worth posting.
-- **Generate** — pick a format, let the model draft copy and slide structure.
-- **Edit** — refine text per slide, swap images, or drop into the Fabric.js canvas for manual layout.
-- **Approve and publish** — review the finished post, then send to Postiz as a draft or schedule it.
+- **Source**: auto-fetch from RSS and trending feeds, with AI scoring to rank what is worth posting.
+- **Generate**: pick a format, let the model draft copy and slide structure.
+- **Edit**: refine text per slide, swap images, or drop into the Fabric.js canvas for manual layout.
+- **Approve and publish**: review the finished post, then send to Postiz as a draft or schedule it.
 
 ## Technical Notes
 
-Python with a Docker Compose stack. Modular by concern — separate modules for feeds, filtering, images, LLM calls, planning, rendering, and Postiz publishing, with a local database for post state. Documentation covers architecture, configuration, publishing/channels, and setup.`,
+Python with a Docker Compose stack. Modular by concern: separate modules for feeds, filtering, images, LLM calls, planning, rendering, and Postiz publishing, with a local database for post state. Documentation covers architecture, configuration, publishing/channels, and setup.`,
     tags: ["Python", "Local AI", "Docker", "Postiz", "Content Automation"],
     thumbnail: null,
     live_url: null,
@@ -337,7 +374,7 @@ Python with a Docker Compose stack. Modular by concern — separate modules for 
     subtitle: "Browser-side job capture service",
     category: "automation",
     short_description:
-      "A local collector service paired with browser userscripts that capture job postings from LinkedIn and Indeed straight into a local store — the front end of the resume pipeline.",
+      "A local collector service paired with browser userscripts that capture job postings from LinkedIn and Indeed straight into a local store, the front end of the resume pipeline.",
     content: `## Project Overview
 
 Job boards actively resist scraping, and API access to posting data is either gated or nonexistent. This flips the approach: instead of scraping from the outside, it captures from inside the browser session you are already logged into.
@@ -346,11 +383,11 @@ A Tampermonkey userscript sits on the job board page and sends the posting to a 
 
 ## Core Features
 
-- **Per-board userscripts** — separate Tampermonkey scripts tuned to LinkedIn's and Indeed's page structure.
-- **Local collector service** — a small Python server that receives and stores captured postings.
-- **One-command start** — helper script with optional custom host/port binding.
-- **Dockerised** — Compose setup for running the collector as a persistent service.
-- **Feeds the resume engine** — captured jobs are consumed directly by Resume Studio's bulk and generate modes.
+- **Per-board userscripts**: separate Tampermonkey scripts tuned to LinkedIn's and Indeed's page structure.
+- **Local collector service**: a small Python server that receives and stores captured postings.
+- **One-command start**: helper script with optional custom host/port binding.
+- **Dockerised**: Compose setup for running the collector as a persistent service.
+- **Feeds the resume engine**: captured jobs are consumed directly by Resume Studio's bulk and generate modes.
 
 ## Technical Notes
 
@@ -374,20 +411,20 @@ Python collector, Tampermonkey userscripts, Docker Compose. Runs on port 8765 by
 
 Stock n8n makes running custom Python awkward: you either rebuild the container image every time you need a package, or you are stuck with whatever is baked in. This setup removes that friction.
 
-The repo is mounted into both the n8n container and the task-runner container at the same absolute path, and n8n is pointed at \`.venv/bin/python\` inside it. Add a package to the local virtualenv on the host and workflows can use it immediately — no rebuild, no image push.
+The repo is mounted into both the n8n container and the task-runner container at the same absolute path, and n8n is pointed at \`.venv/bin/python\` inside it. Add a package to the local virtualenv on the host and workflows can use it immediately: no rebuild, no image push.
 
 ## Core Features
 
-- **PostgreSQL persistence** — workflow and execution history in a real database, not SQLite.
-- **External task runners** — execution isolated from the main n8n process.
-- **Shared repo-local virtualenv** — \`.venv\` on the host is what n8n executes Python with.
-- **Shared workspace** — \`workspace/\` mounted into both containers for scripts, data, and generated files.
-- **Exposed file directory** — \`public/\` surfaces inside the n8n container at \`/home/node/files\`.
-- **Custom images** — separate Dockerfiles for the n8n service and the task runners.
+- **PostgreSQL persistence**: workflow and execution history in a real database, not SQLite.
+- **External task runners**: execution isolated from the main n8n process.
+- **Shared repo-local virtualenv**: \`.venv\` on the host is what n8n executes Python with.
+- **Shared workspace**: \`workspace/\` mounted into both containers for scripts, data, and generated files.
+- **Exposed file directory**: \`public/\` surfaces inside the n8n container at \`/home/node/files\`.
+- **Custom images**: separate Dockerfiles for the n8n service and the task runners.
 
 ## Security Note
 
-Worth being explicit about: this removes n8n's file allowlist restriction. It does not remove Docker isolation — n8n can reach what the containers can reach, not the full host — but it is a deliberately more permissive setup than stock, intended for a single-operator self-hosted box.
+Worth being explicit about: this removes n8n's file allowlist restriction. It does not remove Docker isolation, n8n can reach what the containers can reach, not the full host, but it is a deliberately more permissive setup than stock, intended for a single-operator self-hosted box.
 
 ## Technical Notes
 
@@ -406,12 +443,12 @@ Docker Compose, PostgreSQL, Python 3, custom \`Dockerfile.n8n\` and \`Dockerfile
     subtitle: "13 production-ready Next.js templates",
     category: "web-design",
     short_description:
-      "A library of 13 production-ready Next.js website templates, one per industry vertical — each built on Next.js 16 and React 19 with Supabase, and carrying the specific integrations that vertical actually needs.",
+      "A library of 13 production-ready Next.js website templates, one per industry vertical, each built on Next.js 16 and React 19 with Supabase, and carrying the specific integrations that vertical actually needs.",
     content: `## Project Overview
 
 Most client projects start from the same place: a business needs a site that does a handful of predictable things for its industry. A restaurant needs reservations and a menu. An LMS needs video and course payments. A marketplace needs search and seller payouts.
 
-This library front-loads that work. Thirteen templates, each a complete Next.js application rather than a theme — real auth, real data layer, real payment and search integrations wired up — so a client build starts from a working product instead of a blank page.
+This library front-loads that work. Thirteen templates, each a complete Next.js application rather than a theme: real auth, real data layer, real payment and search integrations wired up, so a client build starts from a working product instead of a blank page.
 
 Every template runs the same modern baseline: Next.js 16, React 19, TypeScript, Tailwind, and Supabase for auth and data. What differs is what each vertical genuinely requires.
 
@@ -436,7 +473,7 @@ Every template runs the same modern baseline: Next.js 16, React 19, TypeScript, 
 ## Shared Foundation
 
 - Next.js 16 App Router with TypeScript throughout.
-- Supabase — auth, database, and an SSR-safe client (\`@supabase/ssr\`).
+- Supabase: auth, database, and an SSR-safe client (\`@supabase/ssr\`).
 - React Hook Form + resolvers for validated forms across every template.
 - Tailwind with a consistent component layer (\`class-variance-authority\`, \`clsx\`).
 - \`next-sitemap\` and typechecking scripts wired into the build.
@@ -462,25 +499,25 @@ Each template lives in its own repository, searchable under the \`Template\` key
       "A premium one-page portfolio for an architecture and BIM specialist, with an in-page viewer for drawing sets and a secure server-side contact pipeline.",
     content: `## Project Overview
 
-Architecture portfolios have a specific problem: the work is large-format drawings and plan sets, not web images. This build handles that directly — PDF drawing sets render in-page rather than forcing a download, so a prospective client can look through a project the way it was actually produced.
+Architecture portfolios have a specific problem: the work is large-format drawings and plan sets, not web images. This build handles that directly: PDF drawing sets render in-page rather than forcing a download, so a prospective client can look through a project the way it was actually produced.
 
 The site is a single-page premium layout built on the Next.js App Router, designed around large visual work with the credibility signals a professional practice needs.
 
 ## Core Features
 
-- **In-page PDF viewing** — drawing sets and plan documents open inside the site via \`react-pdf\`, no download required.
-- **One-page premium layout** — hero, about, project grid, and contact in a single scroll.
-- **Secure contact pipeline** — server-side CAPTCHA validation and delivery through Resend, with the API key never exposed to the browser.
-- **Full field validation** — every field validated plus email format checking before send.
-- **Content-editable structure** — projects live in a typed array with category, title, description, button, and tags, documented for handoff.
-- **Documented handoff** — the README marks exactly which files carry profile, contact, footer, and placeholder content so the client can maintain it.
+- **In-page PDF viewing**: drawing sets and plan documents open inside the site via \`react-pdf\`, no download required.
+- **One-page premium layout**: hero, about, project grid, and contact in a single scroll.
+- **Secure contact pipeline**: server-side CAPTCHA validation and delivery through Resend, with the API key never exposed to the browser.
+- **Full field validation**: every field validated plus email format checking before send.
+- **Content-editable structure**: projects live in a typed array with category, title, description, button, and tags, documented for handoff.
+- **Documented handoff**: the README marks exactly which files carry profile, contact, footer, and placeholder content so the client can maintain it.
 
 ## Page Sections
 
-- **Hero** — full-bleed architectural render.
-- **About** — practice background and profile.
-- **Projects** — card grid, each supporting real images, plan previews, PDF cover thumbnails, or direct document links.
-- **Contact** — validated form with server-side CAPTCHA and Resend delivery.
+- **Hero**: full-bleed architectural render.
+- **About**: practice background and profile.
+- **Projects**: card grid, each supporting real images, plan previews, PDF cover thumbnails, or direct document links.
+- **Contact**: validated form with server-side CAPTCHA and Resend delivery.
 
 ## Technical Notes
 
@@ -502,27 +539,27 @@ Next.js App Router, TypeScript, Tailwind CSS, react-pdf, Resend. The contact flo
       "A multi-page developer portfolio built on Next.js with a custom interactive WebGL water background that responds to scroll and pointer movement.",
     content: `## Project Overview
 
-A portfolio that demonstrates capability by being the demo. The centrepiece is a hand-built 2D water surface rendered in WebGL — ripples, bubbles, and stylised shading — with the water level driven by scroll position, easing from 10% to 80% of the viewport as you move down the page.
+A portfolio that demonstrates capability by being the demo. The centrepiece is a hand-built 2D water surface rendered in WebGL, ripples, bubbles, and stylised shading, with the water level driven by scroll position, easing from 10% to 80% of the viewport as you move down the page.
 
 Structured as three pages rather than a single scroll, with a shared centred nav and a contact modal, so the content has room to be read properly.
 
 ## Core Features
 
-- **Interactive WebGL water background** — custom 2D water surface with ripples, bubbles, and stylised shading, reacting to pointer movement.
-- **Scroll-driven water level** — eased motion from 10% to 80% as the page scrolls.
-- **Multi-page architecture** — Home, About, and Projects with shared navigation.
-- **Contact modal** — email and phone surfaced without leaving the page.
-- **Categorised project grid** — projects grouped by type (featured, web design, automation, DevOps, game dev, legacy) with tag chips and live/repo links per card.
-- **Scroll-reveal animations** — Framer Motion card reveals on enter.
-- **Resume block** — downloadable resume served directly from the site.
-- **Experience roadmap and timeline** — career history as a visual progression.
-- **Before/after slider** — visual comparison component for project work.
+- **Interactive WebGL water background**: custom 2D water surface with ripples, bubbles, and stylised shading, reacting to pointer movement.
+- **Scroll-driven water level**: eased motion from 10% to 80% as the page scrolls.
+- **Multi-page architecture**: Home, About, and Projects with shared navigation.
+- **Contact modal**: email and phone surfaced without leaving the page.
+- **Categorised project grid**: projects grouped by type (featured, web design, automation, DevOps, game dev, legacy) with tag chips and live/repo links per card.
+- **Scroll-reveal animations**: Framer Motion card reveals on enter.
+- **Resume block**: downloadable resume served directly from the site.
+- **Experience roadmap and timeline**: career history as a visual progression.
+- **Before/after slider**: visual comparison component for project work.
 
 ## Page Highlights
 
-- **Home** — hero over the water background, stat chips, badge row.
-- **About** — experience roadmap, timeline, toolkit, downloadable resume.
-- **Projects** — featured website highlight card, then all projects grouped by category with tag filtering.
+- **Home**: hero over the water background, stat chips, badge row.
+- **About**: experience roadmap, timeline, toolkit, downloadable resume.
+- **Projects**: featured website highlight card, then all projects grouped by category with tag filtering.
 
 ## Technical Notes
 
@@ -541,31 +578,31 @@ Next.js App Router, React, TypeScript, Tailwind CSS, Three.js + React Three Fibe
     subtitle: "Cinematic VFX portfolio",
     category: "web-design",
     short_description:
-      "A VFX and film portfolio built as a cinematic experience — projector-style hero, reel video sections, and smooth scroll-driven motion throughout.",
+      "A VFX and film portfolio built as a cinematic experience: projector-style hero, reel video sections, and smooth scroll-driven motion throughout.",
     content: `## Project Overview
 
 A film portfolio should feel like the medium it is showcasing. This one is built around motion: a projector-styled hero, full-bleed reel video sections, and momentum-based smooth scrolling that makes the whole page move like footage rather than a document.
 
-Built on the Next.js App Router with SEO handled properly — generated sitemap and robots configuration — so the work is discoverable as well as good-looking.
+Built on the Next.js App Router with SEO handled properly, generated sitemap and robots configuration, so the work is discoverable as well as good-looking.
 
 ## Core Features
 
-- **Projector-style hero** — cinematic entry treatment setting the tone immediately.
-- **Reel video sections** — full-bleed showreel playback integrated into the page flow.
-- **Smooth momentum scrolling** — Lenis-driven scroll with eased page transitions between routes.
-- **Animated background layers** — custom canvas and gradient background treatments.
-- **Experience roadmap** — career and project progression as a visual timeline.
-- **Gear rack** — equipment and toolset showcase, with technology icons mapped from a data file.
-- **Bento-style about section** — modular grid layout for background and capability.
-- **Dedicated gallery route** — separate gallery page with its own layout, driven by a typed data file.
-- **Sticky navigation** — persistent nav that tracks section position.
-- **SEO configured** — generated \`sitemap.ts\` and \`robots.ts\`.
+- **Projector-style hero**: cinematic entry treatment setting the tone immediately.
+- **Reel video sections**: full-bleed showreel playback integrated into the page flow.
+- **Smooth momentum scrolling**: Lenis-driven scroll with eased page transitions between routes.
+- **Animated background layers**: custom canvas and gradient background treatments.
+- **Experience roadmap**: career and project progression as a visual timeline.
+- **Gear rack**: equipment and toolset showcase, with technology icons mapped from a data file.
+- **Bento-style about section**: modular grid layout for background and capability.
+- **Dedicated gallery route**: separate gallery page with its own layout, driven by a typed data file.
+- **Sticky navigation**: persistent nav that tracks section position.
+- **SEO configured**: generated \`sitemap.ts\` and \`robots.ts\`.
 
 ## Page Highlights
 
-- **Home** — projector hero, reel video, about bento, experience roadmap, gear rack.
-- **Gallery** — dedicated showcase route with its own layout and data source.
-- **About** — background, timeline, and capability detail.
+- **Home**: projector hero, reel video, about bento, experience roadmap, gear rack.
+- **Gallery**: dedicated showcase route with its own layout and data source.
+- **About**: background, timeline, and capability detail.
 
 ## Technical Notes
 
@@ -587,7 +624,7 @@ Next.js App Router, TypeScript, Lenis smooth scroll, canvas-based background eff
       "A portfolio site for an actor, built with Vite and TypeScript and deployed on Vercel.",
     content: `## Project Overview
 
-A performer's portfolio — headshots, reel, credits, and contact — built as a fast, lightweight React application rather than a heavy CMS build.
+A performer's portfolio, headshots, reel, credits, and contact, built as a fast, lightweight React application rather than a heavy CMS build.
 
 ## Technical Notes
 
@@ -608,7 +645,7 @@ React, TypeScript, Vite, deployed on Vercel.`,
     short_description: "Personal portfolio and link hub for 2026.",
     content: `## Project Overview
 
-The central landing page that ties the other sites together — a personal link hub and short-form introduction pointing to the dev portfolio, film portfolio, and business site.`,
+The central landing page that ties the other sites together, a personal link hub and short-form introduction pointing to the dev portfolio, film portfolio, and business site.`,
     tags: ["Web", "Portfolio", "Brand"],
     thumbnail: "https://i.imgur.com/j9UE3N9.png",
     live_url: "https://kkvasan.ca/",
@@ -625,7 +662,7 @@ The central landing page that ties the other sites together — a personal link 
     short_description: "Website for a laser medical clinic.",
     content: `## Project Overview
 
-A client website for a laser medical clinic — services, treatment information, and enquiry contact.`,
+A client website for a laser medical clinic: services, treatment information, and enquiry contact.`,
     tags: ["Web", "Business", "Healthcare"],
     thumbnail: "https://i.imgur.com/CfFwXkF.png",
     live_url: "https://serenitylasermedicalcentre.ca/",
@@ -642,7 +679,7 @@ A client website for a laser medical clinic — services, treatment information,
     short_description: "Website for a digital agency.",
     content: `## Project Overview
 
-A marketing website for a digital agency — service positioning, portfolio, and lead capture.`,
+A marketing website for a digital agency: service positioning, portfolio, and lead capture.`,
     tags: ["Web", "Business", "Agency"],
     thumbnail: "https://i.imgur.com/vFhQtx3.png",
     live_url: "https://konnectdigital.com.au/",

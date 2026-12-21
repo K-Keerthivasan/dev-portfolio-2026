@@ -25,16 +25,24 @@ const SUPPLEMENT_CATEGORIES = new Set([
 ]);
 
 /** Maps a raw `our-works` row onto the shape the components expect. */
+/**
+ * The our-works table is shared with k2digitalmedia.ca, so its text is never
+ * rewritten here. Em dashes are swapped for commas on the way out instead.
+ */
+function noDash(text: string): string {
+  return text.replace(/\s*[\u2014\u2013]\s*/g, ", ");
+}
+
 function fromOurWorks(row: OurWorksRow): ProjectRow {
   const category = row.category?.trim() || "web-design";
   return {
     id: String(row.id),
     slug: row.route ?? String(row.id),
-    title: row.title?.trim() ?? "Untitled",
+    title: noDash(row.title?.trim() ?? "Untitled"),
     subtitle: CATEGORY_LABELS[category] ?? category,
     category,
-    short_description: row.description?.trim() ?? "",
-    content: row.content ?? "",
+    short_description: noDash(row.description?.trim() ?? ""),
+    content: noDash(row.content ?? ""),
     contentFormat: "html",
     tags: [],
     thumbnail: row.thumbnailURL?.trim() || null,

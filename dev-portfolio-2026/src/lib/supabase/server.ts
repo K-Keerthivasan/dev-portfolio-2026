@@ -30,7 +30,7 @@ export async function createClient() {
             cookieStore.set(name, value, options);
           });
         } catch {
-          // called from a server component render — middleware refreshes instead
+          // called from a server component render, middleware refreshes instead
         }
       },
     },

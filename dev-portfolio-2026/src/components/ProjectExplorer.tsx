@@ -9,8 +9,8 @@ type SortKey = "featured" | "az" | "za";
 
 const SORTS: { key: SortKey; label: string }[] = [
   { key: "featured", label: "Curated" },
-  { key: "az", label: "A–Z" },
-  { key: "za", label: "Z–A" },
+  { key: "az", label: "A to Z" },
+  { key: "za", label: "Z to A" },
 ];
 
 /** How many cards to show before the "show more" control appears. */

@@ -141,7 +141,7 @@ export const resume: Resume = {
     {
       role: "Freelance Web Developer",
       company: "K2DigitalMedia",
-      time: "2023 — Present",
+      time: "2023 to Present",
       bullets: [
         "Built modern, responsive websites using Next.js, TypeScript, and Tailwind CSS.",
         "Developed full-stack apps with Node.js and Firebase/Supabase for auth and storage.",
@@ -153,7 +153,7 @@ export const resume: Resume = {
     {
       role: "Associate Developer",
       company: "Certify Technologies",
-      time: "Nov 2021 — Jul 2023",
+      time: "Nov 2021 to Jul 2023",
       bullets: [
         "Built data integration pipelines connecting dashboards to backend services.",
         "Integrated SQL, MongoDB, and Firebase in production environments.",
@@ -166,7 +166,7 @@ export const resume: Resume = {
     {
       role: "Research Assistant",
       company: "Materia Bioworks, Fanshawe College",
-      time: "Aug 2024 — Nov 2024",
+      time: "Aug 2024 to Nov 2024",
       bullets: [
         "Built a web scraper for automated data collection.",
         "Applied ML techniques to investigate biopolymers and material interactions.",
@@ -178,7 +178,7 @@ export const resume: Resume = {
     {
       role: "Research Assistant",
       company: "Haply Robotics, Fanshawe College",
-      time: "Aug 2024 — Dec 2024",
+      time: "Aug 2024 to Dec 2024",
       bullets: [
         "Integrated CHAI 3D haptic feedback into Unity via C# and C++ interop.",
         "Built Unity scripts and native plugins for real-time force feedback.",
@@ -244,16 +244,16 @@ export const resume: Resume = {
     {
       program: "Visual Effects and Editing for Contemporary Media",
       school: "Fanshawe College",
-      time: "2024 — 2025",
+      time: "2024 to 2025",
       location: "London, ON, Canada",
       logo: "FC",
       achievements: ["Advanced compositing workflows", "Color grading for motion"],
       href: "#projects",
     },
     {
-      program: "Game Development – Advance Programming",
+      program: "Game Development: Advance Programming",
       school: "Fanshawe College",
-      time: "2023 — 2024",
+      time: "2023 to 2024",
       location: "London, ON, Canada",
       logo: "FC",
       achievements: ["Real-time rendering projects", "C++ engine tools"],
@@ -262,7 +262,7 @@ export const resume: Resume = {
     {
       program: "Master of Computer Applications (MCA)",
       school: "College of Engineering Guindy, Anna University",
-      time: "2020 — 2022",
+      time: "2020 to 2022",
       location: "Chennai, India",
       logo: "AU",
       achievements: ["Backend systems research", "Distributed systems coursework"],
@@ -271,7 +271,7 @@ export const resume: Resume = {
     {
       program: "Bachelor of Commerce (B. Com)",
       school: "Ramakrishna Mission Vivekananda College",
-      time: "2017 — 2020",
+      time: "2017 to 2020",
       location: "Chennai, India",
       logo: "RM",
       achievements: ["Business analytics focus", "Marketing fundamentals"],
@@ -328,7 +328,7 @@ export const resume: Resume = {
     {
       role: "Creative Technologist",
       company: "K2 Digital Media",
-      year: "2023 — Present",
+      year: "2023 to Present",
       logo: "K2",
       bullets: [
         "Crafted social ad campaigns with high-retention storytelling.",
@@ -336,12 +336,12 @@ export const resume: Resume = {
       ],
       samples: [
         {
-          title: "Instagram Ad – Quick Hook",
+          title: "Instagram Ad: Quick Hook",
           type: "video",
           description: "Placeholder reel clip preview",
         },
         {
-          title: "Instagram Ad – Product Spotlight",
+          title: "Instagram Ad: Product Spotlight",
           type: "video",
           description: "Placeholder reel clip preview",
         },

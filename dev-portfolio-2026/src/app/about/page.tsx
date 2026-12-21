@@ -9,7 +9,7 @@ import ExperienceRoadmap from "@/components/ExperienceRoadmap";
 import Footer from "@/components/Footer";
 import ContactModal from "@/components/ContactModal";
 import ScrollReveal from "@/components/ScrollReveal";
-import { profile, resume } from "@/data/profile";
+import { K2_CONTACT_URL, profile, resume } from "@/data/profile";
 import { Code2, Link as LinkIcon, Database, Boxes, Download, ArrowUpRight } from "lucide-react";
 
 import {
@@ -116,6 +116,8 @@ export default function AboutPage() {
   const navSections = [
     { id: "home", label: "Home", href: "/", track: false },
     { id: "about", label: "About" },
+    { id: "projects", label: "Projects", href: "/projects", track: false },
+    { id: "ui-ux", label: "UI/UX", href: "/ui-ux", track: false },
     { id: "experience", label: "Timeline" },
     { id: "skills", label: "Tech" },
     { id: "contact", label: "Contact", onClick: () => setIsContactOpen(true), track: false },
@@ -191,7 +193,7 @@ export default function AboutPage() {
                       <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-75" />
                       <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-green-500" />
                     </span>
-                    <span className="text-sm font-medium">Open for Work</span>
+                    <a href={K2_CONTACT_URL} target="_blank" rel="noreferrer" className="text-sm font-medium hover:text-[var(--accent-2)]">Open for work via K2 Digital Media</a>
                   </div>
                   <hr className="border-[var(--border)]" />
                   <div className="text-sm text-[var(--muted)]">
@@ -248,7 +250,7 @@ export default function AboutPage() {
           <SectionHeader
             number="04"
             title="AI & LLM Stack"
-            subtitle="Local-first AI tooling — the models, guards, and pipelines I build with."
+            subtitle="Local-first AI tooling: the models, guards, and pipelines I build with."
           />
           <TechGrid items={resume.aiStack} />
         </section>
@@ -288,12 +290,14 @@ export default function AboutPage() {
                 >
                   Visit Studio Website <ArrowUpRight className="h-4 w-4" />
                 </a>
-                <button
-                  onClick={() => setIsContactOpen(true)}
+                <a
+                  href={K2_CONTACT_URL}
+                  target="_blank"
+                  rel="noreferrer"
                   className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-[var(--border)] bg-transparent px-8 text-sm font-semibold text-[var(--text)] transition hover:bg-[var(--card-hover)]"
                 >
-                  Work with Me
-                </button>
+                  Work with me through K2
+                </a>
               </div>
             </div>
           </div>

@@ -4,7 +4,7 @@ import { createClient as createSupabaseClient } from "@supabase/supabase-js";
  * Cookie-free Supabase client for reading public content.
  *
  * The published projects are world-readable, so this path needs no user session
- * — which also means it works in contexts with no request scope, such as
+ *, which also means it works in contexts with no request scope, such as
  * `generateStaticParams` at build time. Use the cookie-bound client in
  * `./server.ts` for anything that depends on who is signed in.
  */

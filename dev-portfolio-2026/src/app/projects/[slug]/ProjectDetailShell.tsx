@@ -21,6 +21,7 @@ export default function ProjectDetailShell({
     { id: "home", label: "Home", href: "/", track: false },
     { id: "about", label: "About", href: "/about", track: false },
     { id: "projects", label: "Projects", href: "/projects", track: false },
+    { id: "ui-ux", label: "UI/UX", href: "/ui-ux", track: false },
     {
       id: "contact",
       label: "Contact",

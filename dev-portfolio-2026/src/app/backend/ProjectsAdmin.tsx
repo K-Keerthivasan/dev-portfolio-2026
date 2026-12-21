@@ -145,7 +145,7 @@ export default function ProjectsAdmin({
   async function handleDelete(row: OurWorksRow) {
     if (!supabase) return;
     const confirmed = window.confirm(
-      `Delete "${row.title}" from our-works?\n\nThis table is shared with k2digitalmedia.ca — the entry will disappear from that site too. This cannot be undone.`
+      `Delete "${row.title}" from our-works?\n\nThis table is shared with k2digitalmedia.ca, the entry will disappear from that site too. This cannot be undone.`
     );
     if (!confirmed) return;
 
@@ -412,7 +412,7 @@ export default function ProjectsAdmin({
                 className={`${inputClass} font-mono text-xs leading-relaxed`}
               />
               <span className="mt-2 block text-[0.7rem] normal-case tracking-normal text-[var(--muted)]">
-                Rich-text HTML, as K2&apos;s editor saves it — &lt;h3&gt;
+                Rich-text HTML, as K2&apos;s editor saves it, &lt;h3&gt;
                 headings, &lt;hr&gt; rules, &lt;ul&gt;&lt;li&gt;&lt;p&gt; lists,
                 &lt;table&gt;. Scripts and iframes are stripped on render.
               </span>

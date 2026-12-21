@@ -8,13 +8,14 @@ import StatChips from "@/components/StatChips";
 import Footer from "@/components/Footer";
 import ContactModal from "@/components/ContactModal";
 import ScrollReveal from "@/components/ScrollReveal";
-import { profile } from "@/data/profile";
+import { BrowserFrame, PhoneFrame } from "@/components/DeviceFrames";
+import { K2_CONTACT_URL, K2_QUOTE_URL, profile } from "@/data/profile";
 
 const services = [
   {
     title: "AI & LLM Engineering",
     description:
-      "Local-first AI tools with deterministic guards — truth-checked generation, tool calling, and agent workflows that run on your own hardware.",
+      "Local-first AI tools with deterministic guards: truth-checked generation, tool calling, and agent workflows that run on your own hardware.",
   },
   {
     title: "Automation Pipelines",
@@ -28,6 +29,19 @@ const services = [
   },
 ];
 
+/** What is running right now. Shown as a status readout in the hero. */
+const shipping = [
+  { name: "Reels Studio", note: "Reels and Shorts editor", live: true },
+  { name: "K2 Press", note: "Post studio for K2 and JKR", live: true },
+  { name: "Resume Studio", note: "Truth-guarded resume engine", live: true },
+  { name: "K2 Link Hub", note: "kkvasan.ca/k2", live: true },
+];
+
+const uiShowcase = {
+  desktop: { src: "/work/ui-k2-home-desktop.webp", caption: "k2digitalmedia.ca home page on desktop" },
+  phone: { src: "/work/ui-film-home-mobile.webp", caption: "film.kkvasan.ca on a phone" },
+};
+
 export default function Home() {
   const [roleIndex, setRoleIndex] = useState(0);
   const [isContactOpen, setIsContactOpen] = useState(false);
@@ -35,6 +49,7 @@ export default function Home() {
     { id: "home", label: "Home" },
     { id: "about", label: "About", href: "/about", track: false },
     { id: "projects", label: "Projects", href: "/projects", track: false },
+    { id: "ui-ux", label: "UI/UX", href: "/ui-ux", track: false },
     {
       id: "contact",
       label: "Contact",
@@ -60,157 +75,152 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-[var(--bg)] text-[var(--text)]">
       <TopNav brand={profile.name} sections={homeSections} socials={profile.socials} />
-      <main className="mx-auto w-full max-w-6xl px-6 pb-24 pt-12 md:px-10">
-        <section id="home" className="grid gap-12 lg:grid-cols-[1.05fr_0.95fr]">
-          <ScrollReveal type="section" className="flex flex-col gap-8">
-            <div className="flex flex-col gap-6">
-              <ScrollReveal type="text">
-                <p className="text-xs font-semibold uppercase tracking-[0.4em] text-[var(--muted)]">
-                  AI Developer · Automation Builder
-                </p>
-              </ScrollReveal>
-              <ScrollReveal type="header">
-                <h1 className="glow-text text-4xl font-semibold tracking-tight text-[var(--text)] sm:text-5xl lg:text-6xl">
-                  Building local-first AI tools, automation, and premium web products.
-                </h1>
-              </ScrollReveal>
-              <ScrollReveal type="text">
-                <div className="flex flex-wrap items-center gap-3 text-sm uppercase tracking-[0.3em] text-[var(--muted)]">
-                  <span className="rounded-full border border-[var(--border)] px-4 py-2 text-[var(--accent)]">
-                    {profile.roles[roleIndex]}
-                  </span>
-                  <span className="text-[var(--muted)]">Based in {profile.location}</span>
-                </div>
-              </ScrollReveal>
-              <ScrollReveal type="text">
-                <p className="max-w-xl text-base text-[var(--muted)]">
-                  I build AI systems that run on your own hardware, automation that removes the
-                  manual steps, and web products that ship with the backend already in place.
-                </p>
-              </ScrollReveal>
-              <ScrollReveal type="text">
-                <div className="flex flex-wrap items-center gap-4">
-                  <Link
-                    href="/projects"
-                    className="inline-flex items-center gap-2 rounded-full border border-transparent bg-[var(--accent)] px-6 py-3 text-sm font-semibold text-[var(--bg)] transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
-                  >
-                    View projects
-                  </Link>
-                  <button
-                    type="button"
-                    onClick={() => setIsContactOpen(true)}
-                    className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] px-6 py-3 text-sm font-semibold text-[var(--text)] transition hover:border-[var(--accent)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
-                  >
-                    Let&apos;s talk
-                  </button>
-                </div>
-              </ScrollReveal>
-            </div>
+      <main className="mx-auto w-full max-w-6xl px-6 pb-24 pt-14 md:px-10">
+        <section id="home" className="grid gap-12 lg:grid-cols-[1.25fr_0.75fr] lg:items-end">
+          <ScrollReveal type="section" className="flex flex-col gap-7">
             <ScrollReveal type="text">
-              <div className="scroll-indicator">
-                <span>Scroll</span>
-                <div className="scroll-line" aria-hidden="true" />
+              <p className="bp-eyebrow">
+                {profile.roles[roleIndex]} / Based in {profile.location}
+              </p>
+            </ScrollReveal>
+            <ScrollReveal type="header">
+              <h1 className="bp-display">
+                Local-first AI, automation <span className="bp-hl">and web products.</span>
+              </h1>
+            </ScrollReveal>
+            <ScrollReveal type="text">
+              <p className="max-w-xl text-base text-[var(--muted)]">
+                I build AI systems that run on your own hardware, automation that
+                removes the manual steps, and websites designed and shipped with
+                the backend already in place.
+              </p>
+            </ScrollReveal>
+            <ScrollReveal type="text">
+              <div className="flex flex-wrap items-center gap-3">
+                <Link href="/projects" className="bp-btn bp-btn-primary">
+                  View projects <span className="bp-arrow" aria-hidden="true">&#8599;</span>
+                </Link>
+                <Link href="/ui-ux" className="bp-btn">
+                  UI/UX work
+                </Link>
+                <button type="button" onClick={() => setIsContactOpen(true)} className="bp-btn">
+                  Hire me
+                </button>
               </div>
             </ScrollReveal>
           </ScrollReveal>
 
-          <div className="flex flex-col gap-6">
-            <ScrollReveal type="card">
-              <div className="glow-card rounded-2xl border border-[var(--border)] bg-[var(--card)] p-6">
-              <p className="text-xs uppercase tracking-[0.3em] text-[var(--accent)]">
-                Currently
-              </p>
-              <h2 className="mt-3 text-2xl font-semibold text-[var(--text)]">
-                Building local AI tooling and the systems around it.
-              </h2>
-              <p className="mt-3 text-sm text-[var(--muted)]">
-                Truth-guarded LLM pipelines, self-hosted automation, and full-stack delivery.
-              </p>
+          <ScrollReveal type="card">
+            <div className="bp-terminal">
+              <div className="bp-terminal-bar">
+                <i />
+                <i />
+                <i />
+                <span className="ml-2">~/kkvasan/status</span>
               </div>
-            </ScrollReveal>
-            <ScrollReveal type="card">
-              <div className="glow-card rounded-2xl border border-[var(--border)] bg-[var(--card)] p-6">
-              <p className="text-xs uppercase tracking-[0.3em] text-[var(--accent)]">
-                Focus
-              </p>
-              <ul className="mt-4 grid gap-3 text-sm text-[var(--muted)]">
-                <li>Local LLM tooling + AI agents</li>
-                <li>Automation and integration pipelines</li>
-                <li>Full-stack product delivery</li>
-              </ul>
-              </div>
-            </ScrollReveal>
-          </div>
+              {shipping.map((item) => (
+                <div key={item.name} className="bp-terminal-row">
+                  <span className={`bp-dot ${item.live ? "" : "is-soon"}`} aria-hidden="true" />
+                  <span>
+                    {item.name}
+                    <br />
+                    <small>{item.note}</small>
+                  </span>
+                  <small className={item.live ? "!text-[var(--signal)]" : "!text-[var(--accent-2)]"}>
+                    {item.live ? "Live" : "Soon"}
+                  </small>
+                </div>
+              ))}
+            </div>
+          </ScrollReveal>
         </section>
 
-        <div className="mt-12">
+        <div className="mt-14">
           <StatChips stats={profile.stats} />
         </div>
 
-        <section id="services" data-section className="mt-20 scroll-mt-24">
+        <section id="services" data-section className="mt-24 scroll-mt-24">
           <SectionHeader
             number="01"
-            title="Services"
-            subtitle="Design and build support for every stage of the product lifecycle."
+            title="What I build"
+            subtitle="Design and build support for every stage of a product, from the first screen to the pipeline behind it."
           />
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
-            {services.map((service) => (
-              <ScrollReveal key={service.title} type="card">
-                <div className="glow-card rounded-2xl border border-[var(--border)] bg-[var(--card)] p-6 transition hover:-translate-y-1 hover:border-[var(--accent)]">
-                  <h3 className="text-lg font-semibold text-[var(--text)]">
-                    {service.title}
-                  </h3>
-                  <p className="mt-3 text-sm text-[var(--muted)]">
-                    {service.description}
-                  </p>
+          <div className="bp-rows mt-10">
+            {services.map((service, index) => (
+              <ScrollReveal key={service.title} type="text">
+                <div className="bp-row">
+                  <span className="bp-row-num">0{index + 1}</span>
+                  <h3>{service.title}</h3>
+                  <p>{service.description}</p>
                 </div>
               </ScrollReveal>
             ))}
           </div>
         </section>
 
-        <section id="cta" data-section className="mt-20 scroll-mt-24">
-          <div className="glow-card rounded-3xl border border-[var(--border)] bg-[var(--card)] p-8 text-center shadow-[0_20px_45px_rgba(2,8,20,0.35)]">
-            <p className="text-xs uppercase tracking-[0.3em] text-[var(--accent)]">
-              Tech Stack Ready
-            </p>
-            <h2 className="mt-3 text-3xl font-semibold text-[var(--text)]">
-              Spin up a build in days, not months.
-            </h2>
-            <p className="mx-auto mt-3 max-w-2xl text-sm text-[var(--muted)]">
-              Modular architecture, clean APIs, and performance-first UI with launch support.
-            </p>
-            <div className="mt-6 flex flex-wrap justify-center gap-4">
-              <a
-                href="https://www.k2digitalmedia.ca/"
-                className="inline-flex items-center gap-2 rounded-full border border-transparent bg-[var(--accent)] px-6 py-3 text-sm font-semibold text-[var(--bg)] transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
-              >
-                K2 Digital Media - main collab hub
-              </a>
-              <button
-                type="button"
-                onClick={() => setIsContactOpen(true)}
-                className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] px-6 py-3 text-sm font-semibold text-[var(--text)] transition hover:border-[var(--accent)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
-              >
-                Book a discovery call
-              </button>
+        <section id="ui-ux" data-section className="mt-24 scroll-mt-24">
+          <SectionHeader
+            number="02"
+            title="UI/UX design"
+            subtitle="Live sites and product interfaces, designed mobile-first and built by me. The full panel has every case study."
+          />
+          <ScrollReveal type="section">
+            <div className="bp-case mt-10 !border-t-0 !pt-0">
+              <div className="bp-case-stage">
+                <BrowserFrame image={uiShowcase.desktop} url="k2digitalmedia.ca" />
+                <PhoneFrame image={uiShowcase.phone} />
+              </div>
+              <div>
+                <p className="bp-case-index">[K2 / DEV / FILM]</p>
+                <h3 className="bp-title mt-4 !text-[clamp(1.6rem,2.8vw,2.3rem)]">
+                  Three live sites, three visual languages.
+                </h3>
+                <p className="mt-4 text-sm text-[var(--muted)]">
+                  Information architecture, responsive layouts and the shared
+                  component system behind k2digitalmedia.ca and both of my
+                  portfolios, plus the Reels Studio editor and the K2 link hub.
+                </p>
+                <div className="mt-7 flex flex-wrap gap-3">
+                  <Link href="/ui-ux" className="bp-btn bp-btn-primary">
+                    Open the UI/UX panel <span className="bp-arrow" aria-hidden="true">&#8599;</span>
+                  </Link>
+                </div>
+              </div>
             </div>
-          </div>
+          </ScrollReveal>
         </section>
 
+        <section id="cta" data-section className="mt-24 scroll-mt-24">
+          <ScrollReveal type="section">
+            <div className="bp-k2">
+              <div>
+                <p className="bp-eyebrow">
+                  <span className="bp-dot" aria-hidden="true" /> Available for work through K2 Digital Media
+                </p>
+                <h2 className="bp-title mt-5">
+                  Spin up a build in days, <span className="bp-hl">not months.</span>
+                </h2>
+                <p className="mt-4 max-w-xl text-sm text-[var(--muted)]">
+                  New projects are scoped, quoted and delivered through my
+                  studio, K2 Digital Media.
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-3">
+                <a href={K2_CONTACT_URL} target="_blank" rel="noreferrer" className="bp-btn bp-btn-primary">
+                  Contact K2 <span className="bp-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+                <a href={K2_QUOTE_URL} target="_blank" rel="noreferrer" className="bp-btn">
+                  Get a quote
+                </a>
+              </div>
+            </div>
+          </ScrollReveal>
+        </section>
       </main>
-      <Footer
-        name={profile.name}
-        location={profile.location}
-        email={profile.email}
-        phone={profile.phone}
-        socials={profile.socials}
-      />
+      <Footer name={profile.name} location={profile.location} socials={profile.socials} />
       <ContactModal
         isOpen={isContactOpen}
         onClose={() => setIsContactOpen(false)}
-        email={profile.email}
-        phone={profile.phone}
         socials={profile.socials}
       />
     </div>
