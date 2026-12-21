@@ -59,16 +59,15 @@ export const CATEGORY_LABELS: Record<string, string> = {
   "game-dev": "Game Development",
   legacy: "Legacy Builds",
   "video-production": "Video Production",
-  "graphic-design": "Graphic Design",
+  "graphic-design": "Others: Graphic Design",
   "graphics design": "Graphic Design",
 };
 
 /**
  * Categories this developer portfolio shows, in display order.
  *
- * The shared table also holds K2's video-production and graphic-design work.
- * Those belong on the film portfolio, not here: this site is the web, UI/UX
- * and engineering side, so keep creative categories out of this array.
+ * The shared table also holds K2's video-production work, which belongs on the
+ * film portfolio. K2's graphic design is shown last, under "Others".
  */
 export const CATEGORY_ORDER: string[] = [
   "web-design",
@@ -78,6 +77,8 @@ export const CATEGORY_ORDER: string[] = [
   "web-design-template",
   "game-dev",
   "legacy",
+  // Last on purpose: K2's graphic design work, as a small "Others" section.
+  "graphic-design",
 ];
 
 /** The row highlighted at the top of /projects, by its `route`. */
