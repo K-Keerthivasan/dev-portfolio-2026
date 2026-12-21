@@ -53,7 +53,6 @@ export type ProjectRow = {
 export const CATEGORY_LABELS: Record<string, string> = {
   "web-design": "Web Design",
   "ui-ux": "UI/UX Design",
-  "brand-design": "Brand Design",
   automation: "Automation",
   devops: "DevOps",
   "web-design-template": "Website Templates",
@@ -67,14 +66,13 @@ export const CATEGORY_LABELS: Record<string, string> = {
 /**
  * Categories this developer portfolio shows, in display order.
  *
- * The shared table also holds K2's video-production work. That belongs on the
- * film portfolio, not here; add a category slug to this array to surface it.
+ * The shared table also holds K2's video-production and graphic-design work.
+ * Those belong on the film portfolio, not here: this site is the web, UI/UX
+ * and engineering side, so keep creative categories out of this array.
  */
 export const CATEGORY_ORDER: string[] = [
   "web-design",
   "ui-ux",
-  "brand-design",
-  "graphic-design",
   "automation",
   "devops",
   "web-design-template",

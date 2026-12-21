@@ -19,7 +19,6 @@ import {
  */
 const SUPPLEMENT_CATEGORIES = new Set([
   "ui-ux",
-  "brand-design",
   "game-dev",
   "legacy",
 ]);
