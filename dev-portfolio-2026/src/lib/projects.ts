@@ -8,6 +8,7 @@ import {
   CATEGORY_ORDER,
   FEATURED_ROUTE,
   PROJECTS_TABLE,
+  type GalleryImage,
   type OurWorksRow,
   type ProjectRow,
 } from "@/lib/supabase/types";
@@ -34,25 +35,56 @@ function noDash(text: string): string {
   return text.replace(/\s*[\u2014\u2013]\s*/g, ", ");
 }
 
+/**
+ * K2's graphic design write-ups carry their extra pages as <img> tags in the
+ * HTML. Pull those out into a gallery (so they open in the gallery viewer) and
+ * drop them from the body text. Read-side only: K2's table is never changed.
+ */
+function splitEmbeddedImages(
+  html: string,
+  title: string,
+  thumbnail: string | null
+): { content: string; gallery: GalleryImage[] } {
+  const sources = Array.from(html.matchAll(/<img[^>]+src=["']([^"']+)["'][^>]*>/gi), (m) => m[1]);
+  // The thumbnail is already the page's hero image, so the gallery skips it.
+  const unique = [...new Set(sources)].filter((src) => src !== thumbnail);
+  const content = html
+    .replace(/<img[^>]*>/gi, "")
+    .replace(/<p>\s*<\/p>/gi, "")
+    // "Some sample pages:" pointed at the images that now live in the gallery.
+    .replace(/<p>\s*Some sample pages:?\s*<\/p>/gi, "");
+  return {
+    content,
+    gallery: unique.map((src, index) => ({ src, caption: `${title}, image ${index + 1} of ${unique.length}` })),
+  };
+}
+
 function fromOurWorks(row: OurWorksRow): ProjectRow {
   // K2's table spells this category two ways; treat them as one.
   const rawCategory = row.category?.trim() || "web-design";
   const category = rawCategory === "graphics design" ? "graphic-design" : rawCategory;
+  const title = noDash(row.title?.trim() ?? "Untitled");
+  const thumbnail = row.thumbnailURL?.trim() || null;
+  const body = noDash(row.content ?? "");
+  const media =
+    category === "graphic-design"
+      ? splitEmbeddedImages(body, title, thumbnail)
+      : { content: body, gallery: [] };
   return {
     id: String(row.id),
     slug: row.route ?? String(row.id),
-    title: noDash(row.title?.trim() ?? "Untitled"),
+    title,
     subtitle: CATEGORY_LABELS[category] ?? category,
     category,
     short_description: noDash(row.description?.trim() ?? ""),
-    content: noDash(row.content ?? ""),
+    content: media.content,
     contentFormat: "html",
     tags: [],
-    thumbnail: row.thumbnailURL?.trim() || null,
+    thumbnail,
     live_url: row.demo_link?.trim() || null,
     repo_url: null,
     videoUrl: row.videoURL?.trim() || null,
-    gallery: [],
+    gallery: media.gallery,
     featured: row.route === FEATURED_ROUTE,
     published: true,
     sort_order: row.id,
