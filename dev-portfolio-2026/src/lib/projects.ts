@@ -34,7 +34,9 @@ function noDash(text: string): string {
 }
 
 function fromOurWorks(row: OurWorksRow): ProjectRow {
-  const category = row.category?.trim() || "web-design";
+  // K2's table spells this category two ways; treat them as one.
+  const rawCategory = row.category?.trim() || "web-design";
+  const category = rawCategory === "graphics design" ? "graphic-design" : rawCategory;
   return {
     id: String(row.id),
     slug: row.route ?? String(row.id),
