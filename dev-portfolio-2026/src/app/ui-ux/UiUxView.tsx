@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import Link from "next/link";
 import TopNav from "@/components/TopNav";
 import Footer from "@/components/Footer";
@@ -26,6 +26,20 @@ const process = [
   { step: "04", title: "System", note: "One type ramp, spacing scale and card pattern." },
   { step: "05", title: "Build", note: "Next.js components wired to a real CMS." },
   { step: "06", title: "Ship", note: "SEO, performance and accessibility checks, then launch." },
+];
+
+/**
+ * Graphic design is the supporting act on this page: one row of pieces that
+ * links out to the two projects and to the film site, where the full set lives.
+ * `ratio` (width / height) lets every piece share one height without cropping.
+ */
+const FILM_DESIGN_URL = "https://film.kkvasan.ca/design";
+const designPieces = [
+  { src: "/work/k2-post-title.webp", label: "K2 post template", ratio: 0.8, slug: "k2-jkr-brand-system" },
+  { src: "/work/jkr-post-breaking.webp", label: "JKR post template", ratio: 0.8, slug: "k2-jkr-brand-system" },
+  { src: "/work/k2-reel-hook.webp", label: "K2 reel template", ratio: 0.5625, slug: "k2-jkr-brand-system" },
+  { src: "/work/jkr-reel-split.webp", label: "JKR reel template", ratio: 0.5625, slug: "k2-jkr-brand-system" },
+  { src: "/work/spotify-wrapped-ads.webp", label: "Ad concept", ratio: 1.6, slug: "brand-concept-series" },
 ];
 
 function hostOf(url: string | null) {
@@ -64,6 +78,13 @@ export default function UiUxView({ cases, sites }: { cases: ProjectRow[]; sites:
               design is the product, not a mockup of it. Each case opens on a
               design canvas: drag around the real screens, zoom in, or expand it
               to full screen.
+            </p>
+            <p className="mt-4 text-sm text-[var(--muted)]">
+              I also do{" "}
+              <a href="#graphic-design" className="text-[var(--accent)] underline underline-offset-4">
+                graphic design
+              </a>
+              : brand systems and social templates.
             </p>
           </ScrollReveal>
           <ScrollReveal type="card">
@@ -207,6 +228,37 @@ export default function UiUxView({ cases, sites }: { cases: ProjectRow[]; sites:
             </div>
           </section>
         ) : null}
+
+        <section id="graphic-design" className="mt-20 scroll-mt-28" aria-labelledby="graphic-design-title">
+          <ScrollReveal type="section">
+            <div className="bp-gd-head">
+              <div>
+                <p className="bp-case-index">$ ls ./graphic-design | head -{designPieces.length}</p>
+                <h2 id="graphic-design-title" className="bp-gd-title">
+                  Also: graphic design
+                </h2>
+                <p className="mt-2 max-w-xl text-sm text-[var(--muted)]">
+                  Brand systems, social templates and ad concepts that sit alongside the interfaces.
+                </p>
+              </div>
+              <a href={FILM_DESIGN_URL} target="_blank" rel="noreferrer" className="bp-btn">
+                Full design panel <span className="bp-arrow" aria-hidden="true">&#8599;</span>
+              </a>
+            </div>
+            <ul className="bp-gd-row">
+              {designPieces.map((piece) => (
+                <li key={piece.src} style={{ "--ratio": piece.ratio } as CSSProperties}>
+                  <Link href={`/projects/${piece.slug}`}>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={piece.src} alt={`${piece.label} design`} loading="lazy" />
+                    <span>{piece.label}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <p className="bp-gd-note">Ad concepts are self-initiated and not affiliated with the brands shown.</p>
+          </ScrollReveal>
+        </section>
 
         <ScrollReveal type="section" className="mt-16 block">
           <div className="bp-k2">
