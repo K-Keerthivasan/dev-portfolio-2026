@@ -142,6 +142,12 @@ export default function TopNav({ brand, sections, socials, baseHref = "" }: TopN
   const current = sections.find((section) => isActive(section.id));
   const promptPath = !current || current.id === "home" ? "~" : `~/${toDir(current.label)}`;
 
+  // Each nav click calls a soft lightning strike over the link (WaterBackground).
+  const thunder = (event: { clientX: number }) => {
+    const x = event.clientX ? event.clientX / window.innerWidth : 0.5;
+    window.dispatchEvent(new CustomEvent("kk:thunder", { detail: { x } }));
+  };
+
   const renderItem = (section: NavSection, className: string, index?: number) => {
     const dir = toDir(section.label);
     // Pages are folders ("projects/"); actions like Contact are commands.
@@ -172,7 +178,8 @@ export default function TopNav({ brand, sections, socials, baseHref = "" }: TopN
           type="button"
           className={className}
           {...a11y}
-          onClick={() => {
+          onClick={(event) => {
+            thunder(event);
             section.onClick?.();
             setOpen(false);
           }}
@@ -185,14 +192,14 @@ export default function TopNav({ brand, sections, socials, baseHref = "" }: TopN
     if (href.startsWith("/") && !href.includes("#")) {
       return (
         <Link key={section.id} href={href} className={className}
-          {...a11y} aria-current={current} onClick={() => setOpen(false)}>
+          {...a11y} aria-current={current} onClick={(event) => { thunder(event); setOpen(false); }}>
           {label}
         </Link>
       );
     }
     return (
       <a key={section.id} href={href} className={className}
-          {...a11y} aria-current={current} onClick={() => setOpen(false)}>
+          {...a11y} aria-current={current} onClick={(event) => { thunder(event); setOpen(false); }}>
         {label}
       </a>
     );
@@ -201,7 +208,7 @@ export default function TopNav({ brand, sections, socials, baseHref = "" }: TopN
   return (
     <header className={`bp-nav ${scrolled ? "is-scrolled" : ""} ${open ? "is-open" : ""}`}>
       <div className="bp-nav-bar">
-        <Link href="/" className="bp-nav-brand is-term" aria-label={`${brand}, home`}>
+        <Link href="/" onClick={thunder} className="bp-nav-brand is-term" aria-label={`${brand}, home`}>
           <span className="bp-nav-mark" aria-hidden="true">&gt;_</span>
           <span aria-hidden="true">
             <span className="bp-term-user">kkvasan</span>

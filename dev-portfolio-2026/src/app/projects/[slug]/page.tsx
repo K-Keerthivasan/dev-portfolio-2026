@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import ProjectBody from "@/components/ProjectBody";
 import ProjectGallery from "@/components/ProjectGallery";
+import DesignCanvas from "@/components/DesignCanvas";
+import { isWebsite, websiteScreens } from "@/data/websiteUi";
 import { SITE_URL } from "@/lib/site";
 import { getProjectBySlug, getPublishedProjects } from "@/lib/projects";
 import { CATEGORY_LABELS } from "@/lib/supabase/types";
@@ -161,6 +163,19 @@ export default async function ProjectDetailPage({ params }: PageProps) {
         <article className="mt-12 rounded-3xl border border-[var(--border)] bg-[var(--card)] p-6 md:p-10">
           <ProjectBody project={project} />
         </article>
+
+        {isWebsite(project) && websiteScreens(project).length ? (
+          <section id="ui" className="mt-12 scroll-mt-28">
+            <p className="bp-case-index">$ open ./interface</p>
+            <h2 className="mt-3 text-2xl font-bold text-[var(--text)] md:text-3xl">The interface</h2>
+            <p className="mt-2 max-w-2xl text-sm text-[var(--muted)]">
+              The real screens of {project.title}. Drag to move around, zoom in, or expand to full screen.
+            </p>
+            <div className="mt-6">
+              <DesignCanvas images={websiteScreens(project)} title={project.title} />
+            </div>
+          </section>
+        ) : null}
 
         {related.length > 0 ? (
           <section className="mt-16">

@@ -28,6 +28,7 @@ const fragmentShader = `
   uniform vec4 uSplashA; // big splashes: x = position (0..1), y = start time, z = strength
   uniform vec4 uSplashB;
   uniform vec3 uColorFog;
+  uniform vec2 uShip;     // x = ship position (0..1), y = bob phase
   
   uniform vec3 uColorDeep;
   uniform vec3 uColorMid;
@@ -225,6 +226,57 @@ const fragmentShader = `
     return vec2(max(outline, max(grooves, eye)), fill);
   }
 
+  // A tall ship on the horizon, sailing slowly. It is only a silhouette:
+  // invisible in the dark, cut out against the sky when lightning lights it.
+  // Returns (outline, fill), in the same units as P.
+  vec2 ship(vec2 P, float surfaceY) {
+    float bob = sin(uTime * 0.9 + uShip.y) * 0.003;
+    // Smaller on narrow (phone) screens so it never fills the width.
+    float sc = clamp(uAspect / 1.6, 0.45, 1.0);
+    vec2 p = (P - vec2(uShip.x * uAspect, surfaceY + 0.004 + bob)) / sc;
+    p.x = -p.x; // bow on the left, sailing left to right reads better
+    if (abs(p.x) > 0.16 || p.y < -0.02 || p.y > 0.2) return vec2(0.0);
+    float tilt = sin(uTime * 0.7 + uShip.y) * 0.025;
+    p = rot(tilt) * p;
+
+    // Hull: a long trapezoid with a raised stern.
+    float hullTop = 0.018 + step(0.06, p.x) * 0.008;
+    float hullW = 0.11 - (hullTop - p.y) * 0.9;
+    float hull = max(max(abs(p.x + 0.005) - hullW, p.y - hullTop), -p.y - 0.002);
+    // Bowsprit.
+    float sprit = max(abs(p.y - 0.022 - (-p.x - 0.1) * 0.35) - 0.0012, abs(p.x + 0.135) - 0.035);
+    float d = min(hull, sprit);
+    // Three masts with square sails, tallest in the middle.
+    for (int i = 0; i < 3; i++) {
+      float fi = float(i);
+      float mx = -0.055 + fi * 0.055;
+      float h = fi == 1.0 ? 0.17 : 0.135;
+      float mast = max(abs(p.x - mx) - 0.0012, max(p.y - h, -p.y + 0.01));
+      d = min(d, mast);
+      for (int j = 0; j < 3; j++) {
+        float fj = float(j);
+        float y0 = 0.035 + fj * (h - 0.04) / 3.0;
+        float sh = (h - 0.05) / 3.0 * 0.82;
+        float sw = 0.03 - fj * 0.006;
+        // Billowed sails: wider at the bottom edge.
+        float yy = p.y - y0;
+        float w = sw + yy * -0.05;
+        float sail = max(abs(p.x - mx) - w, abs(yy - sh * 0.5) - sh * 0.5);
+        d = min(d, sail);
+      }
+    }
+    // Jib: a triangle from the foremast to the bowsprit.
+    vec2 a = vec2(-0.055, 0.12), b = vec2(-0.165, 0.03), c = vec2(-0.06, 0.03);
+    vec2 e0 = b - a, e1 = c - b, e2 = a - c;
+    vec2 v0 = p - a, v1 = p - b, v2 = p - c;
+    float s0 = e0.x * v0.y - e0.y * v0.x, s1 = e1.x * v1.y - e1.y * v1.x, s2 = e2.x * v2.y - e2.y * v2.x;
+    if ((s0 > 0.0 && s1 > 0.0 && s2 > 0.0) || (s0 < 0.0 && s1 < 0.0 && s2 < 0.0)) d = min(d, -0.001);
+
+    float outline = smoothstep(0.0025, 0.0, abs(d));
+    float fill = smoothstep(0.0015, -0.0015, d);
+    return vec2(outline, fill);
+  }
+
   void main() {
     vec2 uv = vUv;
     vec2 P = vec2(uv.x * uAspect, uv.y);
@@ -277,6 +329,20 @@ const fragmentShader = `
       float a = glow + r + strike + sky + sp + fog;
       vec3 c = uColorSurface * (glow + sky + r + sp) + vec3(0.85, 0.97, 1.0) * strike + uColorFog * fog;
       vec4 outCol = vec4(c / max(a, 0.0001), clamp(a, 0.0, 1.0));
+
+      // The ship: a silhouette against a halo of lit sky, seen only in a flash.
+      float lit = clamp(uFlash * 1.4, 0.0, 1.0);
+      if (lit > 0.002) {
+        vec2 sh = ship(P, surfaceY);
+        vec2 sc = vec2(uShip.x * uAspect, surfaceY + 0.08);
+        float halo = exp(-length((P - sc) * vec2(1.0, 1.8)) * 7.0) * 0.45 * lit;
+        outCol.rgb = mix(outCol.rgb, uColorFog, halo);
+        outCol.a = max(outCol.a, halo);
+        outCol.rgb = mix(outCol.rgb, uColorDeep * 0.6, sh.y * lit);
+        outCol.a = max(outCol.a, sh.y * lit * 0.95);
+        outCol.rgb = mix(outCol.rgb, uColorSurface, sh.x * lit * 0.55);
+        outCol.a = max(outCol.a, sh.x * lit * 0.55);
+      }
 
       // The whale sits in front: a dark body that hides the rain, a bright outline.
       vec2 wh = whale(P);
@@ -340,6 +406,7 @@ function createUniforms() {
     uFlash: { value: 0 },
     uBolt: { value: new THREE.Vector2(0.5, 0) },
     uWhale: { value: new THREE.Vector4(0.5, -100, 1, 0) },
+    uShip: { value: new THREE.Vector2(0.3, Math.random() * 6.28) },
     uSplashA: { value: new THREE.Vector4(0.5, -100, 0, 0) },
     uSplashB: { value: new THREE.Vector4(0.5, -100, 0, 0) },
     uColorFog: { value: new THREE.Color("#7fb2bd") },
@@ -385,12 +452,26 @@ function stepWater(
   if (time >= storm.next) {
     storm.start = time;
     storm.next = time + 8 + Math.random() * 8;
+    storm.strength = 1;
     u.uBolt.value.set(0.12 + Math.random() * 0.76, Math.random() * 100);
   }
+  // A nav click asks for a small strike over the link: one soft flicker at
+  // under half the brightness, and it pushes the next big strike back a bit.
+  if (storm.request !== null) {
+    storm.start = time;
+    storm.strength = 0.42;
+    storm.next = Math.max(storm.next, time + 5);
+    u.uBolt.value.set(storm.request, Math.random() * 100);
+    storm.request = null;
+  }
   const age = time - storm.start;
-  const flash =
+  const full =
     age < 0 ? 0 : age < 0.08 ? 1 : age < 0.16 ? 0.25 : age < 0.26 ? 0.85 : Math.max(0, 0.85 * Math.exp(-(age - 0.26) * 5));
-  u.uFlash.value = flash;
+  const soft = age < 0 ? 0 : age < 0.06 ? 1 : age < 0.11 ? 0.35 : Math.max(0, 0.8 * Math.exp(-(age - 0.11) * 7));
+  u.uFlash.value = (storm.strength < 1 ? soft : full) * storm.strength;
+
+  // The ship crosses the horizon once every ~7 minutes.
+  u.uShip.value.x = ((time * 0.0024 + 0.3) % 1.3) - 0.15;
 
   // The whale breaches every 30 to 45 s, splashing in and out of the water.
   if (time >= storm.whaleNext) {
@@ -419,7 +500,7 @@ function stepWater(
     storm.dropIdx = (idx + 1) % MAX_RIPPLES;
   }
   // A strike hits the water hard where it lands.
-  if (age >= 0 && age < delta * 1.5) splash(u, storm, u.uBolt.value.x, time, 0.7);
+  if (age >= 0 && age < delta * 1.5) splash(u, storm, u.uBolt.value.x, time, 0.7 * storm.strength);
 }
 
 /** A big splash plus a strong ripple at x (0..1); two splash slots take turns. */
@@ -442,6 +523,10 @@ type Storm = {
   whaleNext: number;
   whaleHits: number;
   splashSlot: number;
+  /** 1 for the timed strikes, smaller for the soft ones from nav clicks. */
+  strength: number;
+  /** x (0..1) of a strike asked for by a nav click, picked up next frame. */
+  request: number | null;
 };
 
 function WaterScene() {
@@ -457,6 +542,8 @@ function WaterScene() {
     whaleNext: 9,
     whaleHits: 2,
     splashSlot: 0,
+    strength: 1,
+    request: null,
   });
   const materialRef = useRef<THREE.ShaderMaterial>(null);
   const uniforms = useMemo(() => createUniforms(), []);
@@ -504,11 +591,20 @@ function WaterScene() {
       targetLevel.current = 0.12 + eased * 0.2;
     };
 
+    // Nav links dispatch "kk:thunder" with the click's x (0..1).
+    const handleThunder = (event: Event) => {
+      if (reducedMotion.current) return;
+      const x = (event as CustomEvent<{ x?: number }>).detail?.x;
+      storm.current.request = typeof x === "number" ? Math.min(0.95, Math.max(0.05, x)) : 0.5;
+    };
+
+    window.addEventListener("kk:thunder", handleThunder);
     window.addEventListener("pointermove", handlePointerMove);
     window.addEventListener("scroll", handleScroll, { passive: true });
     window.addEventListener("resize", handleScroll, { passive: true });
     const timeout = window.setTimeout(handleScroll, 100);
     return () => {
+      window.removeEventListener("kk:thunder", handleThunder);
       window.removeEventListener("pointermove", handlePointerMove);
       window.removeEventListener("scroll", handleScroll);
       window.removeEventListener("resize", handleScroll);

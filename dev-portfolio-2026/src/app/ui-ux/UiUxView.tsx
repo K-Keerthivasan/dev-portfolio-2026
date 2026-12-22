@@ -8,7 +8,16 @@ import ContactModal from "@/components/ContactModal";
 import ScrollReveal from "@/components/ScrollReveal";
 import DesignCanvas from "@/components/DesignCanvas";
 import { K2_CONTACT_URL, profile } from "@/data/profile";
-import type { ProjectRow } from "@/lib/supabase/types";
+import { CATEGORY_LABELS, type ProjectRow } from "@/lib/supabase/types";
+
+export type SiteCard = {
+  slug: string;
+  title: string;
+  category: string;
+  live_url: string | null;
+  image: string;
+  screens: number;
+};
 
 const process = [
   { step: "01", title: "Questions", note: "The top three things each audience needs answered first." },
@@ -28,7 +37,7 @@ function hostOf(url: string | null) {
   }
 }
 
-export default function UiUxView({ cases }: { cases: ProjectRow[] }) {
+export default function UiUxView({ cases, sites }: { cases: ProjectRow[]; sites: SiteCard[] }) {
   const [isContactOpen, setIsContactOpen] = useState(false);
   const sections = [
     { id: "home", label: "Home", href: "/", track: false },
@@ -154,6 +163,50 @@ export default function UiUxView({ cases }: { cases: ProjectRow[] }) {
             );
           })}
         </section>
+
+        {sites.length ? (
+          <section id="more-sites" className="mt-24 scroll-mt-28" aria-labelledby="more-sites-title">
+            <ScrollReveal type="header">
+              <p className="bp-case-index">$ ls ./websites --all</p>
+              <h2 id="more-sites-title" className="bp-title mt-4 !text-[clamp(1.6rem,3vw,2.4rem)]">
+                Every site <span className="bp-hl">I&apos;ve built.</span>
+              </h2>
+              <p className="mt-3 max-w-2xl text-sm text-[var(--muted)]">
+                {sites.length} more websites: client and studio sites, portfolios and the
+                templates on K2&apos;s Launchpad. Open one to see its interface on the canvas.
+              </p>
+            </ScrollReveal>
+            <div className="bp-sites mt-8">
+              {sites.map((site) => {
+                const host = hostOf(site.live_url);
+                return (
+                  <ScrollReveal key={site.slug} type="card">
+                    <article className="bp-site">
+                      <Link href={`/projects/${site.slug}#ui`} className="bp-site-shot" aria-label={`${site.title}: view the interface`}>
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={site.image} alt={`${site.title} home page`} loading="lazy" />
+                        <span className="bp-site-chip">{site.screens > 1 ? `${site.screens} screens` : "Full page"}</span>
+                      </Link>
+                      <div className="bp-site-body">
+                        <p className="bp-site-cat">{CATEGORY_LABELS[site.category] ?? site.category}</p>
+                        <h3>{site.title}</h3>
+                        {host ? <p className="bp-site-host">{host}</p> : null}
+                        <div className="bp-site-actions">
+                          <Link href={`/projects/${site.slug}#ui`}>View UI &#8599;</Link>
+                          {site.live_url ? (
+                            <a href={site.live_url} target="_blank" rel="noreferrer">
+                              Live site
+                            </a>
+                          ) : null}
+                        </div>
+                      </div>
+                    </article>
+                  </ScrollReveal>
+                );
+              })}
+            </div>
+          </section>
+        ) : null}
 
         <ScrollReveal type="section" className="mt-16 block">
           <div className="bp-k2">
