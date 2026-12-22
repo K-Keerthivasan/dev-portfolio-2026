@@ -34,7 +34,7 @@ const shipping = [
   { name: "Reels Studio", note: "Reels and Shorts editor", live: true },
   { name: "K2 Press", note: "Post studio for K2 and JKR", live: true },
   { name: "Resume Studio", note: "Truth-guarded resume engine", live: true },
-  { name: "K2 Link Hub", note: "kkvasan.ca/k2", live: true },
+  { name: "K2 Link Hub", note: "k2digitalmedia.ca/links", live: true },
 ];
 
 const uiShowcase = {

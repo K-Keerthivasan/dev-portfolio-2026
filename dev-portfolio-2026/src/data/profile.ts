@@ -9,7 +9,7 @@ export type SocialLink = {
  */
 export const K2_CONTACT_URL = "https://www.k2digitalmedia.ca/contact";
 export const K2_QUOTE_URL = "https://www.k2digitalmedia.ca/quote";
-export const K2_LINKS_URL = "https://kkvasan.ca/k2";
+export const K2_LINKS_URL = "https://www.k2digitalmedia.ca/links";
 
 export const profile = {
   name: "Keerthivasan",

@@ -129,7 +129,7 @@ Live and in daily use: it cuts and schedules the Reels for K2 Digital Media and 
     subtitle: "A link-in-bio page for K2 Digital Media",
     category: "ui-ux",
     short_description:
-      "A K2-branded link hub at kkvasan.ca/k2: one page that routes people from Instagram and LinkedIn to the right K2 service, a quote or a conversation.",
+      "A K2-branded link hub at k2digitalmedia.ca/links: one page that routes people from Instagram and LinkedIn to the right K2 service, a quote or a conversation.",
     content: `## The problem
 
 Social bios allow one link. K2 Digital Media needs that link to do four jobs: show what the studio does, start a conversation, get a quote request in, and point to the work.
@@ -150,7 +150,7 @@ A route in my Next.js link hub app, with its own fonts, metadata, Open Graph tag
       { src: "/work/ui-k2-links-desktop.webp", caption: "K2 link hub on desktop: contact and quote actions above the fold" },
       { src: "/work/ui-k2-links-mobile.webp", caption: "K2 link hub on a phone, the way most visitors arrive from Instagram" },
     ],
-    live_url: "https://kkvasan.ca/k2",
+    live_url: "https://www.k2digitalmedia.ca/links",
     repo_url: null,
     featured: false,
     published: true,
