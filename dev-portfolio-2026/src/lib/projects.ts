@@ -121,6 +121,16 @@ function fallbackRows(): ProjectRow[] {
   return projectsSeed.map(fromSeed);
 }
 
+/** K2 routes that duplicate a local entry under another slug. */
+const LOCAL_ROUTES = ["reels-studio"];
+
+/** Slugs of the local apps and themes, which always come from the seed. */
+function supplementSlugs(): string[] {
+  return projectsSeed
+    .filter((project) => project.category === "apps" || project.category === "themes")
+    .map((project) => project.slug);
+}
+
 /** Local-only entries that the CMS does not hold, merged into the CMS listing. */
 function supplementRows(cmsSlugs: Set<string>): ProjectRow[] {
   return projectsSeed
@@ -128,7 +138,7 @@ function supplementRows(cmsSlugs: Set<string>): ProjectRow[] {
     .filter(
       (project) =>
         SUPPLEMENT_CATEGORIES.has(project.category) &&
-        !cmsSlugs.has(project.slug)
+        (!cmsSlugs.has(project.slug) || project.category === "apps" || project.category === "themes")
     );
 }
 
@@ -165,9 +175,12 @@ export async function getPublishedProjects(): Promise<ProjectRow[]> {
   }
 
   const shown = new Set(CATEGORY_ORDER);
+  // K2 also lists my apps and builders; here the local entries win, because
+  // they carry this site's own category and galleries.
+  const localWins = new Set([...LOCAL_ROUTES, ...supplementSlugs()]);
   const cmsRows = (data as OurWorksRow[])
     .map(fromOurWorks)
-    .filter((project) => shown.has(project.category));
+    .filter((project) => shown.has(project.category) && !localWins.has(project.slug));
 
   const cmsSlugs = new Set(cmsRows.map((project) => project.slug));
 
