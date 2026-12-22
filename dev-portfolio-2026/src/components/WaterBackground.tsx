@@ -24,6 +24,10 @@ const fragmentShader = `
   uniform float uRain;
   uniform float uFlash;
   uniform vec2 uBolt; // x = strike position (0..1), y = shape seed
+  uniform vec4 uWhale;   // x = centre (0..1), y = start time, z = direction (+1 / -1)
+  uniform vec4 uSplashA; // big splashes: x = position (0..1), y = start time, z = strength
+  uniform vec4 uSplashB;
+  uniform vec3 uColorFog;
   
   uniform vec3 uColorDeep;
   uniform vec3 uColorMid;
@@ -124,8 +128,106 @@ const fragmentShader = `
     return (main + branch * 0.7) * reach;
   }
 
+
+  mat2 rot(float a) { float c = cos(a), s = sin(a); return mat2(c, s, -s, c); }
+
+  // Approximate distance to an ellipse: good enough for crisp outlines.
+  float sdE(vec2 p, vec2 r) { return (length(p / r) - 1.0) * min(r.x, r.y); }
+
+  // Splashes where the rain lands. The surface is cut into cells; each cell
+  // splashes on its own period, throwing three droplets in little arcs and a
+  // tiny crown. P is in aspect space (x * aspect, y).
+  float rainSplash(vec2 P, float surfY) {
+    float cell = 0.035;
+    float ci = floor(P.x / cell);
+    float acc = 0.0;
+    for (int k = -1; k <= 1; k++) {
+      float c = ci + float(k);
+      float r = hash1(c * 1.7 + 3.1);
+      if (r < 0.15) continue;
+      float period = 0.55 + r * 1.1;
+      float clock = uTime + r * 7.0;
+      float t = mod(clock, period);
+      if (t > 0.45) continue;
+      float round = floor(clock / period);
+      float cx = (c + 0.2 + 0.6 * hash1(c * 3.3 + round * 1.7)) * cell;
+      float fade = 1.0 - t / 0.45;
+      for (int d = 0; d < 3; d++) {
+        float h = hash1(c * 9.1 + float(d) * 4.7 + round);
+        vec2 pos = vec2(cx + (h - 0.5) * 0.22 * t,
+                        surfY + (0.26 + hash1(h * 31.0) * 0.26) * t - 0.95 * t * t);
+        acc += smoothstep(0.0048, 0.0014, length(P - pos)) * fade;
+      }
+      // Crown: a small upper half-ring that opens and fades.
+      if (t < 0.16 && P.y > surfY) {
+        float ring = abs(length((P - vec2(cx, surfY)) * vec2(1.0, 1.6)) - 0.022 * t / 0.16);
+        acc += smoothstep(0.0024, 0.0, ring) * (1.0 - t / 0.16);
+      }
+    }
+    return acc;
+  }
+
+  // A big splash (lightning strike or the whale): a thrown-up sheet in a V
+  // that collapses, plus sixteen heavier droplets on long arcs.
+  float bigSplash(vec2 P, float surfY, vec4 sp) {
+    float t = uTime - sp.y;
+    if (sp.z <= 0.0 || t < 0.0 || t > 1.5) return 0.0;
+    float cx = sp.x * uAspect;
+    if (abs(P.x - cx) > 0.7) return 0.0;
+    float acc = 0.0;
+    for (int d = 0; d < 16; d++) {
+      float h = hash1(sp.y * 13.0 + float(d) * 7.3);
+      float h2 = hash1(h * 57.0 + float(d));
+      vec2 pos = vec2(cx + (h - 0.5) * 0.75 * sp.z * t,
+                      surfY + (0.35 + h2 * 0.6) * sp.z * t - 1.1 * t * t);
+      float rad = 0.0035 + h2 * 0.0045;
+      acc += smoothstep(rad, rad * 0.3, length(P - pos)) * smoothstep(1.5, 0.7, t);
+    }
+    float life = clamp(t / 0.75, 0.0, 1.0);
+    float height = 0.12 * sp.z * sin(3.14159 * life);
+    float y = P.y - surfY;
+    if (y > 0.0 && y < height) {
+      float wall = 0.015 + life * 0.05 * sp.z + y * 0.55;
+      float sheet = smoothstep(0.007, 0.0, abs(abs(P.x - cx) - wall));
+      acc += sheet * (1.0 - y / height) * (1.0 - life) * 0.9;
+    }
+    return acc;
+  }
+
+  // The whale: a stylised humpback that breaches on an arc and dives back in.
+  // Returns (outline, fill). Built from ellipses in the whale's own frame,
+  // with the head at +x.
+  vec2 whale(vec2 P) {
+    float t = (uTime - uWhale.y) / 5.0;
+    if (t < 0.0 || t > 1.0) return vec2(0.0);
+    float dir = uWhale.z;
+    float u = 2.0 * t - 1.0;
+    vec2 c = vec2(uWhale.x * uAspect + dir * u * 0.32, uLevel - 0.07 + 0.27 * (1.0 - u * u));
+    vec2 tang = normalize(vec2(dir * 0.64, -1.08 * u));
+    vec2 q = P - c;
+    vec2 p = vec2(dot(q, tang), dot(q, vec2(-tang.y, tang.x) * dir));
+    if (length(p) > 0.3) return vec2(0.0);
+
+    float d = sdE(p, vec2(0.11, 0.033));                                  // body
+    d = min(d, sdE(p - vec2(-0.1, 0.004), vec2(0.075, 0.015)));            // tail stock
+    vec2 tail = p - vec2(-0.175, 0.004);
+    d = min(d, sdE(rot(0.75) * (tail - vec2(-0.012, 0.016)), vec2(0.028, 0.007))); // flukes
+    d = min(d, sdE(rot(-0.75) * (tail - vec2(-0.012, -0.016)), vec2(0.028, 0.007)));
+    d = min(d, sdE(rot(0.55) * (p - vec2(0.02, -0.04)), vec2(0.055, 0.008))); // pectoral fin
+    float outline = smoothstep(0.0028, 0.0, abs(d));
+    float fill = smoothstep(0.002, -0.002, d);
+    // Belly grooves and an eye, as faint drafting detail.
+    float grooves = 0.0;
+    if (p.y < -0.012 && p.x > -0.04 && p.x < 0.1) {
+      grooves = smoothstep(0.0012, 0.0, abs(fract((p.y + 0.012) * 260.0) - 0.5) / 260.0) * fill * 0.5;
+    }
+    float eye = smoothstep(0.004, 0.002, length(p - vec2(0.072, -0.004)));
+    return vec2(max(outline, max(grooves, eye)), fill);
+  }
+
   void main() {
     vec2 uv = vUv;
+    vec2 P = vec2(uv.x * uAspect, uv.y);
 
     float waveHeight = fbm(vec2(uv.x * 3.0, uTime * 0.2)) * 0.018;
     float rippleOffset = 0.0;
@@ -159,10 +261,33 @@ const fragmentShader = `
       // Sky flash: a faint wash that is brightest at the top of the screen.
       float sky = uFlash * 0.07 * smoothstep(0.0, 1.0, uv.y);
       float r = rain * 0.42 * uRain * (1.0 + uFlash * 1.5);
-      float a = glow + r + strike + sky;
-      if (a < 0.004) discard;
-      vec3 c = uColorSurface * (glow + sky + r) + vec3(0.85, 0.97, 1.0) * strike;
-      gl_FragColor = vec4(c / max(a, 0.0001), clamp(a, 0.0, 1.0));
+
+      // Splashes and spray, only while it is raining.
+      float sp = 0.0;
+      if (uRain > 0.0) {
+        sp = rainSplash(P, surfaceY) + bigSplash(P, surfaceY, uSplashA) + bigSplash(P, surfaceY, uSplashB);
+        sp = clamp(sp, 0.0, 1.0) * (1.0 + uFlash);
+      }
+
+      // Fog: a drifting mist that hugs the water and thins with height.
+      float mist = fbm(vec2(P.x * 1.4 - uTime * 0.06, uv.y * 4.0 + uTime * 0.03)) * 0.5 + 0.5;
+      float fog = (mist * 0.8 + 0.2) * (exp(-above * 6.0) * 0.42 + exp(-above * 1.8) * 0.08);
+      fog *= 1.0 + uFlash * 1.2;
+
+      float a = glow + r + strike + sky + sp + fog;
+      vec3 c = uColorSurface * (glow + sky + r + sp) + vec3(0.85, 0.97, 1.0) * strike + uColorFog * fog;
+      vec4 outCol = vec4(c / max(a, 0.0001), clamp(a, 0.0, 1.0));
+
+      // The whale sits in front: a dark body that hides the rain, a bright outline.
+      vec2 wh = whale(P);
+      vec3 body = mix(uColorDeep, uColorMid, 0.7) + uColorLine * uFlash * 0.25;
+      outCol.rgb = mix(outCol.rgb, body, wh.y);
+      outCol.a = max(outCol.a, wh.y * 0.94);
+      outCol.rgb = mix(outCol.rgb, uColorSurface, wh.x);
+      outCol.a = max(outCol.a, wh.x);
+
+      if (outCol.a < 0.004) discard;
+      gl_FragColor = outCol;
       return;
     }
 
@@ -187,6 +312,15 @@ const fragmentShader = `
     color += uColorLine * contour * (mix(0.5, 0.18, depthFade) + uFlash * 0.9);
     color += uColorLine * grid * 0.05;
 
+    // Mist lying on the water just under the surface line.
+    color = mix(color, uColorFog * 0.7, exp(-depth * 24.0) * 0.18);
+
+    // The whale under water: a darker shape with a dimmer outline that fades with depth.
+    vec2 whu = whale(P);
+    float under = 1.0 - smoothstep(0.0, 0.18, depth);
+    color = mix(color, uColorDeep * 0.6, whu.y * 0.7 * under);
+    color += uColorLine * whu.x * 0.7 * under;
+
     // Crisp surface line.
     float surface = smoothstep(0.004, 0.0, depth);
     color = mix(color, uColorSurface, surface);
@@ -205,6 +339,10 @@ function createUniforms() {
     uRain: { value: 1 },
     uFlash: { value: 0 },
     uBolt: { value: new THREE.Vector2(0.5, 0) },
+    uWhale: { value: new THREE.Vector4(0.5, -100, 1, 0) },
+    uSplashA: { value: new THREE.Vector4(0.5, -100, 0, 0) },
+    uSplashB: { value: new THREE.Vector4(0.5, -100, 0, 0) },
+    uColorFog: { value: new THREE.Color("#7fb2bd") },
     // Teal family, the same as --accent / --accent-2 in system.css.
     uColorSurface: { value: new THREE.Color("#3ee0ff") },
     uColorLine: { value: new THREE.Color("#1fb8c9") },
@@ -238,6 +376,7 @@ function stepWater(
     // Reduced motion: no rain, no lightning, the water holds still.
     u.uRain.value = 0;
     u.uFlash.value = 0;
+    u.uWhale.value.y = -100;
     return;
   }
   u.uTime.value = time;
@@ -253,8 +392,26 @@ function stepWater(
     age < 0 ? 0 : age < 0.08 ? 1 : age < 0.16 ? 0.25 : age < 0.26 ? 0.85 : Math.max(0, 0.85 * Math.exp(-(age - 0.26) * 5));
   u.uFlash.value = flash;
 
+  // The whale breaches every 30 to 45 s, splashing in and out of the water.
+  if (time >= storm.whaleNext) {
+    storm.whaleStart = time;
+    storm.whaleNext = time + 30 + Math.random() * 15;
+    storm.whaleHits = 0;
+    const dir = Math.random() > 0.5 ? 1 : -1;
+    u.uWhale.value.set(0.25 + Math.random() * 0.5, time, dir, 0);
+  }
+  // It crosses the surface at 6.7% and 93.3% of its 5 s arc.
+  const whaleAge = time - storm.whaleStart;
+  const crossings = [0.333, 4.667];
+  if (storm.whaleHits < 2 && whaleAge >= crossings[storm.whaleHits]) {
+    const uArc = storm.whaleHits === 0 ? -0.866 : 0.866;
+    const x = u.uWhale.value.x + (u.uWhale.value.z * uArc * 0.32) / Math.max(aspect, 0.1);
+    splash(u, storm, x, time, 1);
+    storm.whaleHits += 1;
+  }
+
   // Rain drops landing on the surface: small random ripples.
-  if (time - storm.lastDrop > 0.18) {
+  if (time - storm.lastDrop > 0.12) {
     storm.lastDrop = time;
     const idx = storm.dropIdx;
     u.uRipples.value[idx].set(Math.random(), 0, time);
@@ -262,20 +419,45 @@ function stepWater(
     storm.dropIdx = (idx + 1) % MAX_RIPPLES;
   }
   // A strike hits the water hard where it lands.
-  if (age >= 0 && age < delta * 1.5) {
-    const idx = storm.dropIdx;
-    u.uRipples.value[idx].set(u.uBolt.value.x, 0, time);
-    u.uRippleIntensities.value[idx] = 1;
-    storm.dropIdx = (idx + 1) % MAX_RIPPLES;
-  }
+  if (age >= 0 && age < delta * 1.5) splash(u, storm, u.uBolt.value.x, time, 0.7);
 }
 
-type Storm = { start: number; next: number; lastDrop: number; dropIdx: number };
+/** A big splash plus a strong ripple at x (0..1); two splash slots take turns. */
+function splash(u: WaterUniforms, storm: Storm, x: number, time: number, strength: number) {
+  const slot = storm.splashSlot === 0 ? u.uSplashA : u.uSplashB;
+  slot.value.set(x, time, strength, 0);
+  storm.splashSlot = 1 - storm.splashSlot;
+  const idx = storm.dropIdx;
+  u.uRipples.value[idx].set(x, 0, time);
+  u.uRippleIntensities.value[idx] = strength;
+  storm.dropIdx = (idx + 1) % MAX_RIPPLES;
+}
+
+type Storm = {
+  start: number;
+  next: number;
+  lastDrop: number;
+  dropIdx: number;
+  whaleStart: number;
+  whaleNext: number;
+  whaleHits: number;
+  splashSlot: number;
+};
 
 function WaterScene() {
   const { viewport, size } = useThree();
   // First strike a few seconds after load; see stepWater for the schedule.
-  const storm = useRef<Storm>({ start: -10, next: 4, lastDrop: 0, dropIdx: 0 });
+  // The whale first shows up about 9 s in.
+  const storm = useRef<Storm>({
+    start: -10,
+    next: 4,
+    lastDrop: 0,
+    dropIdx: 0,
+    whaleStart: -100,
+    whaleNext: 9,
+    whaleHits: 2,
+    splashSlot: 0,
+  });
   const materialRef = useRef<THREE.ShaderMaterial>(null);
   const uniforms = useMemo(() => createUniforms(), []);
   const lastMouse = useRef({ x: 0, y: 0 });

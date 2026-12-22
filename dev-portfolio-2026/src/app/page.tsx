@@ -190,6 +190,46 @@ export default function Home() {
           </ScrollReveal>
         </section>
 
+        {/* The other sites: film and design, the link hub and K2. */}
+        <section id="elsewhere" data-section className="mt-24 scroll-mt-24">
+          <SectionHeader
+            number="03"
+            title="Elsewhere"
+            subtitle="The other half of my work lives on the film site. Every link is on my hub."
+          />
+          <ScrollReveal type="section">
+            <div className="bp-xsite mt-10">
+              <a href="https://film.kkvasan.ca/" className="bp-xsite-card is-film">
+                <span className="bp-xsite-path">$ open film.kkvasan.ca</span>
+                <strong>Film &amp; Design Portfolio</strong>
+                <span>
+                  Films, VFX, graphic design and social media: the K2 x JKR brand
+                  system, brand concepts, Reels Studio, K2 Cut and the pages I run.
+                </span>
+                <span className="bp-xsite-go">Watch the work &#8599;</span>
+              </a>
+              <a href="https://kkvasan.ca/" className="bp-xsite-card">
+                <span className="bp-xsite-path">$ open kkvasan.ca</span>
+                <strong>Link Hub</strong>
+                <span>
+                  Both portfolios, K2 Digital Media, my apps and every social in
+                  one place.
+                </span>
+                <span className="bp-xsite-go">All links &#8599;</span>
+              </a>
+              <a href="https://www.k2digitalmedia.ca/" className="bp-xsite-card is-k2">
+                <span className="bp-xsite-path">$ open k2digitalmedia.ca</span>
+                <strong>K2 Digital Media</strong>
+                <span>
+                  My studio: websites, branding and video for local businesses.
+                  Every project here is booked through it.
+                </span>
+                <span className="bp-xsite-go">Visit the studio &#8599;</span>
+              </a>
+            </div>
+          </ScrollReveal>
+        </section>
+
         <section id="cta" data-section className="mt-24 scroll-mt-24">
           <ScrollReveal type="section">
             <div className="bp-k2">

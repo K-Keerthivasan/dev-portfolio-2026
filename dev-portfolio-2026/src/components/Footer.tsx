@@ -85,6 +85,7 @@ export default function Footer({ name, location, socials }: FooterProps) {
               <Link href="/ui-ux" className="hover:text-[var(--text)]">UI/UX Design</Link>
               <Link href="/about" className="hover:text-[var(--text)]">About</Link>
               <a href="https://film.kkvasan.ca/" className="hover:text-[var(--text)]">Film &amp; design portfolio</a>
+              <a href="https://kkvasan.ca/" className="hover:text-[var(--text)]">Link hub (kkvasan.ca)</a>
             </div>
           </div>
           <div>

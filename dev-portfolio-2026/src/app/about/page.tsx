@@ -137,48 +137,49 @@ export default function AboutPage() {
 
           <div className="mt-12 grid gap-6 md:grid-cols-12">
             <div className="flex flex-col justify-between rounded-3xl border border-[var(--border)] bg-[var(--card)] p-8 shadow-sm transition hover:border-[var(--accent)]/30 md:col-span-8">
-              <div className="flex flex-col gap-6 sm:flex-row sm:items-start">
-                <ProfilePhoto
-                  className="h-36 w-36 shrink-0 sm:h-44 sm:w-44"
-                  rounded="rounded-2xl"
-                />
-                <div className="flex-1">
-                  <div className="flex flex-wrap gap-2">
+              <div className="grid gap-8 sm:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] sm:items-start">
+                {/* Portrait as a framed 4:5 plate: the photo is a 4:5 crop
+                    already, so a square thumbnail was cutting it off. */}
+                <figure className="bp-portrait">
+                  <ProfilePhoto className="aspect-[4/5] w-full" rounded="rounded-[10px]" />
+                  <span className="bp-portrait-tick is-tl" aria-hidden="true" />
+                  <span className="bp-portrait-tick is-tr" aria-hidden="true" />
+                  <span className="bp-portrait-tick is-bl" aria-hidden="true" />
+                  <span className="bp-portrait-tick is-br" aria-hidden="true" />
+                  <figcaption>
+                    <span>FIG. 01</span>
+                    <span>{profile.location}</span>
+                  </figcaption>
+                </figure>
+                <div className="min-w-0">
+                  <p className="bp-case-index">[ID] kkvasan@dev</p>
+                  <h1 className="mt-3 text-3xl font-bold text-[var(--text)] md:text-5xl">
+                    {profile.name}
+                  </h1>
+                  <div className="mt-5 flex flex-wrap gap-2">
                     {profile.roles.map((role) => (
-                      <span
-                        key={role}
-                        className="rounded-full border border-[var(--border)] bg-[var(--bg)] px-3 py-1 text-xs font-medium uppercase tracking-wider text-[var(--muted)]"
-                      >
+                      <span key={role} className="bp-tag">
                         {role}
                       </span>
                     ))}
                   </div>
-
-                  <h1 className="mt-6 text-3xl font-bold text-[var(--text)] md:text-4xl">
-                    {profile.name}
-                  </h1>
-                  <p className="mt-4 text-lg leading-relaxed text-[var(--muted)]">
+                  <p className="mt-6 text-base leading-relaxed text-[var(--muted)] md:text-lg">
                     {profile.shortBio} I build local-first AI tooling and the
                     backend systems around it, while keeping a creative eye on
                     the frontend experience.
                   </p>
+                  <div className="mt-8 flex flex-wrap gap-3">
+                    <button
+                      onClick={() => setIsContactOpen(true)}
+                      className="bp-btn bp-btn-primary"
+                    >
+                      Let&apos;s Talk <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                    </button>
+                    <a href="/resume.pdf" className="bp-btn">
+                      Resume <Download className="h-4 w-4" aria-hidden="true" />
+                    </a>
+                  </div>
                 </div>
-              </div>
-
-              <div className="mt-8 flex gap-4">
-                <button
-                  onClick={() => setIsContactOpen(true)}
-                  className="group inline-flex items-center gap-2 rounded-full bg-[var(--text)] px-6 py-3 text-sm font-semibold text-[var(--bg)] transition hover:opacity-90"
-                >
-                  Let&apos;s Talk
-                  <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                </button>
-                <a
-                  href="/resume.pdf"
-                  className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] px-6 py-3 text-sm font-semibold text-[var(--text)] transition hover:bg-[var(--card-hover)]"
-                >
-                  Resume <Download className="h-4 w-4" />
-                </a>
               </div>
             </div>
 
