@@ -129,26 +129,27 @@ Live and in daily use: it cuts and schedules the Reels for K2 Digital Media and 
     subtitle: "A link-in-bio page for K2 Digital Media",
     category: "ui-ux",
     short_description:
-      "A K2-branded link hub at k2digitalmedia.ca/links: one page that routes people from Instagram and LinkedIn to the right K2 service, a quote or a conversation.",
+      "K2's quick links page at k2digitalmedia.ca/links: one page that routes people from Instagram and LinkedIn to a project, a call or the right service.",
     content: `## The problem
 
-Social bios allow one link. K2 Digital Media needs that link to do four jobs: show what the studio does, start a conversation, get a quote request in, and point to the work.
+Social bios allow one link. K2 Digital Media needs that link to do four jobs: start a project, book a conversation, show what the studio does, and point to the people behind it.
 
 ## Interface decisions
 
-- **Two actions first**: Contact us and Get a quote sit above everything else, because those are the conversions that matter.
-- **Services as a scan, not a menu**: six service areas in a compact grid answer "can K2 help with this?" before anyone taps.
+- **One primary action**: Start a project is the only filled button, so the main conversion is obvious at a glance.
+- **Book a call in place**: the second row opens a short booking form on the page instead of sending people away.
 - **One row pattern for every link**: icon, label and a short note, so the page reads in seconds on a phone.
-- **K2 brand, not mine**: navy, teal and green with Roboto, matching k2digitalmedia.ca, even though it lives on my personal domain.
+- **Studio and founder side by side**: separate cards for following K2 and connecting with me, each with LinkedIn and Instagram.
+- **Dark by default**: the page opens dark with K2's matrix rain and a neon particle network that gathers around your finger. It has its own theme switch, so the main site stays light, and a pause button for the effects.
 
 ## Build
 
-A route in my Next.js link hub app, with its own fonts, metadata, Open Graph tags and structured data for the business.`,
+A route on the K2 Next.js site with a short /links address. The effects are two canvases at about 30 fps; they stay off for visitors who prefer reduced motion. My old kkvasan.ca/k2 link now forwards here.`,
     tags: ["UI Design", "Mobile First", "Branding", "Next.js", "Conversion"],
     thumbnail: "/work/ui-k2-links-desktop.webp",
     gallery: [
-      { src: "/work/ui-k2-links-desktop.webp", caption: "K2 link hub on desktop: contact and quote actions above the fold" },
-      { src: "/work/ui-k2-links-mobile.webp", caption: "K2 link hub on a phone, the way most visitors arrive from Instagram" },
+      { src: "/work/ui-k2-links-desktop.webp", caption: "K2 quick links on desktop, dark by default with the neon particle network" },
+      { src: "/work/ui-k2-links-mobile.webp", caption: "K2 quick links on a phone, the way most visitors arrive from Instagram" },
     ],
     live_url: "https://www.k2digitalmedia.ca/links",
     repo_url: null,
