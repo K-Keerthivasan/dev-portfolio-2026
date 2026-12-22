@@ -481,7 +481,7 @@ h3 {
   }
 }
 
-@media (max-width: 380px) {
+@media (max-width: 600px) {
   .bp-nav-bar {
     width: calc(100% - 32px);
   }
@@ -2310,4 +2310,9 @@ h3 {
     flex: 0 0 calc(210px * var(--ratio));
     scroll-snap-align: start;
   }
+}
+
+/* Under the WebGL storm, and all there is when a device can't or shouldn't run it. */
+.bp-water-base {
+  background: linear-gradient(180deg, #05070e 0%, #05070e 62%, #081420 82%, #071019 100%);
 }

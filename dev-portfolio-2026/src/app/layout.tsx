@@ -3,7 +3,7 @@ import { Geist, Geist_Mono, JetBrains_Mono, Space_Grotesk } from "next/font/goog
 import "./globals.css";
 // UI system v2 ("blueprint") sits on top of the original globals.
 import "./system.css";
-import WaterBackground from "@/components/WaterBackground";
+import WaterBackdrop from "@/components/WaterBackdrop";
 import {
   OG_IMAGE,
   SITE_DESCRIPTION,
@@ -135,7 +135,7 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
-        <WaterBackground />
+        <WaterBackdrop />
         <div className="relative z-10">{children}</div>
       </body>
     </html>

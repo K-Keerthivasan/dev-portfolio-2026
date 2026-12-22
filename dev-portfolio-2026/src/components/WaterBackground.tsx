@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 
@@ -438,7 +438,7 @@ function stepWater(
   const u = material?.uniforms as WaterUniforms | undefined;
   if (!u) return;
   u.uAspect.value = aspect;
-  u.uLevel.value = THREE.MathUtils.lerp(u.uLevel.value, target, delta * 1.5);
+  u.uLevel.value = THREE.MathUtils.lerp(u.uLevel.value, target, Math.min(1, delta * 1.5));
   if (time === null) {
     // Reduced motion: no rain, no lightning, the water holds still.
     u.uRain.value = 0;
@@ -542,7 +542,7 @@ type Storm = {
   request: number | null;
 };
 
-function WaterScene() {
+function WaterScene({ still }: { still: boolean }) {
   const { viewport, size } = useThree();
   // First strike a few seconds after load; see stepWater for the schedule.
   // The whale first shows up about 9 s in.
@@ -629,7 +629,7 @@ function WaterScene() {
     // Reduced motion: the water holds still apart from following the scroll.
     stepWater(
       materialRef.current,
-      reducedMotion.current ? null : state.clock.getElapsedTime(),
+      still || reducedMotion.current ? null : state.clock.getElapsedTime(),
       targetLevel.current,
       delta,
       size.width / Math.max(1, size.height),
@@ -651,11 +651,107 @@ function WaterScene() {
   );
 }
 
+/**
+ * Quality steps, best first. The shader runs once per pixel, so its cost falls
+ * with the square of `dpr`: 0.5 draws a ninth of the pixels of 1.5.
+ */
+const QUALITY = [
+  { dpr: 1.5, fps: 60 },
+  { dpr: 1, fps: 60 },
+  { dpr: 0.75, fps: 30 },
+  { dpr: 0.5, fps: 30 },
+  { dpr: 0.5, fps: 0 }, // Still: one frame, then nothing more to draw.
+] as const;
+const STILL = QUALITY.length - 1;
+const QUALITY_KEY = "kk:water-quality";
+
+/** Start where this device settled earlier in the visit, else guess from its specs. */
+function initialQuality() {
+  try {
+    const saved = Number(sessionStorage.getItem(QUALITY_KEY) ?? NaN);
+    if (Number.isInteger(saved) && saved >= 0 && saved <= STILL) return saved;
+  } catch {
+    // Storage can be blocked; guessing is fine.
+  }
+  const memory = (navigator as Navigator & { deviceMemory?: number }).deviceMemory ?? 8;
+  const cores = navigator.hardwareConcurrency ?? 8;
+  return memory <= 4 || cores <= 4 ? 2 : 0;
+}
+
+/**
+ * Asks for frames at the chosen rate and watches how long they really take.
+ * When the device can't keep up, `onSlow` drops one quality step.
+ * It only ever steps down, so the picture never flickers between levels.
+ */
+function FrameGovernor({ fps, onSlow }: { fps: number; onSlow: () => void }) {
+  const invalidate = useThree((state) => state.invalidate);
+
+  useEffect(() => {
+    if (fps === 0) {
+      invalidate();
+      return;
+    }
+    // Phones in battery saver cap the page at 30 fps, which is not "slow":
+    // the 30 fps steps therefore allow longer gaps than the 60 fps ones.
+    const slowGap = fps >= 60 ? 24 : 38;
+    const minGap = 1000 / fps - 3;
+    let raf = 0;
+    let last = performance.now();
+    let drawn = 0;
+    // The first moments after a change include loading and shader compiling.
+    let windowStart = last + 700;
+    let frames = 0;
+    const tick = (now: number) => {
+      raf = requestAnimationFrame(tick);
+      // A long gap means the tab was hidden: start measuring again.
+      if (now - last > 1500) {
+        windowStart = now;
+        frames = 0;
+      }
+      last = now;
+      if (now - drawn >= minGap) {
+        drawn = now;
+        invalidate();
+      }
+      if (now < windowStart) return;
+      frames += 1;
+      const elapsed = now - windowStart;
+      if (elapsed < 1200) return;
+      if (elapsed / frames > slowGap) onSlow();
+      windowStart = now;
+      frames = 0;
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [fps, invalidate, onSlow]);
+
+  return null;
+}
+
 export default function WaterBackground() {
+  // Rendered in the browser only (see WaterBackdrop), so reading the device here is safe.
+  const [level, setLevel] = useState(initialQuality);
+  const stepDown = useCallback(() => setLevel((current) => Math.min(STILL, current + 1)), []);
+
+  useEffect(() => {
+    try {
+      sessionStorage.setItem(QUALITY_KEY, String(level));
+    } catch {
+      // Not saved: the next page load measures again.
+    }
+  }, [level]);
+
+  const { dpr, fps } = QUALITY[level];
   return (
-    <div className="fixed inset-0 z-0 bg-[#05070e]">
-      <Canvas camera={{ position: [0, 0, 5], fov: 45 }} dpr={[1, 2]}>
-        <WaterScene />
+    <div className="absolute inset-0" data-water={level}>
+      <Canvas
+        camera={{ position: [0, 0, 5], fov: 45 }}
+        dpr={level < 2 ? [1, dpr] : dpr}
+        frameloop="demand"
+        gl={{ antialias: false }}
+      >
+        <WaterScene still={fps === 0} />
+        <FrameGovernor fps={fps} onSlow={stepDown} />
       </Canvas>
     </div>
   );

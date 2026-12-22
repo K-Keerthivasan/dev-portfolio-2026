@@ -13,9 +13,9 @@ import { K2_CONTACT_URL, K2_QUOTE_URL, profile } from "@/data/profile";
 
 const services = [
   {
-    title: "AI & LLM Engineering",
+    title: "AI that does the busywork",
     description:
-      "Local-first AI tools with deterministic guards: truth-checked generation, tool calling, and agent workflows that run on your own hardware.",
+      "AI tools shaped around how you work. They draft, sort and answer using your own information, check facts before you see them, and can run privately on your own computer.",
   },
   {
     title: "Automation Pipelines",
@@ -23,9 +23,9 @@ const services = [
       "n8n and Python orchestration, self-hosted stacks, and scraper-to-output pipelines that remove the manual steps.",
   },
   {
-    title: "Full-Stack Delivery",
+    title: "Websites and apps, start to finish",
     description:
-      "Next.js frontends backed by Supabase, Node.js, or Firebase, shipped as production-ready products with their own CMS.",
+      "The design, the build and everything behind it, handed over live with an editor so you can update it yourself. Built on Next.js and Supabase.",
   },
 ];
 
@@ -142,8 +142,8 @@ export default function Home() {
         <section id="services" data-section className="mt-24 scroll-mt-24">
           <SectionHeader
             number="01"
-            title="What I build"
-            subtitle="Design and build support for every stage of a product, from the first screen to the pipeline behind it."
+            title="How I can help"
+            subtitle="One person for the whole job, from the first sketch to the day it goes live."
           />
           <div className="bp-rows mt-10">
             {services.map((service, index) => (
@@ -194,8 +194,8 @@ export default function Home() {
         <section id="elsewhere" data-section className="mt-24 scroll-mt-24">
           <SectionHeader
             number="03"
-            title="Elsewhere"
-            subtitle="The other half of my work lives on the film site. Every link is on my hub."
+            title="More of my work"
+            subtitle="My films and graphic design, my studio, and one page with every link."
           />
           <ScrollReveal type="section">
             <div className="bp-xsite mt-10">
