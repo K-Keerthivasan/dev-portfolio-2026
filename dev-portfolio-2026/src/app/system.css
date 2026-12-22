@@ -2218,3 +2218,18 @@ h3 {
     transition: none;
   }
 }
+
+/* The waiting prompt: a dash after the $ that blinks on and off. */
+.bp-term-dash {
+  display: inline-block;
+  width: 8px;
+  height: 2px;
+  margin-left: 4px;
+  vertical-align: -1px;
+  background: var(--signal);
+  animation: bp-caret 1.05s steps(2) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bp-term-dash { animation: none; }
+}

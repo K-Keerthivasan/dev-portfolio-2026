@@ -311,6 +311,8 @@ export default function TopNav({ brand, sections, socials, baseHref = "" }: TopN
             <span className="bp-term-path">{shownPath}</span>
             {typing ? <span className="bp-term-typecaret" /> : null}
             <span className="bp-term-punc">$</span>
+            {/* The prompt waits for input: a dash that comes and goes. */}
+            {typing ? null : <span className="bp-term-dash" />}
           </span>
         </Link>
 
