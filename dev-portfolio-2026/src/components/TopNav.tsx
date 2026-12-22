@@ -220,6 +220,23 @@ export default function TopNav({ brand, sections, socials, baseHref = "" }: TopN
           </span>
         </Link>
 
+        {/* The film portfolio, as a play button in the film site's red. */}
+        <a
+          className="bp-film-chip"
+          href="https://film.kkvasan.ca/"
+          target="_blank"
+          rel="noreferrer"
+          aria-label="Film and design portfolio, film.kkvasan.ca"
+        >
+          <span className="bp-film-play" aria-hidden="true">
+            <svg viewBox="0 0 10 12" width="9" height="11"><path d="M0 0 10 6 0 12z" fill="currentColor" /></svg>
+          </span>
+          <span className="bp-film-label" aria-hidden="true">
+            <span className="bp-film-rec" />
+            FILM
+          </span>
+        </a>
+
         <nav className="bp-nav-links is-term" aria-label="Primary">
           <span className="bp-term-cmd" aria-hidden="true">cd</span>
           {sections.map((section) => renderItem(section, "bp-nav-item"))}

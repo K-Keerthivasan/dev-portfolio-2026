@@ -1981,3 +1981,72 @@ h3 {
     transition: none;
   }
 }
+
+/* --- Navbar: link to the film portfolio, styled as its play button --------- */
+
+.bp-film-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  height: 32px;
+  margin-left: 14px;
+  padding: 0 12px 0 3px;
+  border: 1px solid rgba(255, 70, 50, 0.4);
+  border-radius: 999px;
+  background: rgba(20, 6, 5, 0.85);
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: #f2ece3;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.bp-film-chip:hover,
+.bp-film-chip:focus-visible {
+  border-color: #ff4632;
+  box-shadow: 0 0 18px rgba(255, 70, 50, 0.3);
+}
+
+.bp-film-play {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding-left: 2px;
+  border-radius: 50%;
+  background: #ff4632;
+  color: #140605;
+}
+
+.bp-film-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.bp-film-rec {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ff4632;
+  animation: bpRec 1.4s ease-in-out infinite;
+}
+
+@keyframes bpRec {
+  50% { opacity: 0.25; }
+}
+
+@media (max-width: 1180px) {
+  .bp-film-label { display: none; }
+  .bp-film-chip { padding: 0 2px; margin-left: 8px; }
+}
+
+@media (max-width: 330px) {
+  .bp-film-chip { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bp-film-rec { animation: none; }
+}
