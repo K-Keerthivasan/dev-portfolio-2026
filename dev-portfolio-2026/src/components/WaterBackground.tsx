@@ -454,6 +454,7 @@ function stepWater(
     storm.next = time + 8 + Math.random() * 8;
     storm.strength = 1;
     u.uBolt.value.set(0.12 + Math.random() * 0.76, Math.random() * 100);
+    moveShip(u);
   }
   // A nav click asks for a small strike over the link: one soft flicker at
   // under half the brightness, and it pushes the next big strike back a bit.
@@ -463,6 +464,7 @@ function stepWater(
     storm.next = Math.max(storm.next, time + 5);
     u.uBolt.value.set(storm.request, Math.random() * 100);
     storm.request = null;
+    moveShip(u);
   }
   const age = time - storm.start;
   const full =
@@ -470,8 +472,8 @@ function stepWater(
   const soft = age < 0 ? 0 : age < 0.06 ? 1 : age < 0.11 ? 0.35 : Math.max(0, 0.8 * Math.exp(-(age - 0.11) * 7));
   u.uFlash.value = (storm.strength < 1 ? soft : full) * storm.strength;
 
-  // The ship crosses the horizon once every ~7 minutes.
-  u.uShip.value.x = ((time * 0.0024 + 0.3) % 1.3) - 0.15;
+  // Between flashes the ship drifts slowly along the horizon.
+  u.uShip.value.x = Math.min(0.94, u.uShip.value.x + delta * 0.004);
 
   // The whale breaches every 30 to 45 s, splashing in and out of the water.
   if (time >= storm.whaleNext) {
@@ -501,6 +503,17 @@ function stepWater(
   }
   // A strike hits the water hard where it lands.
   if (age >= 0 && age < delta * 1.5) splash(u, storm, u.uBolt.value.x, time, 0.7 * storm.strength);
+}
+
+/**
+ * Every strike shows the ship somewhere new: anywhere from one edge of the
+ * horizon to the other, never too close to where it was last seen.
+ */
+function moveShip(u: WaterUniforms) {
+  const last = u.uShip.value.x;
+  let x = 0.06 + Math.random() * 0.88;
+  if (Math.abs(x - last) < 0.25) x = x > 0.5 ? x - 0.4 : x + 0.4;
+  u.uShip.value.set(x, Math.random() * 6.28);
 }
 
 /** A big splash plus a strong ripple at x (0..1); two splash slots take turns. */
