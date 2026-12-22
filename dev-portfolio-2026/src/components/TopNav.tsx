@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { K2_CONTACT_URL, K2_LINKS_URL } from "@/data/profile";
@@ -61,6 +61,11 @@ function toDir(label: string) {
     .map((w) => w.toLowerCase())
     .join("-");
 }
+
+// The last prompt path typed, kept outside the component: pages remount the
+// nav, and this lets the new page's prompt edit the old path instead of
+// retyping it from nothing. Empty on first load, so the prompt types in.
+let lastPromptPath = "";
 
 /**
  * Site navigation, styled as a Linux terminal:
@@ -142,13 +147,99 @@ export default function TopNav({ brand, sections, socials, baseHref = "" }: TopN
   const current = sections.find((section) => isActive(section.id));
   const promptPath = !current || current.id === "home" ? "~" : `~/${toDir(current.label)}`;
 
+  // --- Terminal behaviour ------------------------------------------------
+  // The prompt's path is typed like a shell redrawing its prompt: it deletes
+  // back to the shared prefix, then types the new path a character at a time.
+  // It starts empty, so on first load the whole path types in after the
+  // "kkvasan@dev:" part (which a CSS animation reveals).
+  const [shownPath, setShownPath] = useState(lastPromptPath);
+  // The intro (prompt typing in, folders printing like `ls`) plays only on
+  // the first load, not on every page change.
+  const [boot] = useState(lastPromptPath === "");
+  useEffect(() => {
+    if (shownPath === promptPath) {
+      lastPromptPath = promptPath;
+      return;
+    }
+    const delay = lastPromptPath === "" && shownPath === "" ? 650 : 34;
+    const id = window.setTimeout(() => {
+      setShownPath((cur) =>
+        promptPath.startsWith(cur) ? promptPath.slice(0, cur.length + 1) : cur.slice(0, -1)
+      );
+    }, delay);
+    return () => window.clearTimeout(id);
+  }, [shownPath, promptPath]);
+  const typing = shownPath !== promptPath;
+
+  // The selection bar slides to whichever folder is hovered or focused, like
+  // moving through a terminal menu; it rests on the current page otherwise.
+  // LEARNING NOTE: it is positioned by writing to the DOM node in an effect,
+  // not through state, so measuring never triggers an extra render.
+  const railRef = useRef<HTMLElement>(null);
+  const selRef = useRef<HTMLSpanElement>(null);
+  const [hover, setHover] = useState<string | null>(null);
+  const hotId = hover ?? current?.id ?? null;
+  useEffect(() => {
+    const rail = railRef.current;
+    const sel = selRef.current;
+    if (!rail || !sel) return;
+    const place = () => {
+      const el = hotId ? rail.querySelector<HTMLElement>(`[data-nav-id="${hotId}"]`) : null;
+      if (!el) {
+        sel.style.opacity = "0";
+        return;
+      }
+      sel.style.opacity = "1";
+      sel.style.transform = `translateX(${el.offsetLeft}px)`;
+      sel.style.width = `${el.offsetWidth}px`;
+      rail.classList.add("has-sel");
+    };
+    place();
+    document.fonts?.ready.then(place);
+    window.addEventListener("resize", place);
+    return () => window.removeEventListener("resize", place);
+  }, [hotId, pathname]);
+
+  // Clicking a folder "runs" the command: the entry flashes once.
+  const [exec, setExec] = useState<string | null>(null);
+  useEffect(() => {
+    if (!exec) return;
+    const id = window.setTimeout(() => setExec(null), 520);
+    return () => window.clearTimeout(id);
+  }, [exec]);
+
+  // Left / right arrows move between folders, as in a terminal menu.
+  const onRailKey = (event: React.KeyboardEvent<HTMLElement>) => {
+    if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+    const items = [...(railRef.current?.querySelectorAll<HTMLElement>("[data-nav-id]") ?? [])];
+    const at = items.indexOf(document.activeElement as HTMLElement);
+    const next = items[(at + (event.key === "ArrowRight" ? 1 : -1) + items.length) % items.length];
+    next?.focus();
+    event.preventDefault();
+  };
+
   // Each nav click calls a soft lightning strike over the link (WaterBackground).
   const thunder = (event: { clientX: number }) => {
     const x = event.clientX ? event.clientX / window.innerWidth : 0.5;
     window.dispatchEvent(new CustomEvent("kk:thunder", { detail: { x } }));
   };
 
-  const renderItem = (section: NavSection, className: string, index?: number) => {
+  const renderItem = (section: NavSection, baseClass: string, index?: number, railIndex?: number) => {
+    const inRail = railIndex !== undefined;
+    const className = inRail
+      ? `${baseClass}${hotId === section.id ? " is-hot" : ""}${exec === section.id ? " is-exec" : ""}`
+      : baseClass;
+    const railProps = inRail
+      ? {
+          "data-nav-id": section.id,
+          style: { "--i": railIndex } as React.CSSProperties,
+          onMouseEnter: () => setHover(section.id),
+          onFocus: () => setHover(section.id),
+        }
+      : {};
+    const run = () => {
+      if (inRail) setExec(section.id);
+    };
     const dir = toDir(section.label);
     // Pages are folders ("projects/"); actions like Contact are commands.
     const suffix = section.onClick || section.href?.startsWith("http") ? "" : "/";
@@ -178,7 +269,9 @@ export default function TopNav({ brand, sections, socials, baseHref = "" }: TopN
           type="button"
           className={className}
           {...a11y}
+          {...railProps}
           onClick={(event) => {
+            run();
             thunder(event);
             section.onClick?.();
             setOpen(false);
@@ -192,14 +285,14 @@ export default function TopNav({ brand, sections, socials, baseHref = "" }: TopN
     if (href.startsWith("/") && !href.includes("#")) {
       return (
         <Link key={section.id} href={href} className={className}
-          {...a11y} aria-current={current} onClick={(event) => { thunder(event); setOpen(false); }}>
+          {...a11y} {...railProps} aria-current={current} onClick={(event) => { run(); thunder(event); setOpen(false); }}>
           {label}
         </Link>
       );
     }
     return (
       <a key={section.id} href={href} className={className}
-          {...a11y} aria-current={current} onClick={(event) => { thunder(event); setOpen(false); }}>
+          {...a11y} {...railProps} aria-current={current} onClick={(event) => { run(); thunder(event); setOpen(false); }}>
         {label}
       </a>
     );
@@ -208,14 +301,15 @@ export default function TopNav({ brand, sections, socials, baseHref = "" }: TopN
   return (
     <header className={`bp-nav ${scrolled ? "is-scrolled" : ""} ${open ? "is-open" : ""}`}>
       <div className="bp-nav-bar">
-        <Link href="/" onClick={thunder} className="bp-nav-brand is-term" aria-label={`${brand}, home`}>
+        <Link href="/" onClick={thunder} className={`bp-nav-brand is-term${boot ? " is-boot" : ""}`} aria-label={`${brand}, home`}>
           <span className="bp-nav-mark" aria-hidden="true">&gt;_</span>
-          <span aria-hidden="true">
+          <span className="bp-term-line" aria-hidden="true">
             <span className="bp-term-user">kkvasan</span>
             <span className="bp-term-punc">@</span>
             <span className="bp-term-host">dev</span>
             <span className="bp-term-punc">:</span>
-            <span className="bp-term-path">{promptPath}</span>
+            <span className="bp-term-path">{shownPath}</span>
+            {typing ? <span className="bp-term-typecaret" /> : null}
             <span className="bp-term-punc">$</span>
           </span>
         </Link>
@@ -237,9 +331,19 @@ export default function TopNav({ brand, sections, socials, baseHref = "" }: TopN
           </span>
         </a>
 
-        <nav className="bp-nav-links is-term" aria-label="Primary">
+        <nav
+          ref={railRef}
+          className={`bp-nav-links is-term${boot ? " is-boot" : ""}`}
+          aria-label="Primary"
+          onMouseLeave={() => setHover(null)}
+          onBlur={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget as Node)) setHover(null);
+          }}
+          onKeyDown={onRailKey}
+        >
+          <span ref={selRef} className="bp-term-sel" aria-hidden="true" />
           <span className="bp-term-cmd" aria-hidden="true">cd</span>
-          {sections.map((section) => renderItem(section, "bp-nav-item"))}
+          {sections.map((section, i) => renderItem(section, "bp-nav-item", undefined, i))}
           <span className="bp-term-cursor" aria-hidden="true" />
         </nav>
 
