@@ -99,7 +99,7 @@ const structuredData = {
   "@graph": [
     {
       "@type": "WebSite",
-      name: SITE_TITLE,
+      name: SITE_NAME,
       url: SITE_URL,
       description: SITE_DESCRIPTION,
     },
