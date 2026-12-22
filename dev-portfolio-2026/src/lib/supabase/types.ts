@@ -53,6 +53,8 @@ export type ProjectRow = {
 export const CATEGORY_LABELS: Record<string, string> = {
   "web-design": "Web Design",
   "ui-ux": "UI/UX Design",
+  apps: "Apps & Builders",
+  themes: "Theme Gallery",
   automation: "Automation",
   devops: "DevOps",
   "web-design-template": "Website Templates",
@@ -72,9 +74,11 @@ export const CATEGORY_LABELS: Record<string, string> = {
 export const CATEGORY_ORDER: string[] = [
   "web-design",
   "ui-ux",
+  "apps",
   "automation",
   "devops",
   "web-design-template",
+  "themes",
   "game-dev",
   "legacy",
   // Last on purpose: K2's graphic design work, as a small "Others" section.

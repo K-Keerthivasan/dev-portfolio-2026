@@ -53,20 +53,22 @@ function SocialIcon({ label }: { label: string }) {
   );
 }
 
-/** "UI/UX" -> "uiUx", "Home" -> "home": nav labels written as identifiers. */
-function toIdent(label: string) {
-  const words = label.split(/[^a-zA-Z0-9]+/).filter(Boolean);
-  return words
-    .map((w, i) => (i === 0 ? w.toLowerCase() : w[0].toUpperCase() + w.slice(1).toLowerCase()))
-    .join("");
+/** "UI/UX" -> "ui-ux", "Home" -> "home": nav labels written as folder names. */
+function toDir(label: string) {
+  return label
+    .split(/[^a-zA-Z0-9]+/)
+    .filter(Boolean)
+    .map((w) => w.toLowerCase())
+    .join("-");
 }
 
 /**
- * Site navigation, written as a line of code:
- *   import { home, about, projects, uiUx, contact } from "./kkvasan";
- * Each name in the braces is a link; the current page's name is highlighted
- * with a blinking caret. The brand is a JSX tag and the K2 button a CLI call.
- * Desktop: brand, the import line and the K2 button.
+ * Site navigation, styled as a Linux terminal:
+ *   kkvasan@dev:~/projects$  cd  home/ about/ [projects/] ui-ux/ contact █
+ * The brand is the shell prompt (its path follows the current page), each
+ * folder is a link, the current one is highlighted like a terminal selection,
+ * and the K2 button is "./hire --via k2".
+ * Desktop: prompt, the cd line and the K2 button.
  * Below 1024px the links move into a full-screen menu so the bar never wraps
  * or overflows. On-page anchors are tracked with an IntersectionObserver;
  * links to other pages are active when the path matches.
@@ -137,19 +139,28 @@ export default function TopNav({ brand, sections, socials, baseHref = "" }: TopN
     };
   }, [open]);
 
+  const current = sections.find((section) => isActive(section.id));
+  const promptPath = !current || current.id === "home" ? "~" : `~/${toDir(current.label)}`;
+
   const renderItem = (section: NavSection, className: string, index?: number) => {
-    const ident = toIdent(section.label);
+    const dir = toDir(section.label);
+    // Pages are folders ("projects/"); actions like Contact are commands.
+    const suffix = section.onClick || section.href?.startsWith("http") ? "" : "/";
     const label =
       index !== undefined ? (
         <>
           <small>{String(index + 1).padStart(2, "0")}</small>
           <span>
-            <span className="bp-code-fn">{ident}</span>
-            <span className="bp-code-punc">()</span>
+            <span className="bp-term-prompt">$ cd </span>
+            <span className="bp-code-fn">{dir}</span>
+            <span className="bp-term-dir">{suffix}</span>
           </span>
         </>
       ) : (
-        <span aria-hidden="true">{ident}</span>
+        <span aria-hidden="true">
+          {dir}
+          <span className="bp-term-dir">{suffix}</span>
+        </span>
       );
     // Screen readers hear the real label ("UI/UX"), not the identifier.
     const a11y = index === undefined ? { "aria-label": section.label } : {};
@@ -190,32 +201,22 @@ export default function TopNav({ brand, sections, socials, baseHref = "" }: TopN
   return (
     <header className={`bp-nav ${scrolled ? "is-scrolled" : ""} ${open ? "is-open" : ""}`}>
       <div className="bp-nav-bar">
-        <Link href="/" className="bp-nav-brand is-code" aria-label={`${brand}, home`}>
-          <span className="bp-nav-mark" aria-hidden="true">{"</>"}</span>
+        <Link href="/" className="bp-nav-brand is-term" aria-label={`${brand}, home`}>
+          <span className="bp-nav-mark" aria-hidden="true">&gt;_</span>
           <span aria-hidden="true">
-            <span className="bp-code-punc">&lt;</span>
-            <span className="bp-code-tag">{brand}</span>
-            <span className="bp-code-punc"> /&gt;</span>
+            <span className="bp-term-user">kkvasan</span>
+            <span className="bp-term-punc">@</span>
+            <span className="bp-term-host">dev</span>
+            <span className="bp-term-punc">:</span>
+            <span className="bp-term-path">{promptPath}</span>
+            <span className="bp-term-punc">$</span>
           </span>
         </Link>
 
-        <nav className="bp-nav-links is-code" aria-label="Primary">
-          <span className="bp-code-kw" aria-hidden="true">import</span>
-          <span className="bp-code-punc" aria-hidden="true">{"{"}</span>
-          {sections.map((section, i) => (
-            <span key={section.id} className="bp-code-slot">
-              {renderItem(section, "bp-nav-item")}
-              {i < sections.length - 1 && (
-                <span className="bp-code-punc" aria-hidden="true">,</span>
-              )}
-            </span>
-          ))}
-          <span className="bp-code-punc" aria-hidden="true">{"}"}</span>
-          <span className="bp-code-from" aria-hidden="true">
-            <span className="bp-code-kw">from</span>
-            <span className="bp-code-str">&quot;./kkvasan&quot;</span>
-            <span className="bp-code-punc">;</span>
-          </span>
+        <nav className="bp-nav-links is-term" aria-label="Primary">
+          <span className="bp-term-cmd" aria-hidden="true">cd</span>
+          {sections.map((section) => renderItem(section, "bp-nav-item"))}
+          <span className="bp-term-cursor" aria-hidden="true" />
         </nav>
 
         <div className="bp-nav-actions">
@@ -234,7 +235,7 @@ export default function TopNav({ brand, sections, socials, baseHref = "" }: TopN
             ))}
           </div>
           <a href={K2_CONTACT_URL} target="_blank" rel="noreferrer" className="bp-btn bp-btn-primary bp-nav-cta">
-            <span className="bp-code-prompt" aria-hidden="true">$</span> hire --via k2{" "}
+            <span className="bp-code-prompt" aria-hidden="true">$</span> ./hire --via k2{" "}
             <span className="bp-arrow" aria-hidden="true">&#8599;</span>
           </a>
           <button

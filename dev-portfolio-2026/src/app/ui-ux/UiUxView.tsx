@@ -6,7 +6,7 @@ import TopNav from "@/components/TopNav";
 import Footer from "@/components/Footer";
 import ContactModal from "@/components/ContactModal";
 import ScrollReveal from "@/components/ScrollReveal";
-import { BrowserFrame, PhoneFrame, pickFrames } from "@/components/DeviceFrames";
+import DesignCanvas from "@/components/DesignCanvas";
 import { K2_CONTACT_URL, profile } from "@/data/profile";
 import type { ProjectRow } from "@/lib/supabase/types";
 
@@ -52,8 +52,9 @@ export default function UiUxView({ cases }: { cases: ProjectRow[] }) {
               Case studies from live work: client sites, my own portfolios,
               product UI for the tools I use every day, and the link hub for my
               studio. Every one is designed mobile-first and built by me, so the
-              design is the product, not a mockup of it. Hover a frame to scroll
-              the page inside it.
+              design is the product, not a mockup of it. Each case opens on a
+              design canvas: drag around the real screens, zoom in, or expand it
+              to full screen.
             </p>
           </ScrollReveal>
           <ScrollReveal type="card">
@@ -82,32 +83,62 @@ export default function UiUxView({ cases }: { cases: ProjectRow[] }) {
           </div>
         </ScrollReveal>
 
-        <section className="mt-16">
+        <section className="mt-16 grid gap-20">
           {cases.map((project, index) => {
-            const { desktop, phone } = pickFrames(project.gallery, project.thumbnail);
+            const screens = project.gallery.length
+              ? project.gallery
+              : project.thumbnail
+                ? [{ src: project.thumbnail, caption: `${project.title} screen` }]
+                : [];
+            const host = hostOf(project.live_url);
             return (
               <ScrollReveal key={project.slug} type="section">
-                <article className={`bp-case ${index % 2 ? "is-flipped" : ""}`}>
-                  <div className="bp-case-stage">
-                    {desktop ? (
-                      <BrowserFrame image={desktop} url={hostOf(project.live_url) ?? project.slug} />
-                    ) : null}
-                    {phone ? <PhoneFrame image={phone} /> : null}
-                  </div>
-                  <div>
-                    <p className="bp-case-index">
-                      [{String(index + 1).padStart(2, "0")}] {project.subtitle}
-                    </p>
-                    <h2 className="bp-title mt-4 !text-[clamp(1.7rem,3vw,2.5rem)]">{project.title}</h2>
-                    <p className="mt-4 text-sm text-[var(--muted)]">{project.short_description}</p>
-                    <div className="mt-5 flex flex-wrap gap-2">
-                      {project.tags.slice(0, 5).map((tag) => (
+                <article className="bp-case2">
+                  <header className="bp-case2-head">
+                    <div>
+                      <p className="bp-case-index">
+                        [{String(index + 1).padStart(2, "0")}] {project.subtitle}
+                      </p>
+                      <h2 className="bp-title mt-4 !text-[clamp(1.8rem,3.4vw,2.8rem)]">{project.title}</h2>
+                      <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[var(--muted)]">
+                        {project.short_description}
+                      </p>
+                    </div>
+                    <dl className="bp-case2-spec">
+                      <div>
+                        <dt>Screens</dt>
+                        <dd>{screens.length}</dd>
+                      </div>
+                      <div>
+                        <dt>Breakpoints</dt>
+                        <dd>
+                          {screens.some((s) => /mobile/i.test(s.src)) ? "Desktop + mobile" : "Desktop"}
+                        </dd>
+                      </div>
+                      <div>
+                        <dt>Status</dt>
+                        <dd>{project.live_url ? "Live" : "Shipped"}</dd>
+                      </div>
+                      {host ? (
+                        <div>
+                          <dt>URL</dt>
+                          <dd>{host}</dd>
+                        </div>
+                      ) : null}
+                    </dl>
+                  </header>
+
+                  {screens.length ? <DesignCanvas images={screens} title={project.title} /> : null}
+
+                  <footer className="bp-case2-foot">
+                    <div className="flex flex-wrap gap-2">
+                      {project.tags.slice(0, 6).map((tag) => (
                         <span key={tag} className="bp-tag">
                           {tag}
                         </span>
                       ))}
                     </div>
-                    <div className="mt-7 flex flex-wrap gap-3">
+                    <div className="flex flex-wrap gap-3">
                       <Link href={`/projects/${project.slug}`} className="bp-btn bp-btn-primary">
                         Read the case study <span className="bp-arrow" aria-hidden="true">&#8599;</span>
                       </Link>
@@ -117,7 +148,7 @@ export default function UiUxView({ cases }: { cases: ProjectRow[] }) {
                         </a>
                       ) : null}
                     </div>
-                  </div>
+                  </footer>
                 </article>
               </ScrollReveal>
             );

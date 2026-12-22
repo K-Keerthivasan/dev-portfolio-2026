@@ -267,7 +267,7 @@ export default function AboutPage() {
         <section id="agency" data-section className="mt-32">
           <div className="relative overflow-hidden rounded-[2rem] border border-[var(--border)] bg-[var(--card)] px-6 py-16 text-center md:px-16">
             <div className="absolute -left-20 -top-20 h-64 w-64 rounded-full bg-[var(--accent)]/10 blur-3xl" />
-            <div className="absolute -bottom-20 -right-20 h-64 w-64 rounded-full bg-blue-500/10 blur-3xl" />
+            <div className="absolute -bottom-20 -right-20 h-64 w-64 rounded-full bg-cyan-500/10 blur-3xl" />
 
             <div className="relative z-10 mx-auto max-w-2xl">
               <span className="inline-block rounded-full border border-[var(--border)] bg-[var(--bg)] px-4 py-1.5 text-xs font-medium uppercase tracking-widest text-[var(--muted)]">

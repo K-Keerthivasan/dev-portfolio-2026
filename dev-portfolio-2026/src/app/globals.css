@@ -12,9 +12,9 @@
   --card: rgba(11, 20, 38, 0.82);
   --text: #f1f6ff;
   --muted: #a5b6d2;
-  --accent: #4f8cff;
+  --accent: #1fc8d8;
   --accent-2: #2bd9ff;
-  --border: rgba(79, 140, 255, 0.24);
+  --border: rgba(31, 200, 216, 0.24);
   --nav-bg: rgba(5, 7, 14, 0.86);
 }
 
@@ -48,30 +48,30 @@ body::after {
 .glow-card {
   box-shadow:
     0 18px 40px rgba(2, 8, 20, 0.45),
-    0 0 24px rgba(79, 140, 255, 0.18);
+    0 0 24px rgba(31, 200, 216, 0.18);
 }
 
 .glow-chip {
   box-shadow:
     0 10px 24px rgba(2, 8, 20, 0.35),
-    0 0 18px rgba(79, 140, 255, 0.2);
+    0 0 18px rgba(31, 200, 216, 0.2);
 }
 
 .glow-text {
-  text-shadow: 0 0 18px rgba(79, 140, 255, 0.35);
+  text-shadow: 0 0 18px rgba(31, 200, 216, 0.35);
 }
 
 body::before {
   background:
-    radial-gradient(900px 500px at 20% -10%, rgba(79, 140, 255, 0.14), transparent 60%),
+    radial-gradient(900px 500px at 20% -10%, rgba(31, 200, 216, 0.14), transparent 60%),
     radial-gradient(700px 500px at 90% 0%, rgba(43, 217, 255, 0.12), transparent 55%),
     linear-gradient(180deg, rgba(5, 7, 14, 0.65) 0%, rgba(5, 9, 19, 0.6) 50%, rgba(5, 11, 24, 0.62) 100%);
 }
 
 body::after {
   background:
-    linear-gradient(90deg, rgba(79, 140, 255, 0.08) 1px, transparent 1px),
-    linear-gradient(180deg, rgba(79, 140, 255, 0.08) 1px, transparent 1px);
+    linear-gradient(90deg, rgba(31, 200, 216, 0.08) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(31, 200, 216, 0.08) 1px, transparent 1px);
   background-size: 64px 64px;
   opacity: 0.18;
   z-index: -1;

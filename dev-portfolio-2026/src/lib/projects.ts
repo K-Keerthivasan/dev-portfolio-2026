@@ -20,6 +20,9 @@ import {
  */
 const SUPPLEMENT_CATEGORIES = new Set([
   "ui-ux",
+  // My own apps and builders, and the gallery of published themes.
+  "apps",
+  "themes",
   "game-dev",
   "legacy",
   // My own brand work sits in "Others" next to K2's graphic design rows.

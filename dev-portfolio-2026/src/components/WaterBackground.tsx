@@ -20,6 +20,10 @@ const fragmentShader = `
   varying vec2 vUv;
   uniform float uTime;
   uniform float uLevel;
+  uniform float uAspect;
+  uniform float uRain;
+  uniform float uFlash;
+  uniform vec2 uBolt; // x = strike position (0..1), y = shape seed
   
   uniform vec3 uColorDeep;
   uniform vec3 uColorMid;
@@ -71,18 +75,53 @@ const fragmentShader = `
     return v;
   }
 
-  // Bubbles drawn as thin rings, like circles on a technical drawing.
-  float ringLayer(vec2 uv, float scale, float speed, float threshold, float offset) {
-    vec2 p = uv * scale;
-    p.y -= uTime * speed + offset;
-    p.x += sin(p.y * 0.5 + uTime) * 0.5;
-    vec2 id = floor(p);
-    vec2 local = fract(p) - 0.5;
-    float rand = hash(id + vec2(offset, 0.0));
-    if (rand <= threshold) return 0.0;
-    float size = mix(0.06, 0.2, rand);
-    float dist = length(local);
-    return smoothstep(0.025, 0.0, abs(dist - size));
+  float hash1(float n) { return fract(sin(n * 127.1) * 43758.5453); }
+
+  // Rain: thin slanted streaks. The screen is cut into columns; each column
+  // carries one drop at its own speed and phase, so the pattern never repeats
+  // visibly. "scale" = columns across the screen, "len" = streak length.
+  float rainLayer(vec2 uv, float scale, float speed, float len, float seed) {
+    vec2 p = vec2(uv.x * uAspect + uv.y * 0.18, uv.y); // slant to the left
+    float col = floor(p.x * scale);
+    float rnd = hash1(col + seed * 17.0);
+    if (rnd < 0.35) return 0.0; // leave gaps between columns
+    float x = fract(p.x * scale) - 0.5;
+    float head = 1.0 - fract(uTime * speed * (0.7 + rnd * 0.6) + rnd * 13.0);
+    float dy = p.y - head;
+    float body = smoothstep(len, 0.0, dy) * step(0.0, dy); // tail above the head
+    float width = 0.06 + rnd * 0.04;
+    return body * smoothstep(width, 0.0, abs(x)) * (0.45 + rnd * 0.55);
+  }
+
+  // Lightning: a jagged path from the top of the screen down to the water.
+  // Its x wanders with layered noise along y, so every strike looks different.
+  float bolt(vec2 uv, float surfaceY) {
+    if (uFlash <= 0.001 || uv.y < surfaceY) return 0.0;
+    // Straight segments between random kinks give the sharp, stylized zigzag.
+    float seg = (1.0 - uv.y) * 9.0;
+    float i = floor(seg);
+    float k0 = (hash1(i + uBolt.y) - 0.5) * 0.08;
+    float k1 = (hash1(i + 1.0 + uBolt.y) - 0.5) * 0.08;
+    float fine = (1.0 - uv.y) * 34.0;
+    float j = floor(fine);
+    float z = mix(hash1(j + uBolt.y * 3.0), hash1(j + 1.0 + uBolt.y * 3.0), fract(fine)) - 0.5;
+    float wander = mix(k0, k1, fract(seg)) + z * 0.012;
+    float x = (uv.x - uBolt.x - wander) * uAspect;
+    float main = smoothstep(0.004, 0.0, abs(x)) + exp(-abs(x) * 60.0) * 0.6;
+
+    // One short branch forking off a third of the way down.
+    float forkY = 0.68;
+    float branch = 0.0;
+    if (uv.y < forkY && uv.y > forkY - 0.2) {
+      float d = forkY - uv.y;
+      float side = hash1(uBolt.y) > 0.5 ? 1.0 : -1.0;
+      float bx = mix(k0, k1, fract(seg)) + side * d * 0.45 + z * 0.01;
+      float x2 = (uv.x - uBolt.x - bx) * uAspect;
+      branch = (smoothstep(0.003, 0.0, abs(x2)) + exp(-abs(x2) * 80.0) * 0.4) * (1.0 - d / 0.2);
+    }
+    // Fade the bolt out just above the waterline so it "hits" the surface.
+    float reach = smoothstep(surfaceY, surfaceY + 0.03, uv.y);
+    return (main + branch * 0.7) * reach;
   }
 
   void main() {
@@ -108,11 +147,22 @@ const fragmentShader = `
     float surfaceY = uLevel + waveHeight + rippleOffset;
     float above = uv.y - surfaceY;
 
-    // Above the water: only a soft cyan glow hugging the surface line.
+    // Above the water: the surface glow, the rain and any lightning.
     if (above > 0.0) {
       float glow = exp(-above * 45.0) * 0.28;
-      if (glow < 0.004) discard;
-      gl_FragColor = vec4(uColorSurface, glow);
+      float rain = 0.0;
+      if (uRain > 0.0) {
+        rain += rainLayer(uv, 46.0, 0.9, 0.09, 1.0) * 0.55;
+        rain += rainLayer(uv, 28.0, 1.25, 0.14, 2.0) * 0.8;
+      }
+      float strike = bolt(uv, surfaceY) * uFlash;
+      // Sky flash: a faint wash that is brightest at the top of the screen.
+      float sky = uFlash * 0.07 * smoothstep(0.0, 1.0, uv.y);
+      float r = rain * 0.42 * uRain * (1.0 + uFlash * 1.5);
+      float a = glow + r + strike + sky;
+      if (a < 0.004) discard;
+      vec3 c = uColorSurface * (glow + sky + r) + vec3(0.85, 0.97, 1.0) * strike;
+      gl_FragColor = vec4(c / max(a, 0.0001), clamp(a, 0.0, 1.0));
       return;
     }
 
@@ -131,15 +181,11 @@ const fragmentShader = `
     vec2 gp = mod(gl_FragCoord.xy, 32.0);
     float grid = max(step(gp.x, 1.0), step(gp.y, 1.0));
 
-    float rings = 0.0;
-    rings += ringLayer(uv, 16.0, 1.2, 0.965, 0.0) * 0.6;
-    rings += ringLayer(uv, 9.0, 0.7, 0.975, 12.35);
-
     float depthFade = clamp(depth * 2.2, 0.0, 1.0);
     vec3 color = mix(uColorMid, uColorDeep, depthFade);
-    color += uColorLine * contour * mix(0.5, 0.18, depthFade);
+    // Lightning lights up the contour lines under the surface for a moment.
+    color += uColorLine * contour * (mix(0.5, 0.18, depthFade) + uFlash * 0.9);
     color += uColorLine * grid * 0.05;
-    color = mix(color, uColorSurface, clamp(rings, 0.0, 1.0) * 0.5);
 
     // Crisp surface line.
     float surface = smoothstep(0.004, 0.0, depth);
@@ -155,8 +201,13 @@ function createUniforms() {
   return {
     uTime: { value: 0 },
     uLevel: { value: 0.3 },
+    uAspect: { value: 1 },
+    uRain: { value: 1 },
+    uFlash: { value: 0 },
+    uBolt: { value: new THREE.Vector2(0.5, 0) },
+    // Teal family, the same as --accent / --accent-2 in system.css.
     uColorSurface: { value: new THREE.Color("#3ee0ff") },
-    uColorLine: { value: new THREE.Color("#5b8cff") },
+    uColorLine: { value: new THREE.Color("#1fb8c9") },
     uColorMid: { value: new THREE.Color("#0b1a36") },
     uColorDeep: { value: new THREE.Color("#050a16") },
     uRipples: { value: Array.from({ length: MAX_RIPPLES }, () => new THREE.Vector3(0, 0, 0)) },
@@ -171,18 +222,62 @@ type WaterUniforms = ReturnType<typeof createUniforms>;
  * React Compiler forbids mutating values a hook has seen, and three.js uniforms
  * are mutated every frame by design.
  */
-function stepWater(material: THREE.ShaderMaterial | null, time: number | null, target: number, delta: number) {
+function stepWater(
+  material: THREE.ShaderMaterial | null,
+  time: number | null,
+  target: number,
+  delta: number,
+  aspect: number,
+  storm: Storm
+) {
   const u = material?.uniforms as WaterUniforms | undefined;
   if (!u) return;
-  if (time !== null) u.uTime.value = time;
+  u.uAspect.value = aspect;
   u.uLevel.value = THREE.MathUtils.lerp(u.uLevel.value, target, delta * 1.5);
+  if (time === null) {
+    // Reduced motion: no rain, no lightning, the water holds still.
+    u.uRain.value = 0;
+    u.uFlash.value = 0;
+    return;
+  }
+  u.uTime.value = time;
+
+  // Thunder: every 8 to 16 s a strike flashes twice (bright, dim, bright) then fades.
+  if (time >= storm.next) {
+    storm.start = time;
+    storm.next = time + 8 + Math.random() * 8;
+    u.uBolt.value.set(0.12 + Math.random() * 0.76, Math.random() * 100);
+  }
+  const age = time - storm.start;
+  const flash =
+    age < 0 ? 0 : age < 0.08 ? 1 : age < 0.16 ? 0.25 : age < 0.26 ? 0.85 : Math.max(0, 0.85 * Math.exp(-(age - 0.26) * 5));
+  u.uFlash.value = flash;
+
+  // Rain drops landing on the surface: small random ripples.
+  if (time - storm.lastDrop > 0.18) {
+    storm.lastDrop = time;
+    const idx = storm.dropIdx;
+    u.uRipples.value[idx].set(Math.random(), 0, time);
+    u.uRippleIntensities.value[idx] = 0.12 + Math.random() * 0.12;
+    storm.dropIdx = (idx + 1) % MAX_RIPPLES;
+  }
+  // A strike hits the water hard where it lands.
+  if (age >= 0 && age < delta * 1.5) {
+    const idx = storm.dropIdx;
+    u.uRipples.value[idx].set(u.uBolt.value.x, 0, time);
+    u.uRippleIntensities.value[idx] = 1;
+    storm.dropIdx = (idx + 1) % MAX_RIPPLES;
+  }
 }
 
+type Storm = { start: number; next: number; lastDrop: number; dropIdx: number };
+
 function WaterScene() {
-  const { viewport } = useThree();
+  const { viewport, size } = useThree();
+  // First strike a few seconds after load; see stepWater for the schedule.
+  const storm = useRef<Storm>({ start: -10, next: 4, lastDrop: 0, dropIdx: 0 });
   const materialRef = useRef<THREE.ShaderMaterial>(null);
   const uniforms = useMemo(() => createUniforms(), []);
-  const rippleIdx = useRef(0);
   const lastMouse = useRef({ x: 0, y: 0 });
   const lastTime = useRef(0);
   const targetLevel = useRef(0.3);
@@ -196,10 +291,10 @@ function WaterScene() {
     const triggerRipple = (x: number, intensity: number) => {
       const u = live();
       if (!u) return;
-      const idx = rippleIdx.current;
+      const idx = storm.current.dropIdx;
       u.uRipples.value[idx].set(x, 0, u.uTime.value);
       u.uRippleIntensities.value[idx] = intensity;
-      rippleIdx.current = (idx + 1) % MAX_RIPPLES;
+      storm.current.dropIdx = (idx + 1) % MAX_RIPPLES;
     };
 
     const handlePointerMove = (event: PointerEvent) => {
@@ -224,7 +319,7 @@ function WaterScene() {
       const height = document.documentElement.scrollHeight - window.innerHeight || 1;
       const progress = window.scrollY / height;
       const eased = Math.pow(Math.min(1, Math.max(0, progress)), 1.4);
-      targetLevel.current = 0.12 + eased * 0.3;
+      targetLevel.current = 0.12 + eased * 0.2;
     };
 
     window.addEventListener("pointermove", handlePointerMove);
@@ -245,7 +340,9 @@ function WaterScene() {
       materialRef.current,
       reducedMotion.current ? null : state.clock.getElapsedTime(),
       targetLevel.current,
-      delta
+      delta,
+      size.width / Math.max(1, size.height),
+      storm.current
     );
   });
 

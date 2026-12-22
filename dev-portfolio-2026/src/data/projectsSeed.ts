@@ -21,7 +21,9 @@ export type SeedProject = {
     | "devops"
     | "game-dev"
     | "legacy"
-    | "graphic-design";
+    | "graphic-design"
+    | "apps"
+    | "themes";
   short_description: string;
   content: string;
   tags: string[];
@@ -796,5 +798,375 @@ All brand names and marks belong to their owners. These are portfolio concepts o
     featured: false,
     published: true,
     sort_order: 2001,
+  },
+  // --- Theme gallery and own apps (local only) ---
+  {
+    slug: "theme-gallery",
+    title: "Theme Gallery: 19 Published Sites",
+    subtitle: "Every theme I have shipped, live",
+    category: "themes",
+    short_description:
+      "Nineteen live websites and themes, from K2 Digital Media's own site to e-commerce, SaaS, booking, LMS, healthcare and client builds. Open the gallery in Grid view to see them side by side.",
+    content: `## The gallery
+
+Each of these is a real, deployed site with its own visual identity, built as a reusable theme for K2 Digital Media clients or as a client build. Open any image to step through them, switch to Grid to compare them all at once, or Scroll for the continuous feed.
+
+| Theme | Type | Live |
+|---|---|---|
+| K2 Digital Media | k2digitalmedia.ca | [www.k2digitalmedia.ca](https://www.k2digitalmedia.ca/) |
+| K2 Supply: streetwear storefront | E-commerce | [ecommerce-website-template-lime.vercel.app](https://ecommerce-website-template-lime.vercel.app/) |
+| K2 Orbit: SaaS landing and app | SaaS | [saa-s-landing-page-template-two.vercel.app](https://saa-s-landing-page-template-two.vercel.app/) |
+| K2 CRM: admin dashboard | Admin / CRM | [business-website-template-oef4.vercel.app](https://business-website-template-oef4.vercel.app/) |
+| Veloura Atelier: booking site | Booking | [booking-website-template-omega.vercel.app](https://booking-website-template-omega.vercel.app/) |
+| K2 Dispatch: editorial blog | Blog | [blog-website-template-rho.vercel.app](https://blog-website-template-rho.vercel.app/) |
+| Casa Lucia: restaurant | Restaurant | [restaurant-website-template-ivory.vercel.app](https://restaurant-website-template-ivory.vercel.app/) |
+| K2 Estate: real estate | Real estate | [real-estate-website-template.vercel.app](https://real-estate-website-template.vercel.app/) |
+| Voltage Summit: event | Event | [event-website-template.vercel.app](https://event-website-template.vercel.app/) |
+| K2 Marketplace: local directory | Marketplace | [marketplace-website-template.vercel.app](https://marketplace-website-template.vercel.app/) |
+| Luxury corporate | Corporate | [business-website-template-five.vercel.app](https://business-website-template-five.vercel.app/) |
+| K2 agency portfolio | Agency portfolio | [portfolio-website-template-mauve.vercel.app](https://portfolio-website-template-mauve.vercel.app/) |
+| K2 Learn: course platform | LMS | [lms-website-template.vercel.app](https://lms-website-template.vercel.app/) |
+| Harbor Health Clinic | Healthcare | [healthcare-website-template.vercel.app](https://healthcare-website-template.vercel.app/) |
+| JKR Studio | Studio site | [jkr-studio-webpage.vercel.app](https://jkr-studio-webpage.vercel.app/) |
+| Skandhaus Power Solutions | Industrial B2B | [skandhauspowersolutions.vercel.app](https://skandhauspowersolutions.vercel.app/) |
+| Tower Revisited | News / archive | [tower-revisited.vercel.app](https://tower-revisited.vercel.app/) |
+| Abul Fazal: architecture portfolio | Portfolio | [fazal-portfolio-eight.vercel.app](https://fazal-portfolio-eight.vercel.app/) |
+| Zainab: actor and model | Portfolio | [zainab-portfolio-gold.vercel.app](https://zainab-portfolio-gold.vercel.app/) |
+
+## How the themes are built
+
+- **One system, many looks:** each theme has its own type, colour and layout language, but shares the same Next.js and Tailwind foundation, so a client launch starts from tested parts.
+- **Real flows, not static pages:** the commerce, booking, LMS and CRM themes include working carts, schedulers, dashboards and admin views.
+- **Ready for content:** copy, imagery and colours are swapped per client without touching the structure.
+
+For WordPress and Shopify clients, the same approach lives in my WP Builder and Shopify Builder kits.`,
+    tags: ["Next.js", "Tailwind", "Vercel", "Themes", "Responsive"],
+    thumbnail: "/themes/k2.webp",
+    gallery: [
+      { src: "/themes/k2.webp", caption: "K2 Digital Media (k2digitalmedia.ca), www.k2digitalmedia.ca" },
+      { src: "/themes/ecommerce.webp", caption: "K2 Supply: streetwear storefront (E-commerce), ecommerce-website-template-lime.vercel.app" },
+      { src: "/themes/saas.webp", caption: "K2 Orbit: SaaS landing and app (SaaS), saa-s-landing-page-template-two.vercel.app" },
+      { src: "/themes/crm.webp", caption: "K2 CRM: admin dashboard (Admin / CRM), business-website-template-oef4.vercel.app" },
+      { src: "/themes/booking.webp", caption: "Veloura Atelier: booking site (Booking), booking-website-template-omega.vercel.app" },
+      { src: "/themes/blog.webp", caption: "K2 Dispatch: editorial blog (Blog), blog-website-template-rho.vercel.app" },
+      { src: "/themes/restaurant.webp", caption: "Casa Lucia: restaurant (Restaurant), restaurant-website-template-ivory.vercel.app" },
+      { src: "/themes/realestate.webp", caption: "K2 Estate: real estate (Real estate), real-estate-website-template.vercel.app" },
+      { src: "/themes/event.webp", caption: "Voltage Summit: event (Event), event-website-template.vercel.app" },
+      { src: "/themes/marketplace.webp", caption: "K2 Marketplace: local directory (Marketplace), marketplace-website-template.vercel.app" },
+      { src: "/themes/corporate.webp", caption: "Luxury corporate (Corporate), business-website-template-five.vercel.app" },
+      { src: "/themes/agency.webp", caption: "K2 agency portfolio (Agency portfolio), portfolio-website-template-mauve.vercel.app" },
+      { src: "/themes/lms.webp", caption: "K2 Learn: course platform (LMS), lms-website-template.vercel.app" },
+      { src: "/themes/healthcare.webp", caption: "Harbor Health Clinic (Healthcare), healthcare-website-template.vercel.app" },
+      { src: "/themes/jkr.webp", caption: "JKR Studio (Studio site), jkr-studio-webpage.vercel.app" },
+      { src: "/themes/skandhaus.webp", caption: "Skandhaus Power Solutions (Industrial B2B), skandhauspowersolutions.vercel.app" },
+      { src: "/themes/tower.webp", caption: "Tower Revisited (News / archive), tower-revisited.vercel.app" },
+      { src: "/themes/fazal.webp", caption: "Abul Fazal: architecture portfolio (Portfolio), fazal-portfolio-eight.vercel.app" },
+      { src: "/themes/zainab.webp", caption: "Zainab: actor and model (Portfolio), zainab-portfolio-gold.vercel.app" },
+    ],
+    live_url: "https://www.k2digitalmedia.ca/work",
+    repo_url: null,
+    featured: false,
+    published: true,
+    sort_order: 3000,
+  },
+  {
+    slug: "jkr-studio-website",
+    title: "JKR Studio Website",
+    subtitle: "Studio site for the JKR channel",
+    category: "themes",
+    short_description:
+      "The JKR Studio web page: a dark, cinematic site for the JKR gaming and creator channel, with a video-led hero and channel links.",
+    content: `## Overview
+
+A one-page studio site for JKR, the gaming and creator channel I run with K2 Digital Media. The page leads with motion and the channel's red and black identity, then routes visitors to the channel, socials and collaborations.
+
+## Highlights
+
+- Video-first hero in the JKR brand colours.
+- Icon navigation for channel, socials and contact.
+- Built on Next.js and deployed on Vercel.`,
+    tags: ["Next.js", "Vercel", "Brand site"],
+    thumbnail: "/themes/jkr.webp",
+    live_url: "https://jkr-studio-webpage.vercel.app/",
+    repo_url: null,
+    featured: false,
+    published: true,
+    sort_order: 3001,
+  },
+  {
+    slug: "skandhaus-power-solutions",
+    title: "Skandhaus Power Solutions",
+    subtitle: "UPS and power continuity, B2B site",
+    category: "themes",
+    short_description:
+      "A B2B site for a UPS and power-continuity company: service lines, coverage stats and a quote-first call to action.",
+    content: `## Overview
+
+Skandhaus designs, deploys and services UPS systems for mission-critical sites. The site presents that clearly to facility and IT buyers: what they do, how fast they respond, and how to request a quote.
+
+## Highlights
+
+- Quote-first header and hero, with coverage and support stats up front.
+- Service lines for lifecycle strategy, battery assurance and monitoring.
+- Dark green industrial identity, responsive down to phone.`,
+    tags: ["Next.js", "Tailwind", "B2B", "Lead generation"],
+    thumbnail: "/themes/skandhaus.webp",
+    live_url: "https://skandhauspowersolutions.vercel.app/",
+    repo_url: null,
+    featured: false,
+    published: true,
+    sort_order: 3002,
+  },
+  {
+    slug: "tower-revisited",
+    title: "Tower Revisited",
+    subtitle: "Editorial news and archive site",
+    category: "themes",
+    short_description:
+      "A newspaper-style editorial site with top stories, a featured archive and a clean reading layout.",
+    content: `## Overview
+
+Tower Revisited is an editorial and archive site laid out like a printed paper: masthead, top stories, latest headlines and a featured archive block.
+
+## Highlights
+
+- Newspaper grid with a strong serif masthead and red rules.
+- Search, sections and a reading-first article layout.
+- Built to publish and archive posts quickly.`,
+    tags: ["Next.js", "Editorial", "CMS"],
+    thumbnail: "/themes/tower.webp",
+    live_url: "https://tower-revisited.vercel.app/",
+    repo_url: null,
+    featured: false,
+    published: true,
+    sort_order: 3003,
+  },
+  {
+    slug: "resume-forge",
+    title: "Resume Forge",
+    subtitle: "Local-first career workspace",
+    category: "apps",
+    short_description:
+      "A private career workspace: one truthful master profile, job capture, ATS-friendly resume, cover letter and email bundles, interview prep and company tracking, all running on your own machine.",
+    content: `## Overview
+
+Resume Forge is the full workspace version of Resume Studio. It keeps one master profile of confirmed facts, captures jobs from the browser, RSS or CSV, and turns each one into a tailored application bundle without inventing anything.
+
+## What it does
+
+- **Application generator:** tailored resume, cover letter and email per job, with an ATS check.
+- **Job tracker and company tracker:** every captured role and employer in one place.
+- **Interview help and screening answers:** grounded in the same confirmed evidence.
+- **Bulk generation and repeatable roles** for roles that reopen regularly.
+- **Separate admin app** for templates, clients and configuration.
+
+## Stack
+
+Next.js client and admin apps, a Node gateway and a local Supabase project, run either as Node processes or with Docker. Tested on Windows and Ubuntu.`,
+    tags: ["Next.js", "Supabase", "Local AI", "Docker", "TypeScript"],
+    thumbnail: "/work/apps/resume-forge-home.webp",
+    gallery: [
+      { src: "/work/apps/resume-forge-home.webp", caption: "Resume Forge public home: run your whole job search truthfully" },
+      { src: "/work/apps/resume-forge-tools.webp", caption: "Resume Forge tools menu: documents, job search, application help and workspace" },
+      { src: "/work/apps/resume-forge-cli.webp", caption: "Resume Forge starting locally: client, admin and gateway" },
+    ],
+    live_url: null,
+    repo_url: null,
+    featured: false,
+    published: true,
+    sort_order: 2500,
+  },
+  {
+    slug: "hermes-interview-assistant",
+    title: "Hermes Interview Assistant",
+    subtitle: "Local AI interview practice",
+    category: "apps",
+    short_description:
+      "A local interview practice assistant: it transcribes your microphone with faster-whisper, flags interviewer questions, and asks a local Hermes model for coaching, STAR structure and post-session feedback.",
+    content: `## Overview
+
+Hermes Interview Assistant is built for mock interviews and practice sessions. Audio is transcribed on your machine, likely interviewer questions are flagged, and you choose when to send the transcript to your local Hermes model.
+
+## Features
+
+- Local speech to text with faster-whisper, in Chrome, Edge or Firefox.
+- Live, editable transcript with question detection.
+- Coaching cues, STAR answer structure and a sample answer.
+- Meeting summaries and post-interview feedback saved to local files.
+
+## Built responsibly
+
+It shows a permanent allowed-use badge and has no hidden or stealth mode: it is for practice and meetings where AI note-taking is allowed.
+
+## Stack
+
+Python 3.11, FastAPI and uvicorn, faster-whisper, and a local Hermes model gateway.`,
+    tags: ["Python", "FastAPI", "faster-whisper", "Local AI"],
+    thumbnail: "/work/apps/hermes-interview.webp",
+    live_url: null,
+    repo_url: null,
+    featured: false,
+    published: true,
+    sort_order: 2501,
+  },
+  {
+    slug: "k2-cut",
+    title: "K2 Cut",
+    subtitle: "Auto-tightens talking-head video",
+    category: "apps",
+    short_description:
+      "Drop in talking-head clips and get back a tight, captioned MP4: silences and filler words removed, styled captions burned in, optional 9:16 or 1:1 reframe, and an FCPXML hand-off to DaVinci Resolve.",
+    content: `## Overview
+
+K2 Cut removes the slow parts of talking-head footage automatically. It transcribes with faster-whisper, finds safe silence and filler cuts ("um", "uh", "like", "you know"), lets you review them, then renders a clean captioned MP4.
+
+## Workflow
+
+- **Media:** pick clips and transcribe.
+- **Build:** detect silence and filler cuts.
+- **Review:** adjust the proposed cuts before exporting.
+- **Export:** captioned MP4, with optional 9:16 and 1:1 reframes.
+- **Resolve:** FCPXML export for finishing in DaVinci Resolve.
+
+## K2 Reels
+
+It also includes K2 Reels, a template-driven Instagram reel generator with per-channel branding for JKR and K2 Digital Media.
+
+## Stack
+
+Python 3.11 and ffmpeg in Docker, faster-whisper on GPU when available, with a responsive UI that works from a phone on the same network.`,
+    tags: ["Python", "ffmpeg", "faster-whisper", "Docker", "Video"],
+    thumbnail: "/work/apps/k2-cut.webp",
+    live_url: null,
+    repo_url: null,
+    featured: false,
+    published: true,
+    sort_order: 2502,
+  },
+  {
+    slug: "jkr-discord-manager",
+    title: "JKR Discord Manager",
+    subtitle: "Declarative Discord server management",
+    category: "apps",
+    short_description:
+      "A TypeScript system that manages the JKR Community Discord server as configuration: roles, channels and permissions are planned, diffed and only applied with an approved plan hash.",
+    content: `## Overview
+
+JKR Discord Manager describes the whole server layout in a validated config, then plans the changes needed to reach it. Nothing is written until the exact plan has been reviewed and approved.
+
+## Features
+
+- Declarative roles, channels, categories and permission overwrites, validated with Zod.
+- Dry-run planner that reports every proposed change, blocker and manual step.
+- Approval by plan hash: if the server drifts, the approval is invalidated.
+- Ownership is always preserved; the bot never uses Administrator.
+- Slash commands for moderation, such as timeouts, and live audit logging.
+
+## Stack
+
+Node.js 24, TypeScript, discord.js 14 on Discord API v10, Zod and dotenv.`,
+    tags: ["TypeScript", "discord.js", "Node.js", "Zod"],
+    thumbnail: "/work/apps/jkr-discord.webp",
+    live_url: null,
+    repo_url: null,
+    featured: false,
+    published: true,
+    sort_order: 2503,
+  },
+  {
+    slug: "mediadock",
+    title: "MediaDock",
+    subtitle: "Self-hosted media downloader",
+    category: "apps",
+    short_description:
+      "A self-hosted web app for downloading media you own or have the right to use: metadata preview, format presets, background jobs with live progress, and strict safety limits.",
+    content: `## Overview
+
+MediaDock wraps yt-dlp in a safe, self-hosted web app. You analyse a link first, choose a preset, and a background worker handles the download while progress streams to the browser.
+
+## Features
+
+- Metadata-only analysis before any download.
+- Video presets from best available down to 360p, plus MP3, M4A, Opus and WAV audio.
+- Redis-backed jobs on an RQ worker, with progress over Server-Sent Events.
+- Expiring file delivery and scheduled cleanup.
+- URL validation with SSRF checks, rate limits, job limits and security headers.
+- Permission-first: it does not bypass DRM, paywalls, logins or region locks.
+
+## Stack
+
+Next.js frontend, FastAPI API, Redis and RQ, yt-dlp with FFmpeg, all in Docker Compose.`,
+    tags: ["Next.js", "FastAPI", "Redis", "yt-dlp", "Docker"],
+    thumbnail: "/work/apps/mediadock.webp",
+    live_url: null,
+    repo_url: null,
+    featured: false,
+    published: true,
+    sort_order: 2504,
+  },
+  {
+    slug: "wp-builder",
+    title: "WP Builder",
+    subtitle: "WordPress business sites from one command",
+    category: "apps",
+    short_description:
+      "My WordPress kit for client business sites: one command creates a complete site (15 pages, forms, services, portfolio, team, blog) in its own Docker stack, with a custom block theme and modules that replace common plugins.",
+    content: `## Overview
+
+WP Builder turns a new WordPress client site into a repeatable, one-command job. Each site runs in its own isolated Docker stack and starts with real pages and content, ready to brand.
+
+## What every site gets
+
+- **15 seeded pages** with menus, plus contact, quote and booking forms.
+- **Custom block theme** with 17 section patterns and 5 colour styles.
+- **Must-use core plugin:** content types, forms, business info, SMTP and hardening.
+- **16 switchable modules** that replace popular plugins, so client sites stay fast and need fewer updates.
+- **A real cron runner, Mailpit for email testing and phpMyAdmin.**
+
+## Workflow
+
+\`wpb new acme -Title "Acme Plumbing" -Style Forest\`, then \`wpb setup acme\`. Every site gets the next free ports, and backups cover the database and uploads.
+
+## Stack
+
+WordPress on PHP 8.3 and Apache, MariaDB, WP-CLI and Docker Compose, with a site manager CLI for Windows and Linux.`,
+    tags: ["WordPress", "PHP", "Docker", "Block theme", "WP-CLI"],
+    thumbnail: "/work/apps/wp-builder.webp",
+    live_url: null,
+    repo_url: null,
+    featured: false,
+    published: true,
+    sort_order: 2505,
+  },
+  {
+    slug: "shopify-builder",
+    title: "Shopify Builder",
+    subtitle: "One theme, an overlay per store",
+    category: "apps",
+    short_description:
+      "My Shopify kit: one shared theme with 45 sections and 5 style presets, plus a small overlay per client store that holds their design, so every store gets fixes from the shared theme.",
+    content: `## Overview
+
+Shopify Builder keeps one well-tested theme, "SPB Store", and gives each client a thin overlay with their settings and templates. Fixes and new sections land once and reach every store.
+
+## What's inside
+
+- **Shared theme:** 45 sections, 24 snippets, 23 templates and 5 style presets.
+- **Per-store overlay:** the client's settings and JSON templates, committed as their design backup.
+- **Store manager CLI:** \`new\`, \`dev\`, \`pull\`, \`push\`, \`publish\`, \`package\` and \`clone\`.
+- **Safe publishing:** first pushes create an unpublished theme; publishing asks you to type the store name.
+- **Dependency-free linter** plus Shopify theme check.
+- **Ready-to-paste pixels** for GA4 and Meta.
+
+## Stack
+
+Liquid, JSON templates, Shopify CLI and Node.js, with the CLI for Windows and Linux.`,
+    tags: ["Shopify", "Liquid", "Shopify CLI", "Node.js"],
+    thumbnail: "/work/apps/shopify-builder.webp",
+    live_url: null,
+    repo_url: null,
+    featured: false,
+    published: true,
+    sort_order: 2506,
   },
 ];
