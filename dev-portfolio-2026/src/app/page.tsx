@@ -85,14 +85,14 @@ export default function Home() {
             </ScrollReveal>
             <ScrollReveal type="header">
               <h1 className="bp-display">
-                Local-first AI, automation <span className="bp-hl">and web products.</span>
+                Websites, apps and AI, <span className="bp-hl">built end to end.</span>
               </h1>
             </ScrollReveal>
             <ScrollReveal type="text">
               <p className="max-w-xl text-base text-[var(--muted)]">
-                I build AI systems that run on your own hardware, automation that
-                removes the manual steps, and websites designed and shipped with
-                the backend already in place.
+                I design and ship websites with the backend already in place,
+                build apps that remove the manual steps, and run AI on your own
+                hardware.
               </p>
             </ScrollReveal>
             <ScrollReveal type="text">
